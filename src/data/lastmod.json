@@ -116,13 +116,13 @@
 "/countries/south-asia/maldives": "2026-12-16",
 "/countries/south-asia/nepal": "2026-12-16",
 "/countries/south-asia/pakistan": "2026-12-16",
-"/countries/south-asia/philippines": "2026-12-05",
+"/countries/south-asia/philippines": "2026-12-16",
 "/countries/south-asia/singapore": "2026-12-05",
 "/countries/south-asia/sri-lanka": "2026-12-16",
 "/countries/south-asia/thailand": "2026-12-16",
 "/countries/south-asia/vietnam": "2026-12-05",
-"/countries/south-asia/visa/business-visa": "2026-12-05",
-"/countries/south-asia/visa/visit-visa": "2026-12-05",
+"/countries/south-asia/visa/business-visa": "2026-12-16",
+"/countries/south-asia/visa/visit-visa": "2026-12-16",
 "/countries/southern-africa": "2026-12-16",
 "/countries/southern-africa/kenya": "2026-11-19",
 "/countries/southern-africa/mauritius": "2026-12-05",
@@ -154,7 +154,7 @@
 "/guides/umrah-checklist-from-pakistan": "2026-12-02",
 "/guides/visa-appointment-booking-pakistan": "2026-12-02",
 "/guides/visa-cover-letter-pakistan": "2026-12-04",
-"/guides/visa-documents-explained": "2026-12-02",
+"/guides/visa-documents-explained": "2026-12-16",
 "/guides/visa-free-countries-for-pakistani-passport": "2026-12-16",
 "/guides/visa-interview-preparation-pakistan": "2026-11-21",
 "/guides/visa-refused-what-to-do": "2026-12-02",
@@ -211,5 +211,5 @@
 "/visa-services/schengen-visa": "2026-12-05",
 "/visa-services/student-visa": "2026-12-16",
 "/visa-services/tourist-visa": "2026-12-16",
-"/visa-updates": "2026-12-02"
+"/visa-updates": "2026-12-16"
 }
