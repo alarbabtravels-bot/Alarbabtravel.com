@@ -161,7 +161,7 @@ CHECKED_NOV = {"thailand", "italy", "singapore", "indonesia", "uzbekistan", "bah
 UPDATED_NOV, TODAY_NOV = "November 2026", "2026-11-11"
 LASTMOD_NOV_PREFIX = ("/countries/united-kingdom", "/countries/canada", "/countries/australia")
 LASTMOD_NOV_URLS = {"/visa-updates", "/", "/guides/schengen-travel-insurance-from-pakistan", "/travel-insurance", "/visa-appointments", "/guides/schengen-visa-requirements-from-pakistan"}
-CHECKED_DEC = {"austria", "switzerland"}   # v49 GEO round: official facts read 5 Dec 2026 (patch_v48)
+CHECKED_DEC = {"austria", "switzerland", "thailand", "sri-lanka"}   # v49 GEO round: official facts read 5 Dec 2026 (patch_v48)
 UPDATED_DEC, TODAY_DEC = "December 2026", "2026-12-05"
 def upd_of(c):
     return UPDATED_DEC if c["slug"] in CHECKED_DEC else UPDATED_NOV if c["slug"] in CHECKED_NOV else UPDATED
@@ -509,7 +509,7 @@ OFFICIAL.setdefault("portugal", []).extend([("Portugal visa information for Paki
 OFFICIAL.setdefault("jordan", []).append(("Ministry of Interior of Jordan: restricted and non-restricted countries", "https://moi.gov.jo/EN/Pages/Restricted_and_Non_Restricted_Countries_Nationalities"))
 REGION_OFFICIAL = {
  "united-kingdom": [("UK Standard Visitor visa (GOV.UK)", "https://www.gov.uk/standard-visitor")],
- "united-states": [("US visitor visas (travel.state.gov)", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"), ("DS-160 online form (CEAC)", "https://ceac.state.gov/genniv/")],
+ "united-states": [("US visa information for Pakistan (USTravelDocs)", "https://www.ustraveldocs.com/pk/en/nonimmigrant-visa"), ("US visitor visas (travel.state.gov)", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"), ("DS-160 online form (CEAC)", "https://ceac.state.gov/genniv/")],
  "canada": [("Visit Canada (IRCC)", "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html")],
  "australia": [("Visitor visa subclass 600 (Home Affairs)", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600"), ("Visitor visa 600: Tourist stream, apply outside Australia (Home Affairs)", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas")],
  "schengen": [("Schengen visa policy (European Commission)", "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en")],
@@ -695,6 +695,8 @@ def visa_route(c):
         return ROUTE_OVERRIDE[c["slug"]]
     if c["slug"] in ONLINE_ROUTE:
         return ONLINE_ROUTE[c["slug"]]
+    if c["region"] == "schengen":   # before the OFFICIAL rule: an official link must not turn Italy, Greece or Sweden into an "online e-visa"
+        return "Schengen visa (embassy / visa centre)"
     if c["slug"] in OFFICIAL and c["region"] not in ("oceania",):
         return "Online e-visa"
     t = (c["intro"] + " " + c["description"] + " " + " ".join(c["docs_clean"])).lower()
@@ -3148,15 +3150,66 @@ def schengen_hub_extra():
      'Pick the country first, from your nights, then use that country&#39;s own system.</p><p style="margin-top:10px">More help: <a class="il" href="/guides/visa-appointment-booking-pakistan">visa appointment booking</a> and <a class="il" href="/guides/schengen-visa-requirements-from-pakistan">Schengen requirements with all 29 countries compared</a>.</p></div>'
      f'<div class="block" id="notes"><h2>Country notes: where and how to apply</h2><ul class="checks">{notes}</ul><p class="note" style="margin-top:12px">Rules change, so open the source before you apply. The embassy makes the final decision.</p></div>')
 
+UST = "https://www.ustraveldocs.com/pk/en/"
+def _src(n, u):
+    return f'<p class="note" style="margin-top:12px">Source: <a class="link" href="{u}" target="_blank" rel="noopener nofollow">{n} ↗</a>, read on 16 December 2026. Rules change, so check the official page before you apply.</p>'
+
+def _ul(items, cls="checks"):
+    return f'<ul class="{cls}">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+def region_top(r):
+    """Quick answer near the top of the USA page (facts from USTravelDocs, the official US visa service for Pakistan)."""
+    if r["slug"] != "united-states":
+        return ""
+    return (f'<div class="block answer" id="answer"><h2>USA visit visa from Pakistan: quick answer</h2><p>Pakistani passport holders need a B1/B2 visa to visit the USA for business, tourism or family. '
+            f'You submit the DS-160 form online, pay the visa application fee, book an appointment and attend an interview at the US Embassy in Islamabad or the US Consulate General in Karachi. '
+            f'Since 11 August 2025 almost every applicant in Pakistan needs an in-person interview, including children under 14 and people over 79.</p>'
+            f'<p>{NAME} prepares your DS-160, documents and interview practice in Blue Area, Islamabad; <a class="link" href="{wa("Hi, I need help with a USA visit visa.")}" target="_blank" rel="noopener">start with a free WhatsApp check</a>. The consular officer makes the decision.</p>'
+            + _src("USTravelDocs, Pakistan", UST + "nonimmigrant-visa") + '</div>')
+
+def region_extra_blocks(r):
+    if r["slug"] != "united-states":
+        return ""
+    return (
+     '<div class="block" id="steps-official"><h2>USA visa steps in Pakistan, in the official order</h2><ol class="steps">' + steps_html([
+        ("Choose the visa type", "B1 is for business, B2 for tourism, and B1/B2 covers both. Pakistani nationals cannot use the Visa Waiver Program."),
+        ("Submit the DS-160 online", "Every applicant needs their own form, children included. Pick the same city, Islamabad or Karachi, where you will book the interview."),
+        ("Pay the application fee", "You can pay in cash at Bank Alfalah branches, by electronic funds transfer, or by card. The fee is not refunded and cannot be moved to another person."),
+        ("Book the appointment", "Appointments are booked online only. The call centre cannot book one for you. USTravelDocs advises applying at least three months before you travel."),
+        ("Attend the interview", "Bring your passport and the printed DS-160 confirmation page. Its barcode must match the one on your appointment."),
+        ("Collect your passport", "If the visa is approved, you get an email and an SMS when the passport is ready at the pick-up location you chose.")]) + '</ol>'
+     + _src("USTravelDocs, how to apply", UST + "step-4") + '</div>'
+     '<div class="block" id="time"><h2>How long does a USA visa take from Pakistan?</h2><p>There are two separate waits. The first is for the interview date, which changes through the year and differs between Islamabad and Karachi. '
+     'The second starts after the interview: USTravelDocs says visa processing typically takes five working days.</p>'
+     '<p style="margin-top:12px">Some cases are refused under section 221(g) because a document is missing or more checks are needed. This is called administrative processing. Most of these cases are resolved within 180 days of the interview, so leave plenty of time and do not buy a ticket before you have the visa.</p>'
+     + _src("USTravelDocs, section 221(g)", UST + "221g") + '</div>'
+     '<div class="block" id="renewal"><h2>Renewing a US visa: who can skip the interview?</h2><p>Only a small group of applicants can apply without an interview. For a B1/B2 renewal, all of these must be true:</p>'
+     + _ul(["Your B1, B2 or B1/B2 visa is still valid or expired within the past 12 months.", "You were at least 18 when that visa was issued.", "It was issued for five years, or within 30 days of five years, with multiple entries.",
+            "All ten fingerprints were taken when it was issued.", "It was not lost, stolen or revoked.", "You have never been refused a US visa, unless that refusal was overcome or waived.", "You apply in the consular district where you live."])
+     + '<p style="margin-top:12px">Meeting these points does not mean the visa will be issued, and the officer can still call you for an interview. Send us a photo of your old visa and we check which route fits.</p>'
+     + _src("USTravelDocs, renew my visa", UST + "renew-visa") + '</div>'
+     '<div class="block" id="urgent"><h2>Urgent and group appointments</h2><p>For an unforeseen need such as a medical emergency, a funeral or a school start date, you can ask for an earlier interview. You must first submit the DS-160, pay the fee and book the first available date, '
+     'and you need proof of the urgency. You can make only one such request. Groups of 10 or more people travelling together, including families, can ask for a group appointment.</p>'
+     + _src("USTravelDocs, expedited appointments", UST + "expedited-appointment") + '</div>')
+
+REGION_FAQ_EXTRA = {"united-states": [
+ ("Do children need an interview for a US visa in Pakistan?", "Generally yes. Since 11 August 2025 applicants under 14 and over 79 also need an in-person interview in Pakistan, with a few exceptions. Each child needs a separate DS-160."),
+ ("Can I apply for a US visa in Lahore?", "Interviews are held at the US Embassy in Islamabad and the US Consulate General in Karachi. You pick one of them on the DS-160 and must book your appointment in the same city."),
+ ("What happens if my DS-160 number does not match my appointment?", "You will not be able to attend the interview. Check that the barcode number on your DS-160 is the one in your appointment profile, and update the profile if you filled in a new form."),
+ ("Can someone come with me to the US visa interview?", "In Islamabad only applicants with an appointment are admitted. A parent can come with a child under 18, and must come with a child under 14. One family member can help an applicant with a medical condition or difficulty walking."),
+ ("Can AL ARBAB get me a US visa?", "No agency can. We prepare the DS-160 and documents, book the appointment through the official system and practise the interview with you. The consular officer makes the decision."),
+]}
+
 def build_region(r):
     url = f"/countries/{r['slug']}"
     cs = by_rank(BY_REGION.get(r["slug"], []))
     vt = "".join(f'<a class="vt" href="{url}/visa/{v["slug"]}"><h3>{e(v["name"])}</h3><p>{e(v["heroText"])}</p><div class="meta"><span>⏱ {e(v["processingTime"])}</span></div><span class="go">View requirements &amp; fees →</span></a>' for v in r["visas"])
     reqs = "".join(f"<li>{e(x)}</li>" for x in r["generalRequirements"])
-    faqs = [(f["q"], f["a"]) for f in r["faqs"]] + (SCH_FAQS if r["slug"] == "schengen" else [])
+    faqs = [(f["q"], f["a"]) for f in r["faqs"]] + (SCH_FAQS if r["slug"] == "schengen" else []) + REGION_FAQ_EXTRA.get(r["slug"], [])
     cb = f'<div class="block"><h2>Select your destination country</h2><p>We handle appointments and documentation for all {len(cs)} countries listed below.</p><div class="tiles" style="margin-top:14px">{"".join(tile(c) for c in cs)}</div></div>' if cs else ""
     fb = f'<div class="block"><h2>{e(r["name"])} visa FAQs</h2>{faq_html(faqs)}</div>' if faqs else ""
     main = f'''<div class="stack">
+{region_top(r)}
 {tier_block_region(r)}
 <div class="block"><h2>Expert immigration guidance for {e(r["name"])}</h2><p>{e(r["intro"])}</p></div>
 {cb}
@@ -3164,6 +3217,7 @@ def build_region(r):
 <div class="block"><h2>General requirements</h2><ul class="docs">{reqs}</ul></div>
 <div class="block"><h2>Application process</h2><ol class="steps">{steps_html([(s["title"], s["desc"]) for s in r["stepByStep"]])}</ol></div>
 {schengen_hub_extra() if r["slug"] == "schengen" else ""}
+{region_extra_blocks(r)}
 {region_guides_block(r)}
 {fb}
 {"" if r["slug"] not in REGION_OFFICIAL else '<div class="block"><h2>Official sources</h2><ul class="srcs">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener nofollow">{e(n)} ↗</a></li>' for n, u in REGION_OFFICIAL[r["slug"]]) + "</ul></div>"}
@@ -3210,6 +3264,35 @@ def sub_visa_links_block(h="Visitor and business visas for the UK, USA, Canada a
     return (f'<div class="block"><h2>{e(h)}</h2><p>Document checklists and official sources for each visa type:</p><ul class="checks">'
             + "".join(f'<li><a class="il" href="{u}">{e(n)}</a></li>' for u, n in SUB_VISA_LINKS) + "</ul></div>")
 
+def sub_extra(r, v):
+    k = (r["slug"], v["slug"])
+    if k == ("united-states", "b1-b2-visa"):
+        return ('<div class="block" id="ds160"><h2>DS-160 rules that stop people at the gate</h2>' + _ul([
+                  "Submit the form at least two business days before the interview.", "Answer in English. Only your full name is also written in your native alphabet.",
+                  "Write down the Application ID. The session closes after 20 minutes without activity.", "Print the confirmation page. Handwritten or typed applications are not accepted.",
+                  "The barcode number, which starts with AA, must match the one on your appointment.", "Use a photo taken in the last six months, 5 x 5 cm, on a white background and without glasses.",
+                  "Check every answer before you sign. A false statement can make you ineligible to enter the United States."]) + _src("USTravelDocs, DS-160", UST + "step-2") + '</div>'
+                '<div class="block" id="interview-day"><h2>What not to bring to the US Embassy in Islamabad</h2><p>There is no storage for these items, and security will send you back to leave them elsewhere:</p>' + _ul([
+                  "Mobile phones, tablets, smart watches, remote keys and any other electronic device", "Backpacks, briefcases, large handbags and zip folders; carry your papers in a plastic bag",
+                  "Food and drinks", "Sealed envelopes or packages", "Cigarettes, matches and lighters", "Perfume, powder and other cosmetics", "Scissors, nail files and other sharp objects"])
+                + _src("USTravelDocs, attend your interview", UST + "step-5") + '</div>')
+    if k == ("united-states", "business-visa"):
+        return ('<div class="block" id="b1"><h2>Is there a separate US business visa?</h2><p>For a short business trip you apply for the B1 visa, or B1/B2 if you also plan tourism. The form, fee, appointment and interview are the same as for a '
+                '<a class="il" href="/countries/united-states/visa/b1-b2-visa">B1/B2 visitor visa</a>; what changes is the proof of your business purpose. A job in the USA needs a work visa and a petition filed by the employer, which is a different process and not a service we offer.</p>'
+                '<p style="margin-top:12px">An unforeseen business need can qualify for an earlier interview, but only after you have paid the fee and booked a normal appointment.</p>' + _src("USTravelDocs, visa types", UST + "step-1") + '</div>')
+    if k == ("united-kingdom", "business-visa"):
+        return ('<div class="block" id="allowed"><h2>What you can do on a UK business visit</h2><p>A short business trip uses the same <a class="il" href="/countries/united-kingdom/visa/standard-visitor-visa">Standard Visitor visa</a> as tourism. You can stay up to 6 months, and you must not be paid by a UK organisation or client. GOV.UK allows you to:</p>'
+                + _ul(["attend meetings, interviews, conferences and seminars", "negotiate and sign deals and contracts", "attend trade fairs to promote your business, but not to sell", "get work-related training if you are employed overseas",
+                       "carry out site visits and inspections", "oversee goods and services a UK company provides to your company overseas"])
+                + '<p style="margin-top:12px">Any other paid or unpaid work in the UK needs a work visa, which we do not offer.</p>' + _src("GOV.UK, visit on business", "https://www.gov.uk/standard-visitor/visit-on-business") + '</div>')
+    if k == ("united-kingdom", "standard-visitor-visa"):
+        return ('<div class="block" id="form"><h2>What the UK online form asks you</h2><p>Have these answers ready before you start. They must match your documents:</p>'
+                + _ul(["your travel dates and where you will stay", "how much the trip will cost", "your home address and how long you have lived there", "your parents' names and dates of birth", "how much you earn in a year",
+                       "any criminal, civil or immigration offences", "your travel history for the past 10 years, if asked", "who is paying for the trip, with name and address", "family members in the UK, with address and passport number"])
+                + '<p style="margin-top:12px">Every family member needs their own application and appointment. Documents that are not in English or Welsh need a certified translation.</p>'
+                + _src("GOV.UK, apply for a Standard Visitor visa", "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa") + '</div>')
+    return ""
+
 def build_region_visa(r, v):
     url = f"/countries/{r['slug']}/visa/{v['slug']}"
     reqs = "".join(f"<li>{e(x)}</li>" for x in v["requirements"])
@@ -3233,6 +3316,7 @@ def build_region_visa(r, v):
 {tier_block(r["name"], vtier, lname)}
 <div class="block"><h2>Expert processing for {e(r["name"])} {e(lname)}s</h2><p>{NAME} ensures your {e(lname)} application for {e(r["name"])} is meticulously prepared. We guide you through the entire process, minimizing errors and maximizing your chances of approval.</p>{claim}</div>
 <div class="block"><h2>Required documents checklist</h2><ul class="docs">{reqs}</ul></div>
+{sub_extra(r, v)}
 <div class="block"><h2>Processing time &amp; cost</h2><div class="facts" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Processing time</small><b>{e(v["processingTime"])}</b></div><div><small>Cost</small><b>Today's price on WhatsApp</b></div></div><p class="note" style="margin-top:12px">Embassy charges change often, so we don't publish them. Message us for the current all-in cost for your case.</p></div>
 {region_extra}
 <div class="block"><h2>Expert tips</h2><ul class="tips">{tips}</ul></div>
@@ -3351,7 +3435,7 @@ def build_country(c):
     st = [(s["title"], s["desc"]) for s in r["stepByStep"]] if len(r["stepByStep"]) >= 3 else PROCESS
     proc = vv["processingTime"] if vv else "Embassy dependent"
     faqs = [(f"What documents do I need for {an(c['name'])} visa from Pakistan?", "The main documents are: " + "; ".join(c["docs_clean"][:6]) + ". The full checklist is on this page."),
-            (f"How much does {an(c['name'])} visa cost from Pakistan?", "Embassy charges change often, so we don't publish them. Message us on WhatsApp and we confirm the current all-in cost for your case before you pay anything."),
+            (f"How much does {an(c['name'])} visa cost from Pakistan?", c.get("cost_note") or "Embassy charges change often, so we don't publish them. Message us on WhatsApp and we confirm the current all-in cost for your case before you pay anything."),
             (f"How long does {c['name']} visa processing take?", f"{proc} Processing can take longer in peak season."),
             ((f"Can AL ARBAB TRAVEL AND TOURS apply for my {c['name']} visa from Islamabad?",
               f"Yes. We process and follow up {c['name']} visit visa applications from our Blue Area office: document checklist, file preparation, submission and follow-up. "
@@ -3388,8 +3472,8 @@ def build_country(c):
 {official_facts(c)}
 <div class="block" id="about"><h2>{e(c["name"])} visa services in Islamabad</h2><p>{e(c["intro"])}</p></div>
 {focus_block}{capital_block(c)}
-<div class="block" id="fee"><h2>{e(c["name"])} visa cost &amp; processing time</h2><div class="feebox" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Processing time</small><b>{e(proc)}</b></div><div><small>Cost</small><b>Today's price on WhatsApp</b></div></div>
-<p style="margin-top:12px">Embassy charges change with exchange rates and policy, so we don't publish them. Send us your travel dates and we confirm the current all-in cost for your case. No payment until you agree.</p>
+<div class="block" id="fee"><h2>{e(c["name"])} visa cost &amp; processing time</h2><div class="feebox" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Processing time</small><b>{e(proc)}</b></div><div><small>Cost</small><b>{e(c["cost_label"]) if c.get("cost_label") else "Today's price on WhatsApp"}</b></div></div>
+<p style="margin-top:12px">{e(c["cost_note"]) if c.get("cost_note") else "Embassy charges change with exchange rates and policy, so we don't publish them. Send us your travel dates and we confirm the current all-in cost for your case. No payment until you agree."}</p>
 <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn wa" href="{wa("Hi, what is the total cost for a " + c["name"] + " visa?")}" target="_blank" rel="noopener">💬 Ask today's price</a><a class="link" href="/guides/visa-requirements-for-pakistani-passport">Compare {len(COUNTRIES)} country guides →</a></p></div>
 {only_block}
 <div class="block" id="documents"><h2>Required documents for {e(c["name"])} visa</h2>{grouped}<p class="note" style="margin-top:14px">Requirements can change; we give you an updated checklist for your exact case. <a class="link" href="/eligibility-check?d={c["slug"]}">Get your personal checklist →</a> · <a class="link" href="/guides/visa-documents-explained">What each document means →</a></p></div>
@@ -3566,7 +3650,8 @@ def build_air():
     feats = "".join(feat(*x) for x in [("✅", "DTS licensed", "Licensed by the Department of Tourist Services, Government of Pakistan."), ("🌍", "International Routes", "All major airlines worldwide."), ("💸", "Fares", "Fares quoted on WhatsApp for your dates, with clear fees."), ("🕑", "Support", "Booking changes handled Mon–Sat, 9am–8pm.")])
     rt = "".join(f'<div class="route"><span class="c">{c}</span><b><a href="{route_url(n)}">Islamabad → {n}</a></b><small>{al}</small><a href="{route_url(n)}">Route details &amp; fares →</a></div>' for n, c, al in ROUTES)
     chk = "".join(f"<li>{x}</li>" for x in ["Passport validity must be at least 6 months.", "Check transit visa requirements for layovers.", "Ensure your name matches your passport exactly.", "Verify baggage allowance (2PC vs 30KG)."])
-    content = f'''{sec("Why book flights with us", "", f'<div class="grid g4">{feats}</div>')}
+    content = f'''{air_top()}
+{sec("Why book flights with us", "", f'<div class="grid g4">{feats}</div>')}
 <section class="sec reveal"><div class="split"><div class="prose"><span class="eyebrow">Global network</span><h2>Flights from Islamabad to destinations worldwide</h2><p>As a licensed travel agency, we book tickets with major airlines. Send your route and dates and we check availability and fares for you.</p><div class="kw"><span>E-Tickets</span><span>Group Discounts</span><span>Student Fares</span><span>Multi-city Routes</span></div></div>
 <div class="prose" style="align-content:center"><span class="eyebrow">Fare quotes</span><div class="big" style="font-size:clamp(30px,4vw,48px)">WhatsApp</div><p>Ready to fly? Send us your route and dates. We reply during office hours.</p><p><a class="btn wa" href="{WA}" target="_blank" rel="noopener">Contact ticketing officer</a></p></div></div></section>
 {sec("Popular flight routes from Islamabad", "Our most frequently booked international sectors and the top airlines servicing them.", f'<div class="grid g4">{rt}</div>')}
@@ -3578,11 +3663,12 @@ def build_air():
 <div><h3>Special student discounts</h3><p>Discounted tickets with extra baggage allowances on airlines like Virgin Atlantic, Etihad, and British Airways. Bring your university offer letter and save on your first journey abroad.</p></div></div>
 <h3>Ticketing checklist</h3><ul class="checks">{chk}</ul>
 <h3>Changes &amp; cancellations</h3><p>Flight cancelled? Need a date change? Message us on WhatsApp and we handle it as the airline's fare rules allow. Support: Mon–Sat, 9am–8pm.</p></div></section>
+{air_before_buy()}
 {air_hub_extra()}
 {sec("Frequently asked questions", "Everything you need to know about booking flights with us.", faq_html(FAQ_AIR + AIR_FAQS2))}
 {cta_band("Ready to fly?")}'''
     acts = f'<a class="btn wa" href="{wa("Hi, I need a flight quote.")}" target="_blank" rel="noopener">💬 Get a fare quote</a><a class="btn light" href="/partner-airlines">Airlines we book</a>'
-    ph = pagehead("Air ticketing", "Air tickets on every<br>major airline", "Tickets on major airlines, domestic and international. Support: Mon–Sat, 9am–8pm.", PGPIC["pg-air"], alt="Airliner at an airport at sunset", actions=acts)
+    ph = pagehead("Air ticketing", "Air ticketing agency<br>in Islamabad", "Domestic and international tickets on major airlines, from our Blue Area office. Support: Mon–Sat, 9am–8pm.", PGPIC["pg-air"], alt="Airliner at an airport at sunset", actions=acts)
     body = shell("/air-ticketing", [("Home", "/"), ("Air Ticketing", None)], ph, content)
     ld = [crumbs_ld([("Home", "/"), ("Air Ticketing", "/air-ticketing")]), faq_ld(FAQ_AIR + AIR_FAQS2), service_ld("Air ticketing in Islamabad", "Air ticketing on major airlines, with e-tickets.", "/air-ticketing", {"serviceType": "Air ticketing"})]
     page("/air-ticketing", "Air Ticketing Agency Islamabad | Flight Tickets | AL ARBAB",
@@ -4270,6 +4356,34 @@ AIR_FAQS2 = [
  ("Can you book a flight reservation for my visa file?", "Yes. See our flight and hotel reservation for visa service. Many embassies ask for a reservation rather than a paid ticket, so confirm what your embassy expects before you buy."),
  ("What time can I reach you?", "Support is available Monday to Saturday, 9am to 8pm, on WhatsApp and phone."),
 ]
+
+AIR_ENTRY = [   # entry rules already sourced on our country pages (official sites), linked from there
+ ("Thailand", "/countries/south-asia/thailand", "Print the e-Visa approval email for the airline. Fill in the free Thailand Digital Arrival Card 3 days before arrival."),
+ ("Malaysia", "/countries/south-asia/malaysia", "Visa needed before travel. Submit the Malaysia Digital Arrival Card (MDAC) three days before arrival."),
+ ("Indonesia", "/countries/south-asia/indonesia", "No visa on arrival for a Pakistani passport. Submit the arrival card within 3 days before arriving."),
+ ("Singapore", "/countries/south-asia/singapore", "A valid entry visa is needed. Give a working email address in the SG Arrival Card."),
+ ("Sri Lanka", "/countries/south-asia/sri-lanka", "Get the ETA before you arrive. The 30-day tourist ETA is free for Pakistani passports."),
+ ("Vietnam", "/countries/south-asia/vietnam", "e-Visa holders must use the border gates the government has listed."),
+ ("United Kingdom", "/countries/united-kingdom", "You can apply for the visit visa at the earliest 3 months before you travel."),
+ ("United States", "/countries/united-states", "Do not buy a ticket until you have the visa in hand."),
+]
+
+def air_top():
+    return (f'<section class="sec reveal"><div class="block answer" id="answer"><h2>Air ticket agency in Islamabad: quick answer</h2><p>{NAME} is a DTS-licensed travel agency in Eagle Plaza, Blue Area, Islamabad. We quote and issue air tickets on {len(DATA["airlines"])} airlines, '
+            f'including PIA, Emirates, Qatar Airways, Turkish Airlines, Saudia and Thai Airways. Send your route, dates and passport name on WhatsApp, choose a fare, and the e-ticket is issued after payment.</p>'
+            f'<p>Visit the office or <a class="link" href="{wa("Hi, I need a flight quote.")}" target="_blank" rel="noopener">ask for a fare on WhatsApp</a>, {HOURS}.</p></div></section>')
+
+def air_before_buy():
+    rows = "".join(f'<li><span><a class="il" href="{u}"><b>{e(n)}</b></a>: {e(t)}</span></li>' for n, u, t in AIR_ENTRY)
+    return ('<section class="sec reveal"><div class="block" id="before-buying"><h2>Check this before you buy a ticket on a Pakistani passport</h2><p>A cheap ticket is wasted if the visa or the arrival card is missing. These are the points we check with you first:</p>'
+            '<ul class="checks" style="margin-top:12px">' + rows + '</ul>'
+            '<p class="note" style="margin-top:12px">The official source for each point is on the country page. Rules change, so ask us to confirm before you pay.</p></div></section>'
+            '<section class="sec reveal"><div class="block" id="asia-routes"><h2>Islamabad to Asia: Bangkok, Kuala Lumpur, Tashkent and more</h2><p>We also quote Islamabad to Bangkok, Phuket, Kuala Lumpur, Singapore, Jakarta, Bali, Colombo, Kathmandu, Dhaka, Tashkent, Dushanbe and Baku. '
+            'Airlines we book with a hub in the region include Thai Airways (Bangkok), Batik Air Malaysia (Kuala Lumpur), Uzbekistan Airways (Tashkent), Air China (Beijing) and China Southern (Guangzhou). '
+            'Direct flights and connections change with the season, so we check what is running on your dates.</p>'
+            '<p style="margin-top:12px">Want the hotel and visa arranged too? See our <a class="il" href="/packages">holiday packages from Islamabad</a>.</p></div></section>'
+            '<section class="sec reveal"><div class="block" id="reservation"><h2>Do you need a paid ticket or a reservation?</h2><p>If the visa is still pending, many embassies ask for a reservation in the file rather than a paid ticket. A reservation shows your planned route and dates. A paid ticket ties up your money, and the airline\'s fare rules decide how much comes back if the visa is refused. '
+            'Tell us which embassy you are applying to and we tell you which one it asks for. More on <a class="il" href="/flight-hotel-reservation-for-visa">flight and hotel reservations for a visa</a>.</p></div></section>')
 
 def air_hub_extra():
     cats = {}
@@ -4991,6 +5105,8 @@ def cdn_rewrite(html):
 
 def write_all():
     bad = [u for u, (h, _, _) in PAGES.items() if re.search(r"\bIATA\b", re.sub(r"<script[^>]*>.*?</script>", "", h, flags=re.S))]
+    wrong_route = [u for u, (h, _p, _n) in PAGES.items() if u.startswith("/countries/schengen/") and "nline e-visa" in h]
+    assert not wrong_route, f"Schengen page says online e-visa: {wrong_route[:5]}"
     assert not bad, f"IATA still mentioned on: {bad[:10]}"
     # The success-rate claim may appear only on Asian visit visa pages, worded exactly as SUCCESS_CLAIM + SUCCESS_NOTE.
     asian_pages = {c["url"] for c in COUNTRIES.values() if asian_claim(c)} | {f"/countries/{r['slug']}/visa/visit-visa" for r in DATA["regions"] if r["slug"] in ASIAN_REGIONS}

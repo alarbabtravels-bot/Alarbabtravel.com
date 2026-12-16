@@ -246,7 +246,7 @@
      "Proof of Lodging (Hotel booking for the entire stay in Italy and Schengen zone)",
      "Personal Bank Statement (last 6 months) and Account Maintenance Certificate",
      "Proof of Occupation (Employment letter, business ownership proof, or student ID)",
-     "Income Tax Returns (FBR) for the last 2 years",
+     "Income Tax Returns (FBR) for the last 3 years",
      "NADRA Family Registration Certificate (FRC) in English, with apostille",
      "Polio Vaccination Certificate (if applicable/requested)",
      "Cover Letter detailing the trip",
@@ -314,7 +314,8 @@
       "Does Italy need an apostille on the FRC?",
       "Yes. The Embassy of Italy's tourist visa checklist (June 2026) asks for a NADRA Family Registration Certificate in English bearing an apostille, and says documents issued by Pakistani authorities must be apostilled."
      ]
-    ]
+    ],
+    "lead": "Pakistani passport holders need a Schengen visa for Italy. You submit the file at the BLS-Intiana centre for the area where you live (Islamabad, Lahore, Multan, Faisalabad, Karachi or Quetta), with an appointment booked on the official Intiana website."
    },
    {
     "slug": "spain",
@@ -1689,14 +1690,19 @@
       "https://www.thaievisa.go.th/"
      ],
      [
+      "All passengers must complete the Thailand Digital Arrival Card (TDAC). Foreign visitors submit it 3 days before they arrive, and the official website charges no fee.",
+      "Thailand Digital Arrival Card, Immigration Bureau",
+      "https://tdac.immigration.go.th/arrival-card/"
+     ],
+     [
       "The Embassy or Consulate-General may ask for an interview or more documents. Applying does not mean a visa will be granted, and visa fees are non-refundable.",
       "Thai e-Visa official website (Ministry of Foreign Affairs of Thailand)",
       "https://www.thaievisa.go.th/"
      ],
      [
-      "The Royal Thai Embassy in Islamabad lists its visa section on (+92-51) 8431270-80, extensions 1122 and 1166. Visa section hours: Monday to Friday, 9:00-13:00 and 14:00-17:00.",
+      "The Royal Thai Embassy in Islamabad lists its visa section on (+92-51) 8431270-80, extensions 1122 and 1166. Visa service hours are Monday to Friday, 9:30 to 13:00.",
       "Royal Thai Embassy, Islamabad",
-      "https://islamabad.thaiembassy.org/en/index"
+      "https://islamabad.thaiembassy.org/en/page/65466-visa-timing-and-holidays"
      ],
      [
       "To visit the visa section you must take the Diplomatic Shuttle; the embassy lists a fee of 2,000 rupees for it and asks visitors to bring identification, preferably the passport.",
@@ -1720,8 +1726,13 @@
      [
       "Can I apply for the Thai e-Visa while I am in Thailand?",
       "No. The official e-Visa website says you can apply only while you are not in Thailand."
+     ],
+     [
+      "What is the Thailand Digital Arrival Card (TDAC)?",
+      "It is an online arrival form that every passenger must complete. You submit it 3 days before you arrive in Thailand on tdac.immigration.go.th, and the official website charges no fee. It is not a visa: you still need your Thai e-Visa."
      ]
-    ]
+    ],
+    "lead": "Pakistani passport holders need a visa before travelling to Thailand. You apply on the official Thai e-Visa website and the approval comes by email, so you usually do not visit the embassy. Before you fly, you also fill in the free Thailand Digital Arrival Card."
    },
    {
     "slug": "malaysia",
@@ -1850,7 +1861,10 @@
       "How long can I stay in Sri Lanka on the free tourist visa?",
       "30 days. Double entry is allowed within that 30-day validity, counted from the date of first arrival. To stay longer you apply for a visa extension and pay the fee that applies."
      ]
-    ]
+    ],
+    "lead": "Pakistani passport holders need an Electronic Travel Authorization (ETA) before arriving in Sri Lanka. Since 25 May 2026 the tourist ETA is free of charge for Pakistanis and valid for 30 days, with double entry.",
+    "cost_label": "Tourist ETA: free for Pakistanis",
+    "cost_note": "The 30-day tourist ETA is free of charge for Pakistani passport holders, according to the official ETA website. If you want us to prepare and submit it, we tell you our service charge on WhatsApp before you pay anything. Staying longer than 30 days needs a paid extension."
    },
    {
     "slug": "maldives",
@@ -4315,7 +4329,7 @@
     },
     {
      "q": "How long is the B1/B2 visa valid for?",
-     "a": "Typically, Pakistani citizens are issued 5-year multiple-entry visas."
+     "a": "It is often issued for five years with multiple entries, but the consular officer decides the validity. How long you can stay on each visit is decided by the US officer when you arrive."
     },
     {
      "q": "What is the DS-160 form?",
@@ -4344,7 +4358,7 @@
       "Family Registration Certificate (FRC)"
      ],
      "fees": "$185 Embassy Fee + Service Charges",
-     "processingTime": "Interview dependent (can be immediate or take 4-8 weeks if administrative processing occurs).",
+     "processingTime": "Typically 5 working days after the interview; longer if more checks are needed (USTravelDocs).",
      "tips": [
       "Be honest and consistent during the interview.",
       "Keep your answers concise and directly address the officer's questions.",
@@ -4368,7 +4382,7 @@
       "Cover Letter from the local company"
      ],
      "fees": "Varies.",
-     "processingTime": "Typically 2 to 4 weeks.",
+     "processingTime": "Typically 5 working days after the interview; longer if more checks are needed (USTravelDocs).",
      "tips": [
       "Ensure the invitation letter clearly states the purpose and duration of the trip.",
       "Show strong company financials."
@@ -4491,7 +4505,7 @@
       "Cover Letter from the local company"
      ],
      "fees": "Varies.",
-     "processingTime": "Typically 2 to 4 weeks.",
+     "processingTime": "Usually within 3 weeks after your visa centre appointment (GOV.UK).",
      "tips": [
       "Ensure the invitation letter clearly states the purpose and duration of the trip.",
       "Show strong company financials."
