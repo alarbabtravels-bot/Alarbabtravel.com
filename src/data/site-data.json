@@ -6268,5 +6268,321 @@
    "link": "/pakistan-visa"
   }
  ],
- "umrah_monthly": []
+ "umrah_monthly": [
+  {
+   "airline": "AirSial",
+   "from": "Islamabad",
+   "code": "ISB",
+   "days": 14,
+   "label": "14 days",
+   "via": "",
+   "ramadan": false,
+   "baggage": "20 kg checked and 7 kg hand carry, both ways",
+   "dates": [
+    [
+     "2026-12-24",
+     "2027-01-07"
+    ]
+   ],
+   "hotels": [
+    [
+     "shuttle",
+     10,
+     4,
+     ""
+    ],
+    [
+     "1200",
+     0,
+     0,
+     ""
+    ],
+    [
+     "700",
+     0,
+     0,
+     ""
+    ],
+    [
+     "600",
+     0,
+     0,
+     ""
+    ]
+   ]
+  },
+  {
+   "airline": "AirSial",
+   "from": "Islamabad",
+   "code": "ISB",
+   "days": 21,
+   "label": "21 days",
+   "via": "",
+   "ramadan": false,
+   "baggage": "20 kg checked and 7 kg hand carry, both ways",
+   "dates": [
+    [
+     "2026-12-24",
+     "2027-01-13"
+    ]
+   ],
+   "hotels": [
+    [
+     "shuttle",
+     15,
+     5,
+     ""
+    ],
+    [
+     "1200",
+     14,
+     6,
+     ""
+    ],
+    [
+     "700",
+     12,
+     8,
+     ""
+    ],
+    [
+     "600",
+     12,
+     9,
+     "about"
+    ]
+   ]
+  },
+  {
+   "airline": "Fly Jinnah",
+   "from": "Islamabad",
+   "code": "ISB",
+   "days": 21,
+   "label": "20 days",
+   "via": "",
+   "ramadan": false,
+   "baggage": "",
+   "dates": [
+    [
+     "2026-12-19",
+     "2027-01-08"
+    ],
+    [
+     "2026-12-21",
+     "2027-01-10"
+    ],
+    [
+     "2026-12-23",
+     "2027-01-11"
+    ],
+    [
+     "2026-12-24",
+     "2027-01-13"
+    ],
+    [
+     "2026-12-25",
+     "2027-01-14"
+    ],
+    [
+     "2026-12-26",
+     "2027-01-15"
+    ],
+    [
+     "2026-12-28",
+     "2027-01-17"
+    ],
+    [
+     "2026-12-30",
+     "2027-01-20"
+    ]
+   ],
+   "hotels": [
+    [
+     "shuttle",
+     15,
+     5,
+     "about"
+    ],
+    [
+     "1200",
+     14,
+     6,
+     "about"
+    ],
+    [
+     "700",
+     12,
+     8,
+     "about"
+    ],
+    [
+     "600",
+     12,
+     9,
+     "about"
+    ]
+   ]
+  },
+  {
+   "airline": "PIA",
+   "from": "Peshawar",
+   "code": "PEW",
+   "days": 21,
+   "label": "21 days",
+   "via": "",
+   "ramadan": false,
+   "baggage": "",
+   "dates": [
+    [
+     "2026-12-24",
+     "2027-01-13"
+    ],
+    [
+     "2026-12-31",
+     "2027-01-20"
+    ]
+   ],
+   "hotels": [
+    [
+     "shuttle",
+     15,
+     5,
+     ""
+    ],
+    [
+     "1200",
+     14,
+     6,
+     ""
+    ],
+    [
+     "700",
+     12,
+     8,
+     ""
+    ],
+    [
+     "600",
+     12,
+     8,
+     ""
+    ]
+   ]
+  },
+  {
+   "airline": "SalamAir",
+   "from": "Peshawar",
+   "code": "PEW",
+   "days": 21,
+   "label": "21 days",
+   "via": "Muscat",
+   "ramadan": false,
+   "baggage": "",
+   "dates": [
+    [
+     "2026-12-18",
+     "2027-01-07"
+    ],
+    [
+     "2026-12-21",
+     "2027-01-10"
+    ],
+    [
+     "2026-12-25",
+     "2027-01-14"
+    ]
+   ],
+   "hotels": [
+    [
+     "shuttle",
+     15,
+     5,
+     ""
+    ],
+    [
+     "1200",
+     14,
+     6,
+     ""
+    ],
+    [
+     "700",
+     12,
+     8,
+     ""
+    ],
+    [
+     "600",
+     12,
+     8,
+     ""
+    ]
+   ]
+  },
+  {
+   "airline": "Saudia",
+   "from": "Peshawar",
+   "code": "PEW",
+   "days": 21,
+   "label": "21 days",
+   "via": "",
+   "ramadan": true,
+   "baggage": "",
+   "dates": [
+    [
+     "2027-02-03",
+     "2027-02-24"
+    ]
+   ],
+   "hotels": [
+    [
+     "700",
+     14,
+     6,
+     "about"
+    ],
+    [
+     "600",
+     12,
+     9,
+     ""
+    ]
+   ]
+  },
+  {
+   "airline": "Saudia",
+   "from": "Peshawar",
+   "code": "PEW",
+   "days": 21,
+   "label": "21 days",
+   "via": "",
+   "ramadan": true,
+   "baggage": "",
+   "dates": [
+    [
+     "2027-02-24",
+     "2027-03-15"
+    ],
+    [
+     "2027-02-26",
+     "2027-03-19"
+    ]
+   ],
+   "hotels": [
+    [
+     "700",
+     14,
+     6,
+     "about"
+    ],
+    [
+     "600",
+     12,
+     9,
+     "about"
+    ]
+   ]
+  }
+ ],
+ "umrah_monthly_updated": "16 December 2026"
 }

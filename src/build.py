@@ -3793,6 +3793,7 @@ def umrah_pkg_extra(u):
 
 RAMADAN_FAQS = [
  ("When is Ramadan Umrah?", "Ramadan is expected to begin around 8 February 2027. It follows the moon sighting, so the exact start can move by a day. Confirm your dates before you book, and send them to us so we can check hotel and flight availability."),
+ ("Which Ramadan Umrah departures do you have for 2027?", "Our current 21 days Ramadan packages fly with Saudia from Peshawar to Jeddah, direct: 3 to 24 February, 24 February to 15 March, and 26 February to 19 March 2027. Seats change daily, so ask us on WhatsApp. For a departure from Islamabad, send us your dates."),
  ("How much does a Ramadan Umrah package cost?", "Prices change with the season, airfare and hotel availability, so we quote on the day for your dates. Choose Economy, 3 Star, 4 Star or 5 Star and send your dates on WhatsApp for today's price."),
  ("Which package should I choose for Ramadan?", "Choose by hotel distance, transport and stay length. The packages list standard hotels (1km+), 3 Star hotels (600m), walking distance or front-row 5 Star hotels. Use the comparison table on this page."),
  ("Is the visa included?", "Visa processing is listed in the Economy and 3 Star packages, and visa and insurance in the 4 Star package. The Saudi authorities issue the visa and make the final decision."),
@@ -3818,8 +3819,8 @@ def build_ramadan_umrah():
      '<div class="block" id="faqs"><h2>Ramadan Umrah FAQs</h2>' + faq_html(RAMADAN_FAQS) + '</div></div>')
     ol = "".join(f'<a href="{umrah_url(o)}">{e(o["title"])} <span>→</span></a>' for o in DATA["umrah"])
     aside = f'<aside class="aside">{ctacard("Ramadan Umrah")}<nav class="mini"><h3>Umrah packages</h3><a href="/umrah">All Umrah packages <span>→</span></a><a href="/umrah/14-days-umrah-package">14 days Umrah <span>→</span></a><a href="/umrah/21-days-umrah-package">21 days Umrah <span>→</span></a>{ol}</nav></aside>'
-    content = f'<div class="layout">{main}{aside}</div>{cta_band("Begin your sacred journey")}'
-    ph = pagehead("Umrah 2026", "Ramadan Umrah packages<br>from Islamabad", "Send your preferred Ramadan dates and we check hotels and flights for them. Visa file, hotels, flights and transport arranged from Blue Area, Islamabad.", UMRAH_IMG,
+    content = f'{umrah_form(21)}{umrah_month_cards(ramadan=True)}<div class="layout">{main}{aside}</div>{cta_band("Begin your sacred journey")}'
+    ph = pagehead("Umrah 2027", "Ramadan Umrah packages<br>from Islamabad", "Send your preferred Ramadan dates and we check hotels and flights for them. Visa file, hotels, flights and transport arranged from Blue Area, Islamabad.", UMRAH_IMG,
                   alt="Ramadan Umrah – Makkah", actions=f'<a class="btn wa" href="{wa("Hi, I want Ramadan Umrah package details.")}" target="_blank" rel="noopener">💬 Ramadan Umrah on WhatsApp</a>')
     body = shell("/umrah", [("Home", "/"), ("Umrah Packages", "/umrah"), ("Ramadan Umrah", None)], ph, content)
     ld = [crumbs_ld([("Home", "/"), ("Umrah Packages", "/umrah"), ("Ramadan Umrah", url)]),
@@ -3829,13 +3830,13 @@ def build_ramadan_umrah():
          body, ld, "ramadan umrah packages from islamabad, ramadan umrah packages, umrah packages islamabad", image=AU(UMRAH_IMG, 1200), priority="0.8")
 
 UMRAH_STAYS = [   # owner, 16 Dec 2026: new packages every month, 14 and 21 days, affordable rates
- {"d": 14, "url": "/umrah/14-days-umrah-package", "mk": 8, "md": 5,
+ {"d": 14, "url": "/umrah/14-days-umrah-package", "mk": 10, "md": 4,
   "why": "Two weeks suits people with limited leave from work or school, first-time pilgrims and families who want both cities without a long stay.",
   "fit": ["You have about two weeks of leave", "You want time in both Makkah and Madinah", "You want a lower hotel bill than a longer stay", "You are travelling with children who have school"],
-  "plan": [("Days 1 and 2: travel and Umrah", "Fly from Islamabad, reach your hotel in Makkah, rest, then perform Umrah."), ("Days 3 to 9: Makkah", "Prayers at Masjid al-Haram, with a day for ziarat if you want it."),
-           ("Days 9 to 13: Madinah", "Travel to Madinah for prayers at Masjid an-Nabawi and local ziarat."), ("Day 14: return", "Transfer to the airport and fly home.")],
+  "plan": [("Days 1 and 2: travel and Umrah", "Fly from Islamabad, reach your hotel in Makkah, rest, then perform Umrah."), ("Days 3 to 10: Makkah", "Prayers at Masjid al-Haram, with a day for ziarat if you want it."),
+           ("Days 11 to 14: Madinah", "Travel to Madinah for prayers at Masjid an-Nabawi and local ziarat."), ("Last day: return", "Transfer to the airport and fly home.")],
   "faqs": [("Is 14 days enough for Umrah?", "Yes. The Umrah itself is usually completed within a day. Fourteen days leave time for prayers in both Makkah and Madinah, and for rest after the flight."),
-           ("How many nights do I get in Makkah and in Madinah?", "You choose. One example is 8 nights in Makkah and 5 in Madinah. Tell us your preference and we quote for it.")]},
+           ("How many nights do I get in Makkah and in Madinah?", "You choose. Our 14 days budget package has 10 nights in Makkah and 4 in Madinah. Tell us your preference and we quote for it.")]},
  {"d": 21, "url": "/umrah/21-days-umrah-package", "mk": 12, "md": 8,
   "why": "Three weeks suits parents and older pilgrims who need a slower pace, and anyone who wants a longer stay in Madinah.",
   "fit": ["You are travelling with parents or older relatives", "You want rest days between ziarat and long walks", "You want eight days in Madinah to pray forty prayers there", "You can take three weeks away from work"],
@@ -3844,7 +3845,7 @@ UMRAH_STAYS = [   # owner, 16 Dec 2026: new packages every month, 14 and 21 days
   "faqs": [("Who should choose a 21 days Umrah package?", "It suits parents, older pilgrims and families who want rest days and a longer stay in Madinah."),
            ("How many nights do I get in Makkah and in Madinah?", "You choose. One example is 12 nights in Makkah and 8 in Madinah. Tell us your preference and we quote for it.")]},
 ]
-STAY_FAQS = [("Do you make new Umrah packages every month?", "Yes. We prepare new 14 days and 21 days packages every month. Choose your month in the form and we send that month's options on WhatsApp."),
+STAY_FAQS = [("Do you make new Umrah packages every month?", "Yes. We prepare new packages every month, mostly 14 days and 20 to 21 days. Choose your month in the form and we send that month's options on WhatsApp."),
              ("What changes the price of a 14 or 21 days package?", "The month, the airline, how far the hotel is from the Haram and how many people share a room. Four people in a room cost less per person than two. We quote the full price for your dates before you pay anything."),
              ("Which months are busiest?", "Ramadan and the school holidays. Ramadan is expected to begin around 8 February 2027, and the moon sighting decides the exact day. Send your dates early for these months.")]
 
@@ -3880,18 +3881,41 @@ def umrah_stay_cards(skip=None):
                 f'<span class="us-s">Example split. You choose the nights.</span><span class="bp-go">See the {x["d"]} days plan <em>→</em></span></a>')
     return f'<div class="uss">{out}</div>'
 
-def umrah_month_cards(days=None):
-    """Monthly departures from site-data.json "umrah_monthly" (docs/umrah-monthly-template.md). Past months drop out at build time."""
+UMRAH_HOTELS = [   # owner's package sheet, 15-16 Dec 2026 (key, short name, Makkah hotel, place)
+ ("shuttle", "Budget, shuttle", "Mayer Mayassar", "shuttle service to the Haram"),
+ ("1200", "1200 m", "Jaddat Al Khalil", "1200 m, Ibrahim Khalil Road"),
+ ("700", "700 m", "Multaqa Al Ibadat, Tara Al Johra or Miad Al Majid", "700 m, Hijra Road"),
+ ("600", "600 m", "Saif Al Majid or Mukarem Al Hijra", "600 m, Hijra Road")]
+UMRAH_MADINAH = "Fundaq Al Aliya (new name Fundaq Dakhil), 700 m, Bab-e-Salam side"
+
+def umrah_month_cards(days=None, ramadan=None):
+    """Departures from site-data.json "umrah_monthly" (docs/umrah-monthly-template.md). No prices: the sheet has agent rates.
+    Passed dates drop out at build time and again in the browser (app.js, data-dep)."""
     import datetime as _dt
-    now = _dt.date.today().strftime("%Y-%m")
-    rows = [r for r in DATA.get("umrah_monthly", []) if r["month"] >= now and (days is None or r["days"] == days)]
-    if not rows: return ""
-    out = ""
-    for r in sorted(rows, key=lambda r: (r["month"], r["days"])):
-        m = _dt.datetime.strptime(r["month"], "%Y-%m").strftime("%B %Y")
-        li = "".join(f"<li><span><b>{k}:</b> {e(r[f])}</span></li>" for k, f in (("Departure", "depart"), ("Return", "return"), ("Airline", "airline"), ("Makkah", "makkah"), ("Madinah", "madinah"), ("Room", "room"), ("Transport", "transport"), ("Included", "included")) if r.get(f))
-        out += (f'<article class="block"><h3>{m}: {r["days"]} days Umrah</h3><ul class="checks">{li}</ul><p style="margin-top:14px"><a class="btn wa" href="{wa(f"Hi, I want the {r["days"]} days Umrah package for {m}. Please send the price.")}" target="_blank" rel="noopener">Ask for the price</a></p></article>')
-    return sec("Umrah packages by month", "Seats and hotels are confirmed when you book.", f'<div class="grid g3">{out}</div>', "monthly")
+    today = _dt.date.today().isoformat()
+    f = lambda x: _dt.date.fromisoformat(x)
+    nice = lambda x: f"{f(x).day} {f(x):%b}"
+    out, keys = "", set()
+    for r in DATA.get("umrah_monthly", []):
+        if (days and r["days"] != days) or (ramadan is not None and r["ramadan"] != ramadan): continue
+        ds = [x for x in r["dates"] if x[0] > today]
+        if not ds: continue
+        keys |= {h[0] for h in r["hotels"]}
+        dl = "".join(f'<li data-dep="{a}"><b>{nice(a)}</b><span>to</span><b>{nice(b)}</b></li>' for a, b in ds)
+        short = {h[0]: h[1] for h in UMRAH_HOTELS}
+        nl = "".join(f'<li><span>{short[k]}</span><span>{("About " if ab else "") + f"{mk} nights Makkah, {md} Madinah" if mk else "Ask us for the nights"}</span></li>' for k, mk, md, ab in r["hotels"])
+        msg = f"Hi, I want the {r['label']} Umrah package from {r['from']} on {r['airline']}. Please send the dates with seats and the price."
+        out += (f'<article class="ud"><div class="bp-top"><b>{r["code"]}</b><i>{ico("plane", 20)}</i><b>JED</b></div><div class="ud-b"><p class="ud-k">{"Ramadan Umrah" if r["ramadan"] else r["from"] + " to Jeddah"}</p>'
+                f'<h3>{r["label"]} with {r["airline"]}</h3><p class="ud-s">From {r["from"]}, {"via " + r["via"] if r["via"] else "direct flight"}</p><p class="ud-h">Departure and return, {"2026-27" if ds[0][0][:4] == "2026" else "2027"}</p><ul class="ud-d{" two" if len(ds) > 3 else ""}">{dl}</ul><p class="ud-h">Hotel choice and nights</p><ul class="ud-n">{nl}</ul>'
+                + (f'<p class="ud-s">Baggage: {r["baggage"]}.</p>' if r["baggage"] else "") +
+                f'<a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">{ico("wa", 18)} Ask for seats and price</a></div></article>')
+    if not out: return ""
+    hl = "".join(f'<li><span><b>{n}:</b> {h}{"" if k == "shuttle" else ", " + p.split(", ")[1]}{" (" + p + ")" if k == "shuttle" else ""}</span></li>' for k, n, h, p in UMRAH_HOTELS if k in keys)
+    t = "Ramadan Umrah departures 2027" if ramadan else "Umrah departures and dates"
+    return (f'<section class="sec" id="departures" data-deps><h2>{t}</h2><p class="lead">Updated {DATA["umrah_monthly_updated"]}. Seats and rates change daily, so ask us which dates are still open.</p><div class="uds">{out}</div>'
+            f'<div class="block" style="margin-top:18px"><h3>Hotels in these packages</h3><ul class="checks">{hl}<li><span><b>Madinah:</b> {UMRAH_MADINAH}</span></li></ul>'
+            '<h3 style="margin-top:18px">Before you book</h3><ul class="checks"><li>Room choices are sharing, quad, triple and double. The price depends on your choice.</li><li>Once a package is finalized, it cannot be changed or refunded.</li>'
+            '<li>Government employees need an NOC.</li><li>New Saudi or Pakistani rules or taxes apply to every pilgrim.</li></ul></div></section>')
 
 def build_umrah_stays():
     for x in UMRAH_STAYS:

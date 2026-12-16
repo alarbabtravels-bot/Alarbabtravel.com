@@ -18,6 +18,6 @@ Package 2 (21 days)
 - (same details)
 
 ## For the developer
-Add to `umrah_monthly` in `src/data/site-data.json` (past months are hidden at build time):
-
-    {"month": "2027-01", "days": 14, "depart": "", "return": "", "airline": "", "makkah": "", "madinah": "", "room": "", "transport": "", "included": ""}
+Departures live in `umrah_monthly` in `src/data/site-data.json`; set `umrah_monthly_updated` too. Hotel names are in `UMRAH_HOTELS` in `src/build.py`.
+`hotels` is [key, Makkah nights, Madinah nights, "about" or ""]; use "about" when the nights do not exactly match the flight dates, and 0, 0 when not given. `days` is 14 or 21 (which page shows it), `label` is the text.
+Passed dates disappear by themselves. The owner's sheet has agent rates: never publish them.

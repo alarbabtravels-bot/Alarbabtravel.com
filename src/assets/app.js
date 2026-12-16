@@ -150,6 +150,12 @@ if(tk){var el=tk.elements,NAMES={fare:'Air ticket',visa:'Dummy ticket for visa',
     else{add('From',el.from.value);add('To',el.to.value);add('Trip',el.trip.value);add('Departure',day(el.d1.value));if(!el.d2.disabled)add('Return',day(el.d2.value));if(k==='fare')add('Cabin',el.cabin.value)}
     add('Adults',el.adults.value);if(el.children.value!=='0')add('Children',el.children.value);add('Name',el.name.value);add('Notes',el.note.value.trim());
     lead('ticket',k);openWA(m.join('\n'),k==='visa'?el.country.value:'');toast('Opening WhatsApp with your request…')});}
+/* Umrah departures: hide dates that have passed */
+$$('[data-deps]').forEach(function(sc){var n=new Date(),t=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $$('[data-dep]',sc).forEach(function(l){if(l.getAttribute('data-dep')<=t)l.hidden=true});
+  $$('.ud',sc).forEach(function(c){if(!$$('[data-dep]:not([hidden])',c).length)c.hidden=true});
+  if(!$$('.ud:not([hidden])',sc).length)sc.hidden=true});
+
 /* Umrah form: next 8 months, 14 / 21 days */
 var um=$('#umrahForm');
 if(um){var u=um.elements,MN=['January','February','March','April','May','June','July','August','September','October','November','December'],nw=new Date();
