@@ -150,6 +150,7 @@ LOGO_DARK = f"/assets/brand/logo1-plane-dark.png?v={_v('brand/logo1-plane-dark.p
 ICON32 = f"/assets/icon-32.png?v={_v('icon-32.png')}"
 ICON192 = f"/assets/icon-192.png?v={_v('icon-192.png')}"
 APPJS = f"/assets/app.js?v={_v('app.js')}"
+INDEXNOW_KEY = "d9f758d93beae9d0fdecb1699ae900ff"   # public key for tools/indexnow.py (Bing, Yandex and others; Google does not use IndexNow)
 TODAY = "2026-10-17"
 UPDATED = "October 2026"
 # Pages whose content was re-checked against official sources on 11 Nov 2026 (patches v33-v45). Only these get the
@@ -5369,6 +5370,7 @@ def write_all():
             llms.append(f"- [{page_title(PAGES[u][0])}]({BASE}{u})")
     llms += ["", "## Countries"] + [f"- [{c['name']} visa]({BASE}{c['url']}): {len(c['docs_clean'])} documents on the checklist" for c in COUNTRIES.values()]
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms) + "\n")
+    open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w", encoding="utf-8").write(INDEXNOW_KEY)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     # hosting helpers: Netlify / Cloudflare Pages, Vercel, Apache (cPanel)
     REDIRECTS = [("/pakistan-visa", "/countries/south-asia/pakistan"),
