@@ -1085,3 +1085,17 @@ footer.fB a:focus-visible,footer.fB summary:focus-visible,footer.fB input:focus-
 .ud-d{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:6px}.ud-d.two{grid-template-columns:1fr 1fr}.ud-d.two li{font-size:14px;padding:8px;gap:5px;white-space:nowrap}.ud-s+.ud-h{margin-top:12px}.ud-d li{display:flex;gap:8px;align-items:baseline;font-size:15px;background:#e9f4f4;border-radius:10px;padding:8px 12px}.ud-d span{color:#3a5558;font-size:13px}
 .ud-h{font-size:14px;font-weight:700}.ud-n{list-style:none;padding:0;margin:4px 0 12px}.ud-n li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #dbe6e4;font-size:14px}.ud-n li span:first-child{font-weight:600}.ud-n li span:last-child{text-align:right;color:#3a5558}
 .ud .btn{margin-top:auto;justify-content:center;min-height:48px}.ud .ud-s+.btn,.ud .ud-n+.btn{margin-top:auto}.ud-b>.ud-s:nth-last-child(2){margin-bottom:14px}
+/* DTS licence card: white glass circle + glass pill on the site's own background. Padding keeps the shadows inside .sec (content-visibility clips). */
+.dtsc{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:26px;padding:10px 14px 40px;color:#0a1530}
+.dtsc-i,.dtsc-g{border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.72) 0,rgba(255,255,255,.96) 100%);
+  box-shadow:inset 0 0 0 1.5px #fff,inset 0 -12px 18px -10px rgba(14,124,134,.34),inset 0 12px 16px -12px rgba(10,60,70,.26),inset 12px 0 16px -13px rgba(14,124,134,.26),inset -12px 0 16px -13px rgba(14,124,134,.26),0 0 0 1px rgba(14,124,134,.16),0 18px 24px -14px rgba(10,60,70,.45)}
+.dtsc-i{width:136px;height:136px;display:grid;place-items:center;color:#0e7c86}.dtsc-i svg{width:56px;height:56px}
+.dtsc-g{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:34px;min-height:136px;padding:20px 60px}
+.dtsc-n h2{font:700 15px/1.3 Inter,sans-serif;color:#0a5c64;margin:0;text-transform:none;letter-spacing:0}
+.dtsc-no small{display:block;font-size:14px;color:#33505a}
+.dtsc-no b{display:block;font:900 clamp(38px,4.6vw,56px)/1.05 Archivo,sans-serif;letter-spacing:.01em;white-space:nowrap}
+.dtsc-d{display:grid;gap:10px;padding-left:34px;border-left:2px solid rgba(14,124,134,.28)}
+.dtsc-d b,.dtsc-d span{display:block}.dtsc-d b{font-size:16px}.dtsc-d span{font-size:14px;color:#33505a}
+@media(max-width:860px){.dtsc{grid-template-columns:1fr;justify-items:center;gap:20px;padding:6px 6px 36px}.dtsc-i{width:92px;height:92px}.dtsc-i svg{width:38px;height:38px}
+  .dtsc-g{width:100%;grid-template-columns:1fr;gap:14px;padding:26px 20px 30px;border-radius:56px;text-align:center}.dtsc-no b{font-size:46px}
+  .dtsc-d{padding:14px 0 0;border-left:0;border-top:2px solid rgba(14,124,134,.2)}}

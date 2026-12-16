@@ -177,7 +177,7 @@ GSC_CODE = ""         # Google Search Console HTML-tag code (content value only)
 BING_CODE = ""        # Bing Webmaster verification code. Empty = no tag.
 GA_ID = "G-T4BRVJZGNR"   # Google Analytics 4 measurement ID (AL ARBAB). Empty = no tracking script.
 # Trust signals. Leave empty until you have the real value; nothing is shown (and nothing is invented) while a field is empty.
-DTS_LICENCE = ""      # DTS licence number, e.g. "TA-1234". Shown in the footer and under the contact banners.
+DTS_LICENCE = "ID-2815"      # DTS licence number, e.g. "TA-1234". Shown in the footer and under the contact banners.
 GBP_URL = "https://maps.google.com/?cid=2894299413323017788"   # Google Business Profile / Google Maps reviews link
 G_RATING = "5.0"      # real Google star rating (as text). Shown ONLY on the home page and in the footer. Update with the GBP figure.
 G_COUNT = "16"        # real number of Google reviews (as text). Update when it changes.
@@ -775,7 +775,7 @@ PAA_AGENCY = [
  ("Can a visa consultant guarantee my visa?", "No honest consultant can. The decision is always made by the embassy. A good consultant reduces refusal risk by checking your documents, finances and cover letter before you apply."),
 ]
 FAQ_VISA = [
- ("Is AL ARBAB TRAVEL AND TOURS a licensed travel agency?", "Yes. We are licensed by the Department of Tourist Services (DTS), Government of Pakistan, and our office is in Eagle Plaza, Blue Area, Islamabad."),
+ ("Is AL ARBAB TRAVEL AND TOURS a licensed travel agency?", f"Yes. We are licensed by the Department of Tourist Services (DTS), Government of Pakistan (licence number {DTS_LICENCE}), and our office is in Eagle Plaza, Blue Area, Islamabad."),
  ("Which visas do you process from Islamabad?", "We offer two services. Visit visa processing for Asian countries: we process and follow up your visa. Visa file preparation and guidance for Europe, Schengen, the UK, the USA, Canada, Australia and other countries: we prepare and organise your file and guide you, and the embassy makes the final decision. We help with tourist, family visit, family reunification, business and student visas, with @N@ country guides."),
  ("Do you publish a visa success rate?", "Only for Asian visit visa files, and only on those pages, with the period it covers and a note that the embassy decides. We publish no rate for other destinations, because every embassy applies its own standards. What we do for every file is check your documents for free before you apply, so gaps are fixed early."),
  ("Who makes the final visa decision?", "The final decision to grant or refuse any visa rests solely with the respective embassy, high commission or consulate. We prepare and represent your file to give it the strongest possible chance."),
@@ -811,7 +811,7 @@ def org_ld():
             "knowsAbout": ["Visit visa processing for Asian countries", "Thailand visit visa", "Malaysia visit visa", "Singapore visit visa", "Indonesia visit visa",
                            "Visa file preparation and guidance", "Schengen visa", "UK Standard Visitor visa", "USA B1/B2 visa", "Canada visitor visa", "Australia visitor visa",
                            "Umrah packages", "Air ticketing", "Travel insurance"],
-            "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Travel agency licence",
+            "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Travel agency licence", "identifier": DTS_LICENCE,
                               "recognizedBy": {"@type": "GovernmentOrganization", "name": "Department of Tourist Services (DTS), Government of Pakistan"}},
             "contactPoint": [{"@type": "ContactPoint", "telephone": PHONE_I, "contactType": "customer support", "areaServed": "PK"}]}
 
@@ -1075,6 +1075,13 @@ def trust_line():
     lic = f"DTS Licence No. {e(DTS_LICENCE)}" if DTS_LICENCE else "DTS licensed"
     return f'<p class="tl"><span>{ico("pin", 15, "currentColor")}{ADDR}</span><span>{ico("shield", 15)}{lic}</span><span>{ico("clock2", 15)}{HOURS}</span></p>'
 
+def dts_card():
+    """Licence card (home, about, compliance). Our own design: no government emblem, and not made to look like the certificate."""
+    if not DTS_LICENCE: return ""
+    return (f'<section class="sec reveal" aria-label="DTS licence"><div class="dtsc"><span class="dtsc-i">{ico("shield", 40)}</span>'
+            f'<div class="dtsc-g"><div class="dtsc-n"><h2>Licensed travel agency</h2><p class="dtsc-no"><small>DTS Licence No.</small><b>{e(DTS_LICENCE)}</b></p></div>'
+            f'<div class="dtsc-d"><p><b>Department of Tourist Services</b><span>Government of Pakistan</span></p><p><b>{NAME}</b><span>Eagle Plaza, Blue Area, Islamabad</span></p></div></div></div></section>')
+
 FB_LINE = "DTS-licensed visa and travel desk in Blue Area, Islamabad: visit visas, Umrah, air tickets and hotels."
 
 def footer():
@@ -1122,7 +1129,7 @@ def footer():
       <div class="fb-allg"><div><h2 class="fh">Asian visit visa guides</h2><p class="fl">{asia_links}</p></div>
         <div><h2 class="fh">Browse by region</h2><p class="fl">{regions}</p></div>
         <div><h2 class="fh">Company &amp; guides</h2><p class="fl">{company}</p></div></div></details>
-    <div class="fb-bottom"><span class="fb-copy">© 2026 {NAME}</span><span class="fa-dts">DTS licensed · Islamabad</span><div class="fb-soc" aria-label="Follow us">{soc}</div></div>
+    <div class="fb-bottom"><span class="fb-copy">© 2026 {NAME}</span><span class="fa-dts">{f"DTS Licence No. {DTS_LICENCE}" if DTS_LICENCE else "DTS licensed · Islamabad"}</span><div class="fb-soc" aria-label="Follow us">{soc}</div></div>
     <p class="fb-disc">{DISCLAIMER_LINE} Final decision on every visa rests with the embassy. <a href="/disclaimer">Disclaimer</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/fees-and-refunds">Fees &amp; refunds</a> · <a href="/compliance">Compliance</a></p>
   </div>
 </footer>
@@ -1637,6 +1644,7 @@ def build_home():
   <div><label for="pax">Travelers</label><select id="pax" name="pax"><option>1 Adult</option><option selected>2 Adults, 1 Child</option><option>2 Adults</option><option>Family (5+)</option><option>Group</option></select></div>
   <button class="btn" type="submit">Search</button>
 </form></div>
+{dts_card()}
 {tiers_section()}
 {asian_featured}
 {how_we_work()}
@@ -4214,6 +4222,7 @@ def build_about():
     ex = "".join(f'<a class="feat" href="{u}" style="display:block"><h3>{a}</h3><p>{b}</p></a>' for a, b, u in [("Schengen Visas", "Expert profiling for Europe", "/countries/schengen"), ("USA & UK Visas", "B1/B2 and Standard Visitor", "/countries/united-states"), ("Umrah Packages", "Hotels, flights and visa file", "/umrah"), ("Global Ticketing", "Competitive fares worldwide", "/air-ticketing"), ("Travel Insurance", "Schengen-compliant policies", "/travel-insurance"), ("Corporate Travel", "B2B travel management", "/contact")])
     content = f'''<section class="sec reveal"><div class="split"><div class="prose"><span class="eyebrow">About us</span><h2>Visa and travel advice from Blue Area, Islamabad</h2><p>{NAME} is a DTS-licensed travel agency and visa consultancy in Blue Area, Islamabad. Our aim is simple: make global travel accessible to every Pakistani family, student and professional, with transparent advice and a free first check of your documents.</p><p>From complex Schengen and US visitor visas to family reunification and global air ticketing, our dedicated <a class="il" href="/visa-consultant-islamabad">visa consultants</a> and <a class="il" href="/travel-agency-islamabad">travel agency team</a> in Blue Area deliver premium service at every step of your application.</p><p><a class="btn" href="/contact">Book a free consultation</a></p></div>
 <div class="prose" style="align-content:center"><div class="stats" style="margin:0;gap:34px"><div><b class="big" style="font-size:54px">@N@</b><small>Country guides</small></div><div><b class="big" style="font-size:54px">DTS</b><small>Licensed agency</small></div></div></div></div></section>
+{dts_card()}
 {sec("The foundation of our success", "The core principles that drive every application we process and every ticket we book.", f'<div class="grid">{vh}</div>')}
 {sec("Meet our visa consultants", "The people who check your file.", '<div class="cards">' + "".join(f'<figure class="quote">{(chr(60) + "img src=" + chr(34) + m["photo"] + chr(34) + " alt=" + chr(34) + e(m["name"]) + chr(34) + " width=" + chr(34) + "96" + chr(34) + " height=" + chr(34) + "96" + chr(34) + " loading=" + chr(34) + "lazy" + chr(34) + " class=" + chr(34) + "avatar" + chr(34) + ">") if m.get("photo") else ""}<figcaption><b>{e(m["name"])}</b>{e(m.get("role", ""))}</figcaption><blockquote>{e(m.get("bio", ""))}</blockquote></figure>' for m in TEAM) + "</div>") if TEAM else ""}
 {sec("Comprehensive global expertise", "We strategically build your profile to ensure maximum approval chances across travel sectors.", f'<div class="grid g4">{ex}</div>')}
@@ -4249,7 +4258,7 @@ CONTACT_FAQS = [
     (f"Where is {NAME} located?", f"{ADDR}. Open {HOURS}."),
     ("Can I start without visiting the office?", "Yes. Send your documents on WhatsApp for a free check. You visit the office only when your file is ready to submit."),
     ("Do you charge for the first consultation?", "No. The first consultation and document check are free; we quote the full price before you pay anything."),
-    ("Are you a licensed travel agency?", "Yes. We are licensed by the Department of Tourist Services (DTS), Government of Pakistan."),
+    ("Are you a licensed travel agency?", f"Yes. We are licensed by the Department of Tourist Services (DTS), Government of Pakistan. Our DTS licence number is {DTS_LICENCE}."),
     ("Is approval certain once my file is submitted?", "No. The embassy or consulate makes the final decision. We check that your file is complete and consistent before you submit it."),
 ]
 ABOUT_FAQS = [
@@ -4427,6 +4436,7 @@ def build_policies():
 <h2>Links to other websites</h2><p>We link to official government and visa centre websites. We do not control them and are not responsible for their content.</p>
 <p class="note">See also our <a class="link" href="/terms">terms &amp; conditions</a>, <a class="link" href="/fees-and-refunds">fees &amp; refund policy</a> and <a class="link" href="/compliance">compliance commitment</a>.</p>{contact}</div>"""
     comp = f"""<div class="block legal">{upd}
+<h2>Our licence</h2><p>{NAME} is licensed by the Department of Tourist Services (DTS), Government of Pakistan. <b>DTS Licence No. {DTS_LICENCE}</b></p>
 <h2>Our commitment</h2><ul class="checks">
 <li>We follow international laws and the rules of every embassy and visa centre involved in your file.</li>
 <li>We never submit fake or altered documents, fake bank statements, fake bookings or false information.</li>
@@ -4565,7 +4575,7 @@ def build_cities():
         faqs = [(f"Where is {NAME} located?", f"{ADDR}. Open {HOURS}."),
                 ("Can I start without visiting the office?", "Yes. Send your documents on WhatsApp for a free check. You visit the office only when your file is ready to submit."),
                 ("Do you charge for the first consultation?", "No. The first consultation and document check are free; we quote the full price before you pay anything."),
-                ("Are you a licensed travel agency?", "Yes. We are licensed by the Department of Tourist Services (DTS), Government of Pakistan.")]
+                ("Are you a licensed travel agency?", f"Yes. We are licensed by the Department of Tourist Services (DTS), Government of Pakistan. Our DTS licence number is {DTS_LICENCE}.")]
         faqs += PAA_AGENCY[:2]
         if visa and not rawal:
             faqs.insert(1, ("What does a visa agency in Islamabad do for me?",
@@ -5537,7 +5547,7 @@ def write_all():
                (TODAY_NOV if (u in LASTMOD_NOV_URLS or u.startswith(LASTMOD_NOV_PREFIX) or any(c["url"] == u and c["slug"] in CHECKED_NOV for c in COUNTRIES.values())) else TODAY))
         urls += f"<url><loc>{BASE}{u}</loc><lastmod>{_lm}</lastmod><priority>{p}</priority>{im}</url>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + urls + "</urlset>\n")
-    llms = [f"# {NAME}", "", f"> DTS-licensed travel agency and visa consultancy in Blue Area, Islamabad, Pakistan. Visa help with {len(COUNTRIES)} country guides, air tickets, Umrah packages, hotels and travel insurance.", "",
+    llms = [f"# {NAME}", "", f"> DTS-licensed travel agency (DTS Licence No. {DTS_LICENCE}) and visa consultancy in Blue Area, Islamabad, Pakistan. Visa help with {len(COUNTRIES)} country guides, air tickets, Umrah packages, hotels and travel insurance.", "",
             f"- Address: {ADDR}", f"- Phone / WhatsApp: {PHONE}, landline {LAND}", f"- Email: {EMAIL}", f"- Hours: {HOURS}", "", "## Key pages"]
     for u in ["/visa-services", "/countries", "/guides/visa-requirements-for-pakistani-passport", "/guides/schengen-visa-requirements-from-pakistan", "/guides/visa-documents-explained",
               "/umrah", "/air-ticketing", "/eligibility-check", "/contact"] + [g["url"] for g in GUIDES2]:
