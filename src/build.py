@@ -1357,6 +1357,8 @@ def short_fee(f):
     return f"{m.group(1)}{m.group(2)}" if m else "On request"
 
 def short_time(t):
+    if "after the interview" in t:   # USA: the wait for an interview date comes on top, so never show a bare number of days
+        return "See guide"
     m = re.search(r"(\d+)\s*(?:to|-|–)\s*(\d+)\s*(working days|weeks|days)", t or "")
     if m:
         return f"{m.group(1)}–{m.group(2)} {m.group(3).replace('working days', 'days')}"
