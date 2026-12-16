@@ -752,6 +752,11 @@ ROUTES = [("London", "ISB → LHR", "PIA, EMIRATES, TURKISH"), ("Dubai", "ISB �
           ("New York", "ISB → JFK", "EMIRATES, TURKISH, QATAR"), ("Istanbul", "ISB → IST", "TURKISH AIRLINES"),
           ("Melbourne", "ISB → MEL", "EMIRATES, QATAR, THAI"), ("Doha", "ISB → DOH", "QATAR AIRWAYS, PIA")]
 
+AIR_NAMES = {"PIA": "PIA", "EMIRATES": "Emirates", "TURKISH": "Turkish Airlines", "TURKISH AIRLINES": "Turkish Airlines", "FLYDUBAI": "flydubai", "QATAR": "Qatar Airways",
+             "QATAR AIRWAYS": "Qatar Airways", "SAUDI": "Saudia", "FLYNAS": "flynas", "THAI": "Thai Airways"}
+def air_names(al):
+    return ", ".join(AIR_NAMES[a] for a in al.split(", "))
+
 # ------------------------------------------------------------------ schema
 def org_ld():
     return {"@context": "https://schema.org", "@type": ["TravelAgency", "LocalBusiness"], "@id": BASE + "/#org",
@@ -1186,6 +1191,53 @@ DESC_OVERRIDE = {   # v47 audit round (4 Dec 2026): descriptions that were under
     "/guides/visa-cover-letter-pakistan": "How to write a visa cover letter from Pakistan: what to include (purpose, itinerary, funding, ties to Pakistan), with a template you can adapt.",
     "/tours/europe-tour-package-from-pakistan": "Europe (Italy & Schengen) tour package from Pakistan 2026: flights, hotels and the Schengen visa file in one booking from Islamabad. Plan on WhatsApp.",
 }
+META_OVERRIDE.update({   # 16 Dec 2026: pages that still had the template title/description; every line restates a fact shown on the page
+    "/countries/schengen/greece": ("Greece Visa from Pakistan 2026: Appointment & Documents",
+        "Greece visa from Pakistan: book online on the GVCW site, apply at the centre in Islamabad or Lahore. Documents, insurance rule and file help in Blue Area."),
+    "/countries/schengen/sweden": ("Sweden Visa from Pakistan 2026: VFS Islamabad & Documents",
+        "Sweden visa from Pakistan: apply at VFS Global in Islamabad, with an English NADRA FRC and six months of stamped bank statements. File help in Blue Area."),
+    "/countries/schengen/austria": ("Austria Visa from Pakistan 2026: Documents & Deadlines",
+        "Austria Schengen visa from Pakistan: apply at least 15 days before the trip, decision usually within 15 days. 11-document checklist and file help in Blue Area."),
+    "/countries/schengen/switzerland": ("Switzerland Visa from Pakistan: Gerry's / VFS & Documents",
+        "Switzerland visa from Pakistan: apply at Gerry's / VFS in Islamabad, Karachi or Lahore up to 6 months ahead. 11-document checklist and file help in Blue Area."),
+    "/countries/schengen/belgium": ("Belgium Visa from Pakistan 2026: Visa On Web & VFS Steps",
+        "Belgium visa from Pakistan: fill the form on Visa On Web, book VFS through it and confirm within 30 days. Documents checklist and file help in Blue Area."),
+    "/countries/schengen/denmark": ("Denmark Visa from Pakistan 2026: ApplyVisa & Documents",
+        "Denmark visa from Pakistan: check VFS / Gerry's appointments first, then apply on ApplyVisa. Decision within 45 days as a rule. Documents checklist inside."),
+    "/countries/schengen/norway": ("Norway Visa from Pakistan 2026: VFS Centres & Documents",
+        "Norway visa from Pakistan: applications reopened on 24 March 2026 at VFS / Gerry's in Islamabad, Lahore and Karachi. Documents and file help in Blue Area."),
+    "/countries/schengen/finland": ("Finland Visa from Pakistan 2026: Where to Apply, Documents",
+        "Finland visa from Pakistan: the Netherlands represents Finland, so you apply at VFS Global in Islamabad, Karachi or Lahore. Documents and file help inside."),
+    "/countries/schengen/czech-republic": ("Czech Republic Visa from Pakistan: Appointment Draw 2026",
+        "Czech visa from Pakistan: register by email on the last working day of the month, slots are drawn at random. Official steps and documents checklist."),
+    "/countries/schengen/poland": ("Poland Visa from Pakistan 2026: e-Konsulat & Documents",
+        "Poland visa from Pakistan: book on e-Konsulat, where slots open on Mondays, and apply in person at the embassy in Islamabad. Documents checklist inside."),
+    "/countries/south-asia/maldives": ("Maldives Visa for Pakistanis 2026: On Arrival & IMUGA",
+        "Maldives visa for Pakistanis: tourist visa on arrival with a return ticket and prepaid booking, IMUGA form within 96 hours before arrival. Trip help in Islamabad."),
+    "/countries/south-asia/pakistan": ("Pakistan Visa for Foreign Visitors: Documents 2026",
+        "Visiting Pakistan from abroad? 8-document checklist for the tourist, family and business visa, with invitation letter help from Blue Area, Islamabad."),
+    "/countries/united-kingdom/visa/standard-visitor-visa": ("UK Visit Visa from Pakistan: Form, Documents & Steps 2026",
+        "UK visit visa from Pakistan: what the online form asks, documents checklist and visa centre steps from GOV.UK, with file help in Blue Area, Islamabad."),
+    "/countries/united-states/visa/b1-b2-visa": ("USA Visit Visa from Pakistan: B1/B2 & DS-160 Rules 2026",
+        "USA B1/B2 visit visa from Pakistan: DS-160 rules, documents, what not to bring to the embassy, and interview practice in Blue Area, Islamabad."),
+})
+DESC_OVERRIDE.update({
+    "/countries/united-kingdom": "UK visit visa from Islamabad: apply up to 3 months ahead, decision usually in 3 weeks. Documents, sponsor papers and steps from GOV.UK, with file help.",
+    "/umrah/14-days-umrah-package": "14 days Umrah packages from Islamabad, new every month: flights, Makkah and Madinah hotels, transport and visa file. Get the price on WhatsApp.",
+    "/umrah/21-days-umrah-package": "21 days Umrah packages from Islamabad, new every month: flights, Makkah and Madinah hotels, transport and visa file. Get the price on WhatsApp.",
+    "/packages/thailand-phuket": "Bangkok and Phuket package from Islamabad: 6 days / 5 nights, beachfront resort, Coral Island speedboat and e-Visa file. Get the price on WhatsApp.",
+    "/packages/malaysia-kl": "Kuala Lumpur and Langkawi package from Islamabad: 5 days / 4 nights, 4-star hotel, city and cable car tour, eVISA support. Price on WhatsApp.",
+    "/packages/indonesia-bali": "Bali package from Islamabad: 6 days / 5 nights, private pool villa, Nusa Penida tour, Ubud Monkey Forest and e-Visa support. Price on WhatsApp.",
+    "/packages/singapore-city": "Singapore package from Islamabad: 4 days / 3 nights, city hotel, Universal Studios, Night Safari, Gardens by the Bay and e-Visa support.",
+    "/packages/nepal-himalayas": "Nepal package from Islamabad: 5 days / 4 nights in Kathmandu and Pokhara, Everest mountain flight, lake boating and sticker visa file. Price on WhatsApp.",
+    "/packages/umrah-luxury": "VIP 5-star Umrah package from Islamabad: 10 days / 9 nights, hotels facing the Haram, private transfers, guided Ziyarat and visa file preparation.",
+    "/packages/dubai-desert-safari": "Dubai package from Islamabad: 5 days / 4 nights, 5-star hotel, desert safari, Marina cruise and Burj Khalifa entry. Get the price on WhatsApp.",
+    "/packages/italy-schengen": "Italy and Schengen tour package from Islamabad: 7 days / 6 nights, Rome, Venice gondola ride, guided tours and Schengen visa file. Price on WhatsApp.",
+    "/pakistan-tours/hunza": "Hunza tour from Islamabad: Baltit and Altit Forts, Attabad Lake, Passu Cones and Khunjerab in season. Transport and hotels planned to your dates.",
+    "/pakistan-tours/skardu": "Skardu tour from Islamabad by road or air: Shangrila, Upper Kachura, Shigar Fort, Satpara and Deosai in season. Transport and hotels planned for you.",
+    "/pakistan-tours/swat-kalam": "Swat and Kalam tour from Islamabad: Malam Jabba, Mahodand Lake, Ushu Forest and Mingora. Transport and hotels planned for your family or group.",
+    "/pakistan-tours/naran-kaghan": "Naran Kaghan tour from Islamabad: Saif-ul-Malook, Lulusar, Lalazar, Shogran and Babusar Top in season. Transport and hotels planned to your dates.",
+})
 _BIZ_REGIONS = {"australia": "Australia", "canada": "Canada", "central-asia": "Central Asia", "east-asia": "East Asia", "middle-east": "Middle East",
                 "north-africa": "North Africa", "oceania": "Oceania", "schengen": "Schengen", "south-america": "South America", "south-asia": "South Asia",
                 "united-states": "USA", "united-kingdom": "UK", "southern-africa": "Southern Africa"}
@@ -3160,8 +3212,51 @@ def _src(n, u):
 def _ul(items, cls="checks"):
     return f'<ul class="{cls}">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
+GUK = "https://www.gov.uk/"
+GUK_DOCS = GUK + "government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk"
+GUK_APPLY = GUK + "standard-visitor/apply-standard-visitor-visa"
+GUK_TIME = GUK + "guidance/visa-processing-times-applications-outside-the-uk"
+
+def uk_top():
+    return (f'<div class="block answer" id="answer"><h2>UK visit visa from Pakistan: quick answer</h2><p>For a holiday, a family visit or a short business trip you apply for the Standard Visitor visa. '
+            f'Apply online on GOV.UK, at the earliest 3 months before you travel, then give your fingerprints and photo at a visa application centre. '
+            f'The current processing time for visit visas is 3 weeks from that appointment, and you can usually stay up to 6 months.</p>'
+            f'<p>{NAME} checks your papers, fills in the form with you and books the appointment from Blue Area, Islamabad; <a class="link" href="{wa("Hi, I need help with a UK visit visa.")}" target="_blank" rel="noopener">start with a free WhatsApp check</a>. UK Visas and Immigration makes the decision.</p>'
+            + _src("GOV.UK, Standard Visitor", GUK + "standard-visitor") + '</div>')
+
+def uk_extra():
+    """UK hub blocks. Facts read on GOV.UK on 16 Dec 2026; no fees (site policy)."""
+    return (
+     '<div class="block" id="prove"><h2>What you have to prove for a UK visit visa</h2><p>The officer looks for a genuine visitor. Your papers have to show four things:</p>'
+     + _ul(["<b>Purpose:</b> what you will do in the UK is allowed for a visitor, such as tourism, seeing family or a business meeting", "<b>Return:</b> you will leave at the end of the visit",
+            "<b>Money:</b> you can support yourself and any dependants during the trip", "<b>Journey:</b> you can pay for the return or onward travel"])
+     + '<p style="margin-top:12px">Someone else can pay for the trip, but then their papers count too. You cannot use a visit visa to work for a UK company, claim public funds, marry, or live in the UK through back-to-back visits.</p>'
+     + _src("GOV.UK, Standard Visitor", GUK + "standard-visitor") + '</div>'
+     '<div class="block" id="documents"><h2>UK visit visa documents by situation</h2><p>GOV.UK does not publish one fixed list. It says what each type of visitor may want to provide:</p>'
+     '<ul class="checks"><li><b>Every applicant:</b> a passport valid for the whole stay, financial documents that show you can use the funds, and old passports that show travel</li><li><b>Employee:</b> a letter on company headed paper with your role, salary and length of employment</li><li><b>Business owner:</b> business registration documents, or recent invoices that show the work continues</li><li><b>Student:</b> a letter from the school or university that confirms enrolment and leave of absence</li><li><b>Business visitor:</b> a letter from the company or event that invites you, saying what you will do and who pays</li></ul>'
+     '<p style="margin-top:12px">Bank statements should show where the money came from. See our <a class="il" href="/guides/bank-statement-for-visa-from-pakistan">bank statement guide</a>. A paper that is not in English or Welsh needs a full translation with the date and the translator\'s name, signature and contact details.</p>'
+     + _src("GOV.UK, guide to supporting documents (updated 8 October 2026)", GUK_DOCS) + '</div>'
+     '<div class="block" id="sponsor"><h2>If a relative in the UK is paying</h2><p>A sponsor letter alone is not enough. The file should show:</p>'
+     + _ul(["what the sponsor will pay for, and how", "that they have enough money for you and for their own dependants", "how you are related, for example with a birth or marriage certificate or the NADRA FRC", "that they are legally in the UK, for example with a British passport or residence document"])
+     + '<p style="margin-top:12px">Your own job, business and family papers still matter, because they show why you will come back.</p>' + _src("GOV.UK, guide to supporting documents", GUK_DOCS) + '</div>'
+     '<div class="block" id="children"><h2>Children and family applications</h2><p>Each family member needs their own application and their own appointment. If you apply together, you do not need several copies of the same document.</p>'
+     + _ul(["For a child under 18, add a birth certificate or other legal proof of the relationship to a parent or guardian.", "If no parent is applying with the child, add a copy of one parent\'s passport photo page with the signature.",
+            "If the child travels without a parent, add a signed letter giving consent, who travels with the child, who looks after them in the UK and how they travel."])
+     + _src("GOV.UK, guide to supporting documents", GUK_DOCS) + '</div>'
+     '<div class="block" id="time"><h2>How long does a UK visa take from Pakistan?</h2><p>GOV.UK gives 3 weeks for a Standard Visitor visa. The clock starts at your visa centre appointment, not on the day you fill in the form, and only UK working days count. It can take longer if:</p>'
+     + _ul(["details on the form are wrong or need more checks", "your documents have to be verified, or more evidence is needed", "you are asked to attend an interview"])
+     + '<p style="margin-top:12px">GOV.UK advises you not to book travel until you have the decision. If you want to show a plan in your file, a <a class="il" href="/flight-hotel-reservation-for-visa">flight and hotel reservation</a> avoids paying for the ticket first.</p>'
+     + _src("GOV.UK, visa processing times (updated 9 September 2026)", GUK_TIME) + '</div>'
+     '<div class="block" id="evisa"><h2>After approval: the UK eVisa</h2><p>GOV.UK says eVisas have replaced physical immigration documents. An eVisa is an online record of your visa, and you open it through a free UK Visas and Immigration (UKVI) account. '
+     'Before you fly, check that the passport in your account is the one you will travel with and that the details match your ticket. If you were given a sticker in your passport, it stays valid until it expires.</p>'
+     + _src("GOV.UK, eVisas", GUK + "evisa") + '</div>'
+     '<div class="block" id="long-term"><h2>2, 5 and 10 year UK visit visas</h2><p>If you visit the UK often, you can ask for a long-term Standard Visitor visa for 2, 5 or 10 years. Each visit is still limited to 6 months. '
+     'UKVI can give a shorter visa than you asked for, and the application fee is not refunded in that case, so a first-time visitor should think carefully before choosing one.</p>' + _src("GOV.UK, apply for a Standard Visitor visa", GUK_APPLY) + '</div>')
+
 def region_top(r):
     """Quick answer near the top of the USA page (facts from USTravelDocs, the official US visa service for Pakistan)."""
+    if r["slug"] == "united-kingdom":
+        return uk_top()
     if r["slug"] != "united-states":
         return ""
     return (f'<div class="block answer" id="answer"><h2>USA visit visa from Pakistan: quick answer</h2><p>Pakistani passport holders need a B1/B2 visa to visit the USA for business, tourism or family. '
@@ -3171,6 +3266,8 @@ def region_top(r):
             + _src("USTravelDocs, Pakistan", UST + "nonimmigrant-visa") + '</div>')
 
 def region_extra_blocks(r):
+    if r["slug"] == "united-kingdom":
+        return uk_extra()
     if r["slug"] != "united-states":
         return ""
     return (
@@ -3201,15 +3298,19 @@ REGION_FAQ_EXTRA = {"united-states": [
  ("What happens if my DS-160 number does not match my appointment?", "You will not be able to attend the interview. Check that the barcode number on your DS-160 is the one in your appointment profile, and update the profile if you filled in a new form."),
  ("Can someone come with me to the US visa interview?", "In Islamabad only applicants with an appointment are admitted. A parent can come with a child under 18, and must come with a child under 14. One family member can help an applicant with a medical condition or difficulty walking."),
  ("Can AL ARBAB get me a US visa?", "No agency can. We prepare the DS-160 and documents, book the appointment through the official system and practise the interview with you. The consular officer makes the decision."),
+], "united-kingdom": [
+ ("Should I buy a ticket before I apply for a UK visa?", "GOV.UK advises you not to book travel until you have a decision, and UK Visas and Immigration does not pay back travel costs if the visa is refused or late. A reservation is enough if you want to show your plan."),
+ ("Does each family member need a separate UK visa application?", "Yes. Each person, children included, has their own application, fee and visa centre appointment. You can fill in the form for a partner or child who cannot do it themselves."),
+ ("Can AL ARBAB get me a UK visa?", "No agency can. We check your papers, fill in the form with you and book the appointment. UK Visas and Immigration makes the decision."),
 ]}
 
 def build_region(r):
     url = f"/countries/{r['slug']}"
     cs = by_rank(BY_REGION.get(r["slug"], []))
-    vt = "".join(f'<a class="vt" href="{url}/visa/{v["slug"]}"><h3>{e(v["name"])}</h3><p>{e(v["heroText"])}</p><div class="meta"><span>⏱ {e(v["processingTime"])}</span></div><span class="go">View requirements &amp; fees →</span></a>' for v in r["visas"])
+    vt = "".join(f'<a class="vt" href="{url}/visa/{v["slug"]}"><h3>{e(v["name"])}</h3><p>{e(v["heroText"])}</p><div class="meta"><span>⏱ {e(v["processingTime"])}</span></div><span class="go">View requirements →</span></a>' for v in r["visas"])
     reqs = "".join(f"<li>{e(x)}</li>" for x in r["generalRequirements"])
     faqs = [(f["q"], f["a"]) for f in r["faqs"]] + (SCH_FAQS if r["slug"] == "schengen" else []) + REGION_FAQ_EXTRA.get(r["slug"], [])
-    cb = f'<div class="block"><h2>Select your destination country</h2><p>We handle appointments and documentation for all {len(cs)} countries listed below.</p><div class="tiles" style="margin-top:14px">{"".join(tile(c) for c in cs)}</div></div>' if cs else ""
+    cb = f'<div class="block"><h2>{"Select your destination country" if len(cs) > 1 else "We also prepare files for " + e(cs[0]["name"])}</h2><p>{f"We handle appointments and documentation for all {len(cs)} countries listed below." if len(cs) > 1 else e(cs[0]["name"]) + " has its own visa and its own checklist."}</p><div class="tiles" style="margin-top:14px">{"".join(tile(c) for c in cs)}</div></div>' if cs else ""
     fb = f'<div class="block"><h2>{e(r["name"])} visa FAQs</h2>{faq_html(faqs)}</div>' if faqs else ""
     main = f'''<div class="stack">
 {region_top(r)}
@@ -3534,18 +3635,35 @@ def build_packages():
     content = f'''{sec("Tour packages by destination", "Honeymoon, family and group trips planned to your dates — flights, hotels and visa in one booking.", f'<div class="rgrid">{"".join(tour_cards)}</div><p style="margin-top:20px"><a class="btn light" href="/honeymoon-packages">Honeymoon packages</a></p>', "tours")}
 {sec("Holiday packages", "All-inclusive international packages curated for Pakistani travelers — visa, flights and hotels arranged by one team.", f'<div class="grid g4">{"".join(pkg_card(p) for p in PACKAGES)}</div>')}
 {sec("Can't find your trip?", "", '<div class="note">We build custom itineraries for families, honeymooners and groups. Tell us the destination, dates and budget on WhatsApp and we send a full quote with visa, flights and hotels.</div>')}
+{sec("Holiday package FAQs", "", faq_html(PKGS_FAQS))}
 {cta_band()}'''
     ph = pagehead("Exclusive packages", "Holiday packages<br>from Islamabad", "Thailand, Malaysia, Bali, Singapore, Nepal, Dubai, Europe and Umrah — complete packages with visa support, hotels and sightseeing.", PGPIC["pg-pkg"], alt="International holiday packages from Islamabad", actions=WA_HERO)
     body = shell("/packages", [("Home", "/"), ("Packages", None)], ph, content)
     ld = [crumbs_ld([("Home", "/"), ("Packages", "/packages")]), {"@context": "https://schema.org", "@type": "ItemList", "name": "Holiday packages",
-          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + p["url"], "name": p["title"]} for i, p in enumerate(PACKAGES)]}]
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + p["url"], "name": p["title"]} for i, p in enumerate(PACKAGES)]}, faq_ld(PKGS_FAQS)]
     page("/packages", "Holiday Packages from Pakistan 2026 | AL ARBAB",
          "Thailand, Malaysia, Bali, Singapore, Nepal, Dubai, Italy & Umrah packages from Islamabad. Visa, flights & hotels in one booking. Get a WhatsApp quote.",
          body, ld, "holiday packages from pakistan, thailand tour package islamabad, dubai package pakistan, bali package pakistan", priority="0.8")
     for p in PACKAGES:
         build_package(p)
 
+def package_faqs(p):
+    c = trip_country(p["link"])
+    nm = p["title"]
+    out = [(f"What is included in the {nm} package?", f"{p['duration']} with {p['amenities'].replace(' | ', ' and ')}. Highlights are {', '.join(p['highlights'][:2])}. Flights, hotels and the visa file are arranged by one team, and your quote lists what is included for your dates."),
+           (f"How much does the {nm} package cost?", "The price depends on your dates, airfare, hotel category and number of travellers, so we quote on the day. Send your dates on WhatsApp for a complete quote."),
+           ("Can I change the number of nights or the hotel?", "Yes. Tell us how many nights you want and the hotel category you prefer, and we plan the trip around that.")]
+    if c and c["slug"] != "united-arab-emirates":
+        out.append((f"Do you prepare the {c['name']} visa as well?", f"Yes. We prepare the visa file with your booking. The checklist has {len(c['docs_clean'])} documents and is on our {c['name']} visa page. The embassy or immigration authority makes the decision."))
+    return out + trip_facts_faq(c)
+
+PKGS_FAQS = [("What is included in a holiday package from Pakistan?", "Flights, hotels and the visa file, arranged by one team. Airport transfers and sightseeing are added on request. Your quote lists exactly what is included."),
+             ("Why are there no prices on the packages?", "Airfare and hotel rates change every day. Send your dates and the number of travellers on WhatsApp and we reply with a complete quote."),
+             ("Can you plan a package from Lahore or Karachi?", "Yes. Flights can start from Islamabad, Lahore or Karachi, and you can share your documents on WhatsApp."),
+             ("How early should I book?", "Start before you fix your leave. Visas take different times by country, and Schengen and UK files need the longest. Tell us your dates and we say whether there is enough time.")]
+
 def build_package(p):
+    pfaq = package_faqs(p)
     li = "".join(f"<li>{e(x)}</li>" for x in p["highlights"])
     others = [o for o in PACKAGES if o["id"] != p["id"]]
     link = p["link"]
@@ -3557,6 +3675,7 @@ def build_package(p):
 <div class="block"><h2>Visa &amp; travel documents</h2><p>We handle the visa process for this trip as part of your booking. See the full document checklist on the <a class="link" href="{link}">{e(p["country"])} page</a>.</p></div>
 {trip_extra(trip_country(link), p["country"], "package")}
 <div class="block"><h2>Price &amp; availability</h2><p>Prices depend on travel dates, hotel category and group size. Send your dates on WhatsApp and we reply with a complete quote. We reply during office hours.</p><p style="margin-top:14px"><a class="btn wa" href="{wa(f"Hi, please send me a quote for the {p['title']} package ({p['duration']}).")}" target="_blank" rel="noopener">💬 Get price on WhatsApp</a></p></div>
+<div class="block" id="faqs"><h2>FAQs</h2>{faq_html(pfaq)}</div>
 </div>'''
     ol = "".join(f'<a href="{o["url"]}">{e(o["title"])} <span>→</span></a>' for o in others[:6])
     aside = f'<aside class="aside">{ctacard(p["title"] + " package")}<nav class="mini"><h3>Other packages</h3>{ol}</nav></aside>'
@@ -3568,7 +3687,7 @@ def build_package(p):
     ld = [crumbs_ld([("Home", "/"), ("Packages", "/packages"), (p["title"], p["url"])]),
           {"@context": "https://schema.org", "@type": "TouristTrip", "name": p["title"], "description": f'{p["duration"]} — {p["amenities"]}. ' + ", ".join(p["highlights"]),
            "image": AU(p["img"], 1200), "url": BASE + p["url"], "provider": {"@id": BASE + "/#org"},
-           "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h} for i, h in enumerate(p["highlights"])]}}]
+           "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h} for i, h in enumerate(p["highlights"])]}}, faq_ld(pfaq)]
     title = f'{p["title"]} Package | AL ARBAB'
     page(p["url"], title, f'{p["title"]}: {p["duration"]}, {p["amenities"]}. Highlights: {", ".join(p["highlights"])}. Book from Islamabad.'[:160],
          body, ld, priority="0.7", image=AU(p["img"], 1200))
@@ -4561,7 +4680,7 @@ def air_hub_extra():
     for a in DATA["airlines"]:
         cats.setdefault(a["category"], []).append(a["name"])
     reg = "".join(f"<li><b>{e(k)}:</b> {e(', '.join(v))}</li>" for k, v in cats.items())
-    rt = "".join(f'<tr><td><a class="il" href="{route_url(n)}">Islamabad to {e(n)}</a></td><td>{e(c)}</td><td>{e(", ".join(a.title() for a in al.split(", ")))}</td></tr>' for n, c, al in ROUTES)
+    rt = "".join(f'<tr><td><a class="il" href="{route_url(n)}">Islamabad to {e(n)}</a></td><td>{e(c)}</td><td>{e(air_names(al))}</td></tr>' for n, c, al in ROUTES)
     return (
      '<section class="sec reveal"><div class="block"><h2>Popular routes and the airlines we quote</h2><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Route</th><th>Code</th><th>Airlines we quote</th></tr></thead><tbody>' + rt + '</tbody></table></div></div></section>'
      '<section class="sec reveal"><div class="block"><h2>How a ticket request works</h2><ol class="steps">' + steps_html([
@@ -4580,13 +4699,13 @@ def build_routes():
     for city, code, airlines in ROUTES:
         url = route_url(city)
         vlink = ROUTE_LINKS.get(city)
-        al = ", ".join(a.title() for a in airlines.split(", "))
+        al = air_names(airlines)
         faqs = route_faqs(city, code, al, vlink) + [FAQ_AIR[5] if len(FAQ_AIR) > 5 else FAQ_AIR[0]]
         main = f'''<div class="stack">
 <div class="block"><h2>Islamabad to {e(city)} flights</h2><div class="facts" style="margin-top:0"><div><small>Route</small><b>{e(code)}</b></div><div><small>Popular airlines</small><b>{e(al)}</b></div><div><small>E-ticket</small><b>Issued after payment</b></div><div><small>Support</small><b>Mon–Sat, 9am–8pm</b></div></div>
 <p style="margin-top:14px">We see live fares on {e(al)} and other carriers serving {e(city)}. Send your dates on WhatsApp and we reply with the direct and one-stop options, baggage allowance and fare rules.</p>
 <p style="margin-top:12px"><a class="btn wa" href="{wa(f"Hi, I need a fare for Islamabad to {city} ({code}). My dates are: ")}" target="_blank" rel="noopener">💬 Get today's fare</a></p></div>
-{f'<div class="block"><h2>Visa for {e(city)}</h2><p>Need a visa for this trip? See the document checklist and fees on our <a class="link" href="{vlink}">visa page</a>. We can book your ticket and handle the visa together.</p></div>' if vlink else ""}
+{f'<div class="block"><h2>Visa for {e(city)}</h2><p>Need a visa for this trip? See the document checklist on our <a class="link" href="{vlink}">visa page</a>. We can book your ticket and handle the visa together.</p></div>' if vlink else ""}
 <div class="block"><h2>Before you book</h2><ul class="checks"><li>Passport validity must be at least 6 months.</li><li>Check transit visa requirements for layovers.</li><li>Ensure your name matches your passport exactly.</li><li>Verify baggage allowance (2PC vs 30KG).</li></ul></div>
 {route_extra(city, code, airlines, vlink)}
 <div class="block"><h2>FAQs</h2>{faq_html(faqs)}</div></div>'''
@@ -4892,10 +5011,17 @@ def build_tours():
     hcards = "".join(cards[i] for i, t in enumerate(TOURS) if t[3])
     faqs = [("Which honeymoon destinations are popular from Pakistan?", "Maldives, Turkey, Bali, Thailand, Dubai, Baku and Europe are the destinations couples ask us about most."),
             ("What documents do newly married couples need?", "Both passports, the marriage registration certificate (MRC) or updated FRC, bank statements and the usual visa documents for the destination."),
-            ("How early should we book a honeymoon?", "Six to eight weeks before the wedding is comfortable for most visas; Schengen and UK need more time, especially in summer.")]
+            ("How early should we book a honeymoon?", "Six to eight weeks before the wedding is comfortable for most visas; Schengen and UK need more time, especially in summer."),
+            ("How much does a honeymoon package from Pakistan cost?", "It depends on the destination, dates, hotel category and airfare on the day. Send us your dates and budget on WhatsApp and we reply with options that fit."),
+            ("Can we apply if the wife's passport still has her father's name?", "That depends on the embassy and on how the marriage is shown in your papers. Send us photos of both passports and the marriage certificate before you book, and we tell you what to fix first.")]
+    hrows = "".join(f'<tr><td><a class="link" href="{tour_url(t[0])}">{e(t[2])}</a></td><td>{e(", ".join(g[0].split(",")[0] for g in COUNTRIES[t[1]]["gallery"][:3]))}</td><td><a class="link" href="{COUNTRIES[t[1]]["url"]}">{e(visa_route(COUNTRIES[t[1]]))}</a></td></tr>' for t in hon)
+    hextra = f'''<section class="sec reveal"><div class="block" id="compare"><h2>Compare honeymoon destinations from Pakistan</h2><p>The visa route often decides which place suits your wedding date. Open a destination for the plan, or the visa route for the document checklist.</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Destination</th><th>Places to include</th><th>Visa route</th></tr></thead><tbody>{hrows}</tbody></table></div></div></section>
+<section class="sec reveal"><div class="block" id="choose"><h2>Which honeymoon fits your dates?</h2><ul class="checks"><li><b>Little time after the wedding:</b> look first at places with a visa on arrival or an online e-visa, so you do not wait for an appointment.</li><li><b>Beach and quiet:</b> Maldives, Bali, or Phuket in Thailand.</li><li><b>City and shopping:</b> Dubai, Kuala Lumpur or Istanbul.</li><li><b>Europe:</b> start the Schengen file early. You need an appointment, insurance and bookings before you apply.</li></ul></div></section>
+<section class="sec reveal"><div class="block" id="send"><h2>What to send us to get a plan</h2><ul class="checks"><li>Your wedding date and the dates you want to travel</li><li>How many nights, and one or two destinations you like</li><li>Your budget and the hotel category you prefer</li><li>Photos of both passports and the marriage certificate, if it is ready</li></ul><p>We reply with flights, hotels and the visa costed for your dates. If the marriage certificate is not ready yet, tell us, because some visa files need it.</p></div></section>
+<section class="sec reveal"><div class="block" id="how"><h2>How booking works</h2><ol class="steps">{steps_html([("Share your plan", "Wedding date, destination and budget on WhatsApp."), ("Get options", "Flights, hotels and visas costed for your dates."), ("Visas and bookings", "We prepare both visa files together and confirm flights and hotels."), ("Travel", "Documents and WhatsApp support during the trip, Mon–Sat, 9am–8pm.")])}</ol></div></section>'''
     content = f'''<section class="sec"><div class="rgrid">{hcards}</div></section>
 <section class="sec reveal"><div class="prose"><h2>Honeymoon packages from Islamabad, planned to your wedding date</h2><p>We plan honeymoons from Pakistan to {", ".join(t[2] for t in hon)}. Each trip is built around your dates and budget, with flights, hotels or resorts, transfers on request and both visas prepared together.</p><h3>What we arrange</h3><ul class="checks">{"".join(f"<li>{e(x)}</li>" for x in ARRANGE)}</ul></div></section>
-{sec("FAQs", "", faq_html(faqs))}{cta_band("Planning your honeymoon?", "Send your wedding date, preferred destination and budget on WhatsApp and we reply with options.")}'''
+{hextra}{sec("FAQs", "", faq_html(faqs))}{cta_band("Planning your honeymoon?", "Send your wedding date, preferred destination and budget on WhatsApp and we reply with options.")}'''
     ph = pagehead("Honeymoon", "Honeymoon packages<br>from Pakistan", "Maldives, Turkey, Bali, Thailand, Dubai, Baku and Europe — flights, hotels and visas for both of you, planned from Blue Area, Islamabad.", COUNTRIES["maldives"]["img"], alt="Maldives honeymoon",
                   actions=f'<a class="btn wa" href="{wa("Hi, we are planning our honeymoon. Wedding date: ")}" target="_blank" rel="noopener">💬 Plan our honeymoon</a>')
     body = shell("/packages", [("Home", "/"), ("Packages", "/packages"), ("Honeymoon packages", None)], ph, content)
@@ -5237,7 +5363,9 @@ def build_pakistan_tours():
         pl = "".join(f"<li>{e(p)}</li>" for p in t["places"])
         faqs = [(f"When should I plan a trip to {t['name']}?", "Seasons differ by altitude: higher places open in summer and are closed by snow in winter. Tell us your dates and we confirm what is accessible."),
                 (f"How much does a {t['name']} tour cost?", "It depends on your dates, group size and hotel category, so we quote on WhatsApp after you share your plan."),
-                (f"Can you plan {t['name']} for a family or a group?", "Yes. Send the number of travellers and ages and we plan transport and stays around them.")]
+                (f"Can you plan {t['name']} for a family or a group?", "Yes. Send the number of travellers and ages and we plan transport and stays around them."),
+                (f"Which places can a {t['name']} tour include?", f"{', '.join(t['places'])}. We choose the stops that fit your number of nights and the season."),
+                ("Can the trip start from Rawalpindi or another city?", "Yes. We plan transport from Islamabad or from your city. Tell us your pick-up point when you send your dates.")]
         gal = ''
         if t['slug'] == 'hunza':
             gal = '<div class="block" id="gallery"><h2>Along the route</h2><div class="gallery">' + ''.join(f'<figure>{picture(PKPIC[k], a, 800, 600, "(max-width:600px) 100vw, 300px")}<figcaption class="pl">{a}</figcaption></figure>' for k, a in (('pk-khunjerab', 'Khunjerab Pass border gate'), ('pk-valley', 'River valley in Gilgit-Baltistan'))) + '</div></div>'
@@ -5246,6 +5374,9 @@ def build_pakistan_tours():
 <div class="block" id="places"><h2>Places you can include</h2><ul class="checks">{pl}</ul></div>
 {gal}<div class="block" id="season"><h2>Season and road conditions</h2><p>{e(t['note'])}</p></div>
 <div class="block" id="included"><h2>What we arrange</h2><ul class="checks">{"".join(f"<li>{e(x)}</li>" for x in ARR)}</ul></div>
+<div class="block" id="how"><h2>How to plan your {e(t['name'])} trip</h2><ol class="steps">{steps_html([("Send your dates", "Your dates, number of nights, travellers and their ages on WhatsApp."), ("Check the season", "We tell you which places are normally open on those dates."), ("Agree the plan", f"We send a day-by-day plan for {t['name']} with transport, stays and a quote."), ("Travel", "We check weather and road conditions with you before you leave.")])}</ol></div>
+<div class="block" id="ready"><h2>Before you leave for {e(t['name'])}</h2><ul class="checks"><li>Carry your original CNIC, and a B-Form or copy for children. Hotels and check points can ask for them.</li><li>Foreign guests should carry their passport and Pakistan visa, and tell us early so we can check whether a permit is needed.</li><li>Keep a spare day in the plan. Weather and road closures can move your return.</li><li>Pack warm layers even in summer, because nights are cold at altitude.</li><li>Take regular medicines and some cash with you.</li></ul></div>
+<div class="block" id="compare"><h2>{e(t['name'])} or another valley?</h2><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Destination</th><th>Region</th><th>Good to know</th></tr></thead><tbody>{"".join(f'<tr><td><a class="link" href="/pakistan-tours/{o["slug"]}">{e(o["name"])}</a></td><td>{e(o["region"])}</td><td>{e(o["note"])}</td></tr>' for o in PK_TOURS if o is not t)}</tbody></table></div></div>
 <div class="block" id="faqs"><h2>FAQs</h2>{faq_html(faqs)}</div></div>"""
         others = "".join(f'<a href="/pakistan-tours/{o["slug"]}">{e(o["name"])} <span>→</span></a>' for o in PK_TOURS if o is not t)
         aside = f'<aside class="aside">{ctacard(t["name"] + " tour")}<nav class="mini"><h3>More Pakistan tours</h3><a href="/pakistan-tours">All Pakistan tours <span>→</span></a>{others}</nav></aside>'
