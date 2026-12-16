@@ -1867,17 +1867,12 @@
     "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=800",
     "facts": [
      [
-      "The Nepal Tourism Board lists the nationalities for which no visa on arrival is provided, who must get a visa from a Nepali mission before travel. Pakistan is not on that list.",
+      "A tourist visa can be obtained before travel from Nepal's diplomatic missions abroad.",
       "Nepal Tourism Board: Tourist visa",
       "https://ntb.gov.np/en/plan-your-trip/before-you-come/tourist-visa"
      ],
      [
-      "A tourist visa can be issued on arrival at Tribhuvan International Airport, Pokhara International Airport and Gautam Buddha International Airport in Lumbini, or before travel from Nepal's diplomatic missions abroad.",
-      "Nepal Tourism Board: Tourist visa",
-      "https://ntb.gov.np/en/plan-your-trip/before-you-come/tourist-visa"
-     ],
-     [
-      "You may fill the online visa application form on the Department of Immigration portal before you arrive in Nepal. A visa issued abroad must be used to enter Nepal within six months of the issue date.",
+      "A visa issued abroad must be used to enter Nepal within six months of the issue date. Your stay is counted from the day you enter Nepal.",
       "Nepal Tourism Board: Tourist visa",
       "https://ntb.gov.np/en/plan-your-trip/before-you-come/tourist-visa"
      ],
@@ -1895,18 +1890,18 @@
     "faq_extra": [
      [
       "Do Pakistanis need a visa for Nepal?",
-      "Yes, a tourist visa is needed. The Nepal Tourism Board says all foreigners except Indians need one, and Pakistan is not on its list of nationalities for which no on-arrival visa is provided. We check the current Immigration Department rule for your passport before you travel."
+      "Yes. The Nepal Tourism Board says all foreigners except Indians need a tourist visa. We apply for it as a sticker visa at the Embassy of Nepal in Islamabad before you travel."
      ],
      [
-      "Where can I get a Nepal tourist visa?",
-      "The Nepal Tourism Board lists three ways: on arrival at Tribhuvan, Pokhara or Gautam Buddha (Lumbini) airport, before travel from a Nepali mission, or by filling the online form before you arrive. We help you fill the form and prepare your documents."
+      "Where do I apply for a Nepal visa from Pakistan?",
+      "At the Embassy of Nepal in Islamabad, before you travel. We prepare your documents and submit the file, and you travel with the visa in your passport. The visa must be used within six months of the issue date."
      ],
      [
       "How long can I stay in Nepal on a tourist visa?",
       "Tourist visas are listed for 15, 30 or 90 days, multiple entry. You can ask the Department of Immigration in Kathmandu or Pokhara for an extension."
      ]
     ],
-    "lead": "Pakistan is not on the Nepal Tourism Board's list of nationalities without visa on arrival, so a tourist visa can be issued on arrival at Kathmandu, Pokhara and Lumbini airports. You may fill the online form on the Department of Immigration portal before you arrive."
+    "lead": "For Pakistani passport holders we apply for the Nepal tourist visa as a sticker visa at the Embassy of Nepal in Islamabad, so the visa is in your passport before you travel."
    },
    {
     "slug": "indonesia",
@@ -6060,7 +6055,7 @@
    "highlights": [
     "Ubud Sacred Monkey Forest",
     "Ulun Danu Lake Temple",
-    "Visa on Arrival"
+    "Indonesia e-Visa support"
    ],
    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=800&auto=format&fit=crop",
    "link": "/countries/south-asia/indonesia"
@@ -6090,7 +6085,7 @@
    "highlights": [
     "Everest Mountain Flight",
     "Pokhara Lake Boating",
-    "Visa on Arrival"
+    "Nepal sticker visa from Islamabad"
    ],
    "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800&auto=format&fit=crop",
    "link": "/countries/south-asia/nepal"

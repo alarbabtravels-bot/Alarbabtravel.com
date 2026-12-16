@@ -407,7 +407,7 @@ HERO = [
  dict(n="Malaysia", city="Kuala Lumpur (Petronas)", lat=3.14, lon=101.69, code="KUL", visa="eVisa", x=660, y=320, img=cimg("malaysia", UNS["my"]), url="/countries/south-asia/malaysia"),
  dict(n="Indonesia", city="Bali Island (Ulun Danu)", lat=-8.41, lon=115.19, code="DPS", visa="e-Visa", x=700, y=400, img=cimg("indonesia", UNS["id"]), url="/countries/south-asia/indonesia"),
  dict(n="Singapore", city="Marina Bay & Sentosa", lat=1.29, lon=103.86, code="SIN", visa="e-Visa", x=640, y=360, img="singapore-marina", url="/countries/south-asia/singapore"),
- dict(n="Nepal", city="Kathmandu & Himalayas", lat=27.7, lon=85.32, code="KTM", visa="Visa on Arrival", x=470, y=210, img=cimg("nepal", UNS["np"]), url="/countries/south-asia/nepal"),
+ dict(n="Nepal", city="Kathmandu & Himalayas", lat=27.7, lon=85.32, code="KTM", visa="Sticker visa", x=470, y=210, img=cimg("nepal", UNS["np"]), url="/countries/south-asia/nepal"),
  dict(n="Vietnam", city="Ho Chi Minh City (Saigon)", lat=10.82, lon=106.63, code="SGN", visa="e-Visa", x=680, y=270, img="1521019795854-14e15f600980", url="/countries/south-asia/vietnam"),
 ]
 
@@ -670,7 +670,7 @@ def proc_phrase(vv):
     return "processing typically takes " + p.lower().replace("typically ", "")
 
 ONLINE_ROUTE = {"sri-lanka": "Online ETA", "kenya": "Online ETA"}
-ROUTE_OVERRIDE = {"jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "philippines": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
+ROUTE_OVERRIDE = {"nepal": "Embassy / visa centre", "jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "philippines": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
                   "turkey": "E-visa or embassy", "azerbaijan": "E-visa or embassy",
                   "qatar": "Visa on arrival / e-visa",
                   "south-korea": "Embassy in person",   # Embassy of Korea in Pakistan: applicants must submit their own application in person
@@ -1149,8 +1149,8 @@ _CITY_VISA_PREFIX = ("/guides/",)
 META_OVERRIDE.update({   # 24 Nov 2026 round: Umrah + target Asian countries + Europe/USA (Search Console 7-day data)
     "/umrah": ("Umrah Packages 2026 from Islamabad: Economy to 5 Star",
         "Umrah packages 2026 from Islamabad: Economy, 3, 4 and 5 Star with Makkah and Madinah hotels, flights and visa file preparation. Price on WhatsApp 0315-2323811."),
-    "/countries/south-asia/nepal": ("Nepal Visa for Pakistanis: On Arrival & Online Form 2026",
-        "Nepal tourist visa for Pakistanis: on arrival at Tribhuvan, Pokhara or Lumbini airports, online form or Nepali mission. 15, 30 or 90 days. File help in Islamabad."),
+    "/countries/south-asia/nepal": ("Nepal Visa for Pakistanis 2026: Sticker Visa from Islamabad",
+        "Nepal tourist visa for Pakistanis: we apply for your sticker visa at the Embassy of Nepal in Islamabad before you travel. Documents and file help in Blue Area."),
     "/countries/south-asia/bangladesh": ("Bangladesh Visa from Pakistan: High Commission Islamabad",
         "Bangladesh visa for Pakistanis: apply via the High Commission in Islamabad, e-Consular appointment, documents and file help in Blue Area. WhatsApp 0315-2323811."),
     "/countries/south-asia/sri-lanka": ("Sri Lanka ETA from Pakistan: Free 30-Day Tourist Visa 2026",
@@ -4857,12 +4857,11 @@ def guides2_new():
  dict(url="/guides/visa-free-countries-for-pakistani-passport", pid=UNS["g_passport"],
       h1="Visa-free and visa on arrival countries for Pakistanis", title="Visa-Free & On-Arrival Countries for Pakistani Passport 2026",
       lead="Where Pakistanis can go without an embassy visa, checked on the official immigration pages, and the popular claims that are wrong.",
-      desc="Visa on arrival, ETA and e-visa countries for Pakistani passport holders, checked on official immigration sites: Maldives, Nepal, Sri Lanka, Kenya and more.",
+      desc="Visa on arrival, ETA and e-visa countries for Pakistani passport holders, checked on official immigration sites: Maldives, Sri Lanka, Kenya and more.",
       kw="visa free countries for pakistani passport, visa on arrival for pakistani, eta countries pakistan, e visa countries for pakistan",
       sections=[
        ("Short answer", "<p>Few popular destinations are truly free of any step. Easy entry for Pakistanis comes in three forms: visa on arrival, an ETA you get online before travel, and an e-visa. This page lists only countries we have checked on the official immigration or embassy site, with the link. News lists based on passport rankings name about 30 destinations, but many are small islands with no direct flight from Pakistan, and the lists do not agree with each other.</p>"),
-       ("Visa on arrival", _ul(["<b>" + _il("/countries/south-asia/maldives", "Maldives") + ":</b> a tourist visa is granted on arrival. You need a passport with at least 1 month of validity, a confirmed return ticket, a prepaid booking at a registered place and enough funds. Everyone submits the IMUGA declaration within 96 hours before arrival. " + _src("Maldives Immigration", "https://immigration.gov.mv/visa/tourist-visa/"),
-         "<b>" + _il("/countries/south-asia/nepal", "Nepal") + ":</b> Pakistan is not on the Nepal Tourism Board's list of nationalities without visa on arrival. A tourist visa can be issued on arrival at Kathmandu, Pokhara and Lumbini airports, and you may fill the form online first. " + _src("Nepal Tourism Board", "https://ntb.gov.np/en/plan-your-trip/before-you-come/tourist-visa")])),
+       ("Visa on arrival", _ul(["<b>" + _il("/countries/south-asia/maldives", "Maldives") + ":</b> a tourist visa is granted on arrival. You need a passport with at least 1 month of validity, a confirmed return ticket, a prepaid booking at a registered place and enough funds. Everyone submits the IMUGA declaration within 96 hours before arrival. " + _src("Maldives Immigration", "https://immigration.gov.mv/visa/tourist-visa/")])),
        ("ETA: online approval before you fly", _ul(["<b>" + _il("/countries/south-asia/sri-lanka", "Sri Lanka") + ":</b> from 25 May 2026 Pakistan is one of 40 countries whose nationals get the 30-day tourist ETA free of charge. You must still get the ETA before arrival. " + _src("Sri Lanka ETA", "https://www.eta.gov.lk/slvisa/"),
          "<b>" + _il("/countries/southern-africa/kenya", "Kenya") + ":</b> Pakistanis apply for an eTA online. The site recommends applying at least 2 weeks before travel. " + _src("Kenya eTA", "https://www.etakenya.go.ke/general-information")])),
        ("E-visa: fully or mostly online", _ul(["<b>" + _il("/countries/south-asia/thailand", "Thailand") + ":</b> online on the official e-Visa site, only while outside Thailand. " + _src("Thai e-Visa", "https://www.thaievisa.go.th/"),
@@ -4872,13 +4871,14 @@ def guides2_new():
          "<b>" + _il("/countries/south-asia/indonesia", "Indonesia") + ":</b> C1 tourist visa (60 days) on the official site. Visa on arrival is not offered to a Pakistani passport there. " + _src("Indonesia e-Visa", "https://evisa.imigrasi.go.id/web/visa-selection"),
          "<b>" + _il("/countries/central-asia/tajikistan", "Tajikistan") + ":</b> Pakistan is in the citizenship list on evisa.tj. " + _src("Tajikistan e-Visa", "https://www.evisa.tj/#/apply"),
          "<b>" + _il("/countries/central-asia/turkey", "Türkiye") + ":</b> e-Visa only for holders of a valid Schengen, USA, UK or Ireland visa or residence permit. Others need a sticker visa. " + _src("Türkiye MFA", "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa")])),
+       ("Sticker visa from Islamabad", _ul(["<b>" + _il("/countries/south-asia/nepal", "Nepal") + ":</b> not visa-free. We apply for the tourist visa as a sticker visa at the Embassy of Nepal in Islamabad, before you travel. " + _src("Nepal Tourism Board", "https://ntb.gov.np/en/plan-your-trip/before-you-come/tourist-visa")])),
        ("Popular claims that are wrong", _ul(["<b>Bali is visa on arrival for Pakistanis:</b> not on the official Indonesian page", "<b>Uzbekistan e-visa for Pakistanis:</b> Pakistan is not in the citizenship list of the official form; see the " + _il("/countries/central-asia/uzbekistan", "Uzbekistan page"),
          "<b>Egypt e-visa for Pakistanis:</b> Pakistan is not on the portal's list; see " + _il("/countries/north-africa/egypt", "Egypt"), "<b>Oman is visa free for Pakistanis:</b> Pakistan is not on the exempt lists for stays up to 14 days; see " + _il("/countries/middle-east/oman", "Oman"),
          "<b>Saudi tourist eVisa for Pakistanis:</b> Pakistan is not among the eligible countries", "<b>Singapore or the Philippines without a visa:</b> both list Pakistan as needing one"], "refuse")),
        ("Qatar: visa on arrival with a hotel booking", "<p>The visa checker on Visit Qatar, read in December 2026, shows visa on arrival for a Pakistani passport with conditions: accommodation booked through Discover Qatar, a passport valid for at least 3 months, a return ticket and a stay of up to 30 days. Rules for Qatar have changed before, so run the checker again before you pay: " + _src("Visit Qatar: visa check", "https://www.visitqatar.com/intl-en/practical-info/visas") + ". See also our " + _il("/countries/middle-east/qatar", "Qatar page") + ".</p>"),
        ("At the airport: what easy entry still needs", _ul(["Return ticket and hotel booking you can show", "Funds for the stay", "Passport validity that the country asks for", "Any online arrival form, for example IMUGA for the Maldives", "Polio certificate where the country or airline asks for it"]) + "<p>Visa on arrival means the officer decides at the counter, and an airline can refuse boarding if a paper is missing. Compare all destinations in " + _il("/guides/visa-requirements-for-pakistani-passport", "visa requirements for Pakistani passport") + ", or book " + _il("/air-ticketing", "air tickets") + " after the entry rule is clear.</p>")],
       faqs=[("Is the Maldives visa free for Pakistanis?", "A tourist visa is granted on arrival, so you do not apply before travel. You need a return ticket, a prepaid booking, funds and the IMUGA declaration, according to Maldives Immigration."),
-            ("Can Pakistanis get a visa on arrival in Nepal?", "Pakistan is not on the Nepal Tourism Board's list of nationalities without visa on arrival, and the visa can be issued at Kathmandu, Pokhara and Lumbini airports."),
+            ("Do Pakistanis need a visa for Nepal?", "Yes. We apply for the Nepal tourist visa as a sticker visa at the Embassy of Nepal in Islamabad, before you travel."),
             ("Is Sri Lanka free for Pakistanis?", "From 25 May 2026 the 30-day tourist ETA is free of charge for Pakistani nationals, but you must get the ETA before arrival."),
             ("Is Bali visa on arrival for Pakistanis?", "No. The official Indonesian e-Visa page does not offer visa on arrival for a Pakistani passport. It offers the C1 and D1 tourist visas."),
             ("Can Pakistanis get a Türkiye e-visa?", "Only holders of a valid Schengen, USA, UK or Ireland visa or residence permit, according to the Turkish Foreign Ministry. Others apply for a sticker visa.")]),
