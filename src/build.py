@@ -1038,7 +1038,7 @@ def footer():
              f'<a class="fs fs-wa" href="{WA}" target="_blank" rel="noopener">{ico("wa", 18)}<span>WhatsApp</span></a>'
     svc = [("/visa-services", "Visa Consultancy"), ("/umrah", "Umrah Packages 2026"), ("/air-ticketing", "Air Ticketing"), ("/hotel-booking", "Hotel Bookings"),
            ("/travel-insurance", "Travel Insurance"), ("/partner-airlines", "Airlines We Book"), ("/packages", "Holiday Packages"),
-           ("/honeymoon-packages", "Honeymoon Packages"), ("/visa-appointments", "Visa Appointments"), ("/flight-hotel-reservation-for-visa", "Flight & Hotel Reservation"), ("/eligibility-check", "Free Eligibility Check")]
+           ("/honeymoon-packages", "Honeymoon Packages"), ("/visa-appointments", "Visa Appointments"), ("/flight-hotel-reservation-for-visa", "Dummy Ticket & Hotel for Visa"), ("/eligibility-check", "Free Eligibility Check")]
     reg = [(f"/countries/{r['slug']}", r["name"]) for r in regions_ordered()]
     co = [("/about", "About Us"), ("/contact", "Contact Us"), ("/travel-agency-islamabad", "Travel Agency Islamabad"), ("/visa-consultant-islamabad", "Visa Consultant Islamabad"),
           ("/travel-agency-rawalpindi", "Travel Agency Rawalpindi"), ("/visa-consultant-rawalpindi", "Visa Consultant Rawalpindi"), ("/guides", "Visa Guides"), ("/visa-updates", "Visa Updates"), ("/editorial-policy", "Editorial Policy"), ("/sources", "Official sources"), ("/sitemap", "Sitemap"),
@@ -1549,7 +1549,7 @@ def build_home():
 {sec("Latest official visa updates", "Embassy and immigration notices that change how Pakistanis apply. Each one links to the official source.", updates_list(4) + '<p style="margin-top:18px"><a class="btn light" href="/visa-updates">All visa updates</a></p>', "updates")}
 {sec("Exclusive travel packages", "All-inclusive international packages curated for Pakistani travelers.", f'<div class="grid g4">{"".join(pkg_card(p) for p in PACKAGES)}</div><p style="margin-top:20px"><a class="btn light" href="/packages">See all packages</a></p>', "packages")}
 {sec("Umrah packages 2026", "We arrange Umrah packages, hotels and flights, and prepare your Umrah visa file.",
-  f'''<div class="umrah"><div class="t"><span class="eyebrow">🕋 Umrah Packages 2026</span><h3>Umrah Packages — Makkah &amp; Madinah Stays</h3><p>We are a travel agency that arranges Umrah packages, hotels and flights, and prepares your Umrah visa file. Choose Economy, 3 Star, 4 Star or 5 Star and message us on WhatsApp for today's price.</p><div><a class="btn" href="/umrah">Explore Umrah packages</a></div></div><div class="pic">{picture(UMRAH_IMG, "Umrah packages 2026 – Kaaba, Makkah", 1000, 667, "(max-width:1000px) 100vw, 560px")}</div></div>''', "umrah")}
+  f'''<div class="umrah"><div class="t"><span class="eyebrow">🕋 Umrah Packages 2026</span><h3>Umrah Packages — Makkah &amp; Madinah Stays</h3><p>We are a travel agency that arranges Umrah packages, hotels and flights, and prepares your Umrah visa file. New <a class="il" href="/umrah/14-days-umrah-package">14 days</a> and <a class="il" href="/umrah/21-days-umrah-package">21 days</a> packages every month, Economy to 5 Star. Message us on WhatsApp for today's price.</p><div><a class="btn" href="/umrah">Explore Umrah packages</a></div></div><div class="pic">{picture(UMRAH_IMG, "Umrah packages 2026 – Kaaba, Makkah", 1000, 667, "(max-width:1000px) 100vw, 560px")}</div></div>''', "umrah")}
 {sec("Visa support across every continent", "Choose a region to see country-by-country requirements, documents and processing times.", f'<div class="rgrid">{regions}</div><p style="margin-top:20px"><a class="btn" href="/countries">View all {len(COUNTRIES)} country guides</a></p>')}
 {glass_sec("Why AL ARBAB", "Why travel <em>with us?</em>", "", f'<div class="grid g4">{why}</div>')}
 {glass_sec("Visa services", "Our visa <em>services</em>", 'From tourist visas to student visas — one desk in Blue Area, Islamabad. <a class="il" href="/visa-consultant-islamabad">Talk to a visa consultant in Islamabad →</a>', f'<div class="grid g4">{svc}</div><p style="margin-top:22px"><a class="tw-btn p" href="/visa-services">See all visa services <span aria-hidden="true">&rarr;</span></a></p>')}
@@ -3648,15 +3648,60 @@ def build_service(slug, name, ic, desc, req_kind):
     page(url, st_title, f"{desc} Expert {ln} documentation, embassy appointments and interview prep in Blue Area, Islamabad."[:160],
          body, ld, f"{ln} pakistan, {ln} consultant islamabad, apply {ln} from pakistan", priority="0.7")
 
+def ticket_form(kind="fare", to=""):
+    """Boarding-pass form: air ticket, visa reservation (dummy ticket) or hotel. Opens WhatsApp with the details (app.js, #ticketForm)."""
+    r = "".join(f'<label class="tk-tab"><input type="radio" name="kind" value="{k}"{" checked" if k == kind else ""}><span>{ico(i, 17)}{t}</span></label>'
+                for k, i, t in (("fare", "plane", "Air ticket"), ("visa", "passport", "Dummy ticket for visa"), ("hotel", "hotel", "Hotel")))
+    opt = lambda xs: "".join(f"<option>{x}</option>" for x in xs)
+    dl = lambda i, xs: f'<datalist id="{i}">' + "".join(f'<option value="{x}">' for x in xs) + "</datalist>"
+    return f'''<section class="sec" id="ticket-form"><form class="tk" id="ticketForm" aria-label="Ticket and hotel request">
+<div class="tk-main"><h2>Tell us your trip, get the options on WhatsApp</h2>
+<fieldset class="tk-tabs"><legend class="sr">What do you need?</legend>{r}</fieldset>
+<div class="tk-grid">
+<div class="tk-mw" data-k="visa"><label for="tkNeed">What does your file need?</label><select id="tkNeed" name="need">{opt(["Flight and hotel booking", "Flight booking only", "Hotel booking only"])}</select></div>
+<div class="tk-mw" data-k="visa"><label for="tkCountry">Visa for which country?</label><input id="tkCountry" name="country" autocomplete="off" placeholder="e.g. Italy, UK, Japan" required></div>
+<div class="tk-mw" data-k="fare visa"><label for="tkFrom">From</label><input id="tkFrom" name="from" list="tkFromL" value="Islamabad (ISB)" autocomplete="off" required></div>
+<div class="tk-mw" data-k="fare visa"><label for="tkTo">To</label><input id="tkTo" name="to" list="tkToL" value="{e(to)}" placeholder="City" autocomplete="off" required></div>
+<div class="tk-wide" data-k="hotel"><label for="tkCity">City or hotel name</label><input id="tkCity" name="city" autocomplete="off" placeholder="e.g. Bangkok" required></div>
+<div data-k="fare visa"><label for="tkTrip">Trip</label><select id="tkTrip" name="trip">{opt(["Return", "One way", "Multi-city"])}</select></div>
+<div><label for="tkD1" data-l="Departure|Check-in">Departure</label><input id="tkD1" name="d1" type="date" required></div>
+<div data-ret><label for="tkD2" data-l="Return|Check-out">Return</label><input id="tkD2" name="d2" type="date" required></div>
+<div><label for="tkAd">Adults</label><select id="tkAd" name="adults">{opt(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10 or more"])}</select></div>
+<div><label for="tkCh">Children (under 12)</label><select id="tkCh" name="children">{opt(["0", "1", "2", "3", "4", "5 or more"])}</select></div>
+<div data-k="fare"><label for="tkCab">Cabin</label><select id="tkCab" name="cabin">{opt(["Economy", "Premium economy", "Business", "First"])}</select></div>
+<div data-k="hotel"><label for="tkRooms">Rooms</label><select id="tkRooms" name="rooms">{opt(["1", "2", "3", "4", "5 or more"])}</select></div>
+<div data-k="hotel"><label for="tkStar">Hotel type</label><select id="tkStar" name="star">{opt(["Budget", "Mid-range", "Luxury (5-star)"])}</select></div>
+<div data-k="hotel"><label for="tkUse">Booking is for</label><select id="tkUse" name="use">{opt(["Holiday or work stay", "Visa file"])}</select></div>
+<div data-k="visa"><label for="tkAppt">Visa appointment date (if booked)</label><input id="tkAppt" name="appt" type="date"></div>
+<div class="tk-wide"><label for="tkName">Your name</label><input id="tkName" name="name" autocomplete="name"></div>
+<div class="tk-wide"><label for="tkNote">Anything else? (optional)</label><textarea id="tkNote" name="note" rows="2" placeholder="Preferred airline, extra baggage, flexible dates, other cities"></textarea></div>
+</div>{dl("tkFromL", ["Islamabad (ISB)", "Lahore (LHE)", "Karachi (KHI)", "Peshawar (PEW)", "Multan (MUX)", "Sialkot (SKT)", "Faisalabad (LYP)", "Quetta (UET)"])}{dl("tkToL", ["Bangkok (BKK)", "Phuket (HKT)", "Kuala Lumpur (KUL)", "Singapore (SIN)", "Jakarta (CGK)", "Bali (DPS)", "Colombo (CMB)", "Kathmandu (KTM)", "Dhaka (DAC)", "Tashkent (TAS)", "Dushanbe (DYU)", "Baku (GYD)", "Jeddah (JED)", "Madinah (MED)", "Dubai (DXB)", "Doha (DOH)", "Istanbul (IST)", "London (LHR)", "Manchester (MAN)", "Rome (FCO)", "Paris (CDG)", "Frankfurt (FRA)", "Toronto (YYZ)", "New York (JFK)", "Melbourne (MEL)"])}</div>
+<div class="tk-stub"><p class="tk-eb">Your request</p><p class="tk-code"><b id="tkA">ISB</b>{ico("plane", 24)}<b id="tkB">···</b></p>
+<dl><div><dt>Service</dt><dd id="tkS">Air ticket</dd></div><div><dt>Dates</dt><dd id="tkDt">Choose dates</dd></div><div><dt>Travellers</dt><dd id="tkPx">1 adult</dd></div></dl>
+<button type="submit" class="btn tk-go">{ico("wa", 18)} Send on WhatsApp</button><p class="tk-note">WhatsApp opens with your details filled in. You pay nothing now. We reply {HOURS}.</p></div>
+</form></section>'''
+
+def pass_cards():
+    """Route cards drawn as small boarding passes."""
+    out = ""
+    for n, c, al in ROUTES:
+        a, b = [x.strip() for x in c.split("→")]
+        out += (f'<a class="bp" href="{route_url(n)}"><span class="bp-top"><b>{a}</b><i>{ico("plane", 20)}</i><b>{b}</b></span><span class="bp-mid">Islamabad to {e(n)}</span>'
+                f'<span class="bp-al">{e(", ".join(x if x.strip() == "PIA" else x.title() for x in al.split(", ")))}</span><span class="bp-go">Airlines &amp; fare request <em>→</em></span></a>')
+    return f'<div class="bps">{out}</div>'
+
+DUMMY_STEPS = [("Fill in the form", "Choose Dummy ticket for visa, then your country, route and dates."), ("Send your passport page", "On WhatsApp, so the name on the booking matches your passport exactly."),
+               ("Receive the bookings", "Flight and hotel bookings that match your dates, usually the same day."), ("Submit and travel", "Once the visa is approved, we issue the real ticket and confirm the hotel you want.")]
+
 def build_air():
     feats = "".join(feat(*x) for x in [("✅", "DTS licensed", "Licensed by the Department of Tourist Services, Government of Pakistan."), ("🌍", "International Routes", "All major airlines worldwide."), ("💸", "Fares", "Fares quoted on WhatsApp for your dates, with clear fees."), ("🕑", "Support", "Booking changes handled Mon–Sat, 9am–8pm.")])
-    rt = "".join(f'<div class="route"><span class="c">{c}</span><b><a href="{route_url(n)}">Islamabad → {n}</a></b><small>{al}</small><a href="{route_url(n)}">Route details &amp; fares →</a></div>' for n, c, al in ROUTES)
     chk = "".join(f"<li>{x}</li>" for x in ["Passport validity must be at least 6 months.", "Check transit visa requirements for layovers.", "Ensure your name matches your passport exactly.", "Verify baggage allowance (2PC vs 30KG)."])
-    content = f'''{air_top()}
+    content = f'''{ticket_form("fare")}
+{air_top()}
 {sec("Why book flights with us", "", f'<div class="grid g4">{feats}</div>')}
 <section class="sec reveal"><div class="split"><div class="prose"><span class="eyebrow">Global network</span><h2>Flights from Islamabad to destinations worldwide</h2><p>As a licensed travel agency, we book tickets with major airlines. Send your route and dates and we check availability and fares for you.</p><div class="kw"><span>E-Tickets</span><span>Group Discounts</span><span>Student Fares</span><span>Multi-city Routes</span></div></div>
 <div class="prose" style="align-content:center"><span class="eyebrow">Fare quotes</span><div class="big" style="font-size:clamp(30px,4vw,48px)">WhatsApp</div><p>Ready to fly? Send us your route and dates. We reply during office hours.</p><p><a class="btn wa" href="{WA}" target="_blank" rel="noopener">Contact ticketing officer</a></p></div></div></section>
-{sec("Popular flight routes from Islamabad", "Our most frequently booked international sectors and the top airlines servicing them.", f'<div class="grid g4">{rt}</div>')}
+{sec("Popular flight routes from Islamabad", "Our most frequently booked international sectors and the top airlines servicing them.", pass_cards())}
 <section class="sec reveal"><div class="prose"><h2>Why choose {NAME} for your flight bookings?</h2>
 <p>{NAME} is a licensed travel agent in Blue Area, Islamabad, with access to fares on many international airlines.</p>
 <div class="two"><div><h3>Flights from Islamabad</h3><p>We book flights from Islamabad to London, New York, Toronto, Dubai, and Melbourne. We compare direct routes with options through other hubs, so you can choose the fare and route that suit you.</p></div>
@@ -3669,7 +3714,7 @@ def build_air():
 {air_hub_extra()}
 {sec("Frequently asked questions", "Everything you need to know about booking flights with us.", faq_html(FAQ_AIR + AIR_FAQS2))}
 {cta_band("Ready to fly?")}'''
-    acts = f'<a class="btn wa" href="{wa("Hi, I need a flight quote.")}" target="_blank" rel="noopener">💬 Get a fare quote</a><a class="btn light" href="/partner-airlines">Airlines we book</a>'
+    acts = f'<a class="btn wa" href="{wa("Hi, I need a flight quote.")}" target="_blank" rel="noopener">💬 Get a fare quote</a><a class="btn light" href="#ticket-form">Fill in the ticket form</a>'
     ph = pagehead("Air ticketing", "Air ticketing agency<br>in Islamabad", "Domestic and international tickets on major airlines, from our Blue Area office. Support: Mon–Sat, 9am–8pm.", PGPIC["pg-air"], alt="Airliner at an airport at sunset", actions=acts)
     body = shell("/air-ticketing", [("Home", "/"), ("Air Ticketing", None)], ph, content)
     ld = [crumbs_ld([("Home", "/"), ("Air Ticketing", "/air-ticketing")]), faq_ld(FAQ_AIR + AIR_FAQS2), service_ld("Air ticketing in Islamabad", "Air ticketing on major airlines, with e-tickets.", "/air-ticketing", {"serviceType": "Air ticketing"})]
@@ -3691,7 +3736,7 @@ UMRAH_FAQS2 = [
  ("Can I choose my hotels in Makkah and Madinah?", "Yes. Choose your hotels in both cities and change the number of nights in each. Hotel distance is listed on each package, and exact hotels and distances are confirmed for your dates before you pay."),
  ("What is the difference between the Economy and the 3 Star package?", "Economy lists standard hotels (1km+) and shared transport. The 3 Star package lists 3 Star hotels (600m), luxury transport and breakfast included. Both list visa processing; the Economy package also lists return flights."),
  ("Is the visa included in the package?", "Visa processing is listed in the Economy and 3 Star packages, and visa and insurance in the 4 Star package. For the 5 Star package and custom plans, ask us what is included for your dates. The Saudi authorities issue the visa and make the final decision."),
- ("Can I travel as a family or as a group?", "Yes. Plans can be made as a group or as a private family package, with stays of 7, 10, 15 or 30 days."),
+ ("Can I travel as a family or as a group?", "Yes. Plans can be made as a group or as a private family package, with stays of 14 or 21 days in our monthly packages, or 7, 10, 15 or 30 days in a custom plan."),
  ("Do I need vaccinations for Umrah?", "Health requirements for Umrah travellers are set by the Saudi Ministry of Health and can change. Read the current Umrah health regulations on the official page linked on this page and check your vaccination certificate before you travel."),
  ("When can I perform Umrah?", "The official Saudi Umrah website (haj.gov.sa) says on its Umrah page that Umrah can be performed at any time of the year. Each season has its own dates for visa issue, entry and departure, so we check the current dates before you book."),
  ("How are Umrah packages booked officially?", "The official Saudi Umrah website (haj.gov.sa) says Umrah packages are booked through approved service providers and approved travel platforms linked to the Nusuk platform. Ask us how your booking and visa file will be processed before you pay."),
@@ -3728,7 +3773,7 @@ def umrah_hub_extra():
      '<li><b>Transport:</b> shared transport in Economy, luxury transport in 3 Star, private transport in 4 Star and VIP private transport in 5 Star. For a customized plan you can choose private GMC or luxury bus transport.</li>'
      '<li><b>Ziarat:</b> the 4 Star package lists breakfast and ziarat.</li>'
      '<li><b>Flights:</b> see <a class="il" href="/air-ticketing/islamabad-to-jeddah">Islamabad to Jeddah flights</a>, or ask us to include return flights from Islamabad in your plan.</li>'
-     '<li><b>Stay length:</b> packages list 7 to 15 days, and customized plans can be 7, 10, 15 or 30 days. You can change the number of nights in Makkah and in Madinah.</li></ul></div></section>'
+     '<li><b>Stay length:</b> our monthly packages are <a class="il" href="/umrah/14-days-umrah-package">14 days</a> and <a class="il" href="/umrah/21-days-umrah-package">21 days</a>. The 4 Star and 5 Star packages can be shorter, and customized plans can be 7, 10, 15 or 30 days. You can change the number of nights in Makkah and in Madinah.</li></ul></div></section>'
      '<section class="sec reveal"><div class="block"><h2>Ramadan or the rest of the year</h2><p>Ramadan dates follow the Islamic calendar and moon sighting, so confirm your dates before you book anything. '
      'The same packages are available for Ramadan and for the rest of the year; what changes is the dates, the hotel and flight availability and the price on the day. '
      'Tell us which dates you prefer and we quote for them. Details are on our <a class="il" href="/umrah/ramadan-umrah">Ramadan Umrah packages</a> page.</p></div></section>'
@@ -3747,7 +3792,7 @@ def umrah_pkg_extra(u):
      + umrah_sources_block("Check the official rules"))
 
 RAMADAN_FAQS = [
- ("When is Ramadan Umrah?", "Ramadan follows the Islamic calendar and moon sighting, so the exact start depends on the sighting. Confirm your dates before you book, and send them to us so we can check hotel and flight availability."),
+ ("When is Ramadan Umrah?", "Ramadan is expected to begin around 8 February 2027. It follows the moon sighting, so the exact start can move by a day. Confirm your dates before you book, and send them to us so we can check hotel and flight availability."),
  ("How much does a Ramadan Umrah package cost?", "Prices change with the season, airfare and hotel availability, so we quote on the day for your dates. Choose Economy, 3 Star, 4 Star or 5 Star and send your dates on WhatsApp for today's price."),
  ("Which package should I choose for Ramadan?", "Choose by hotel distance, transport and stay length. The packages list standard hotels (1km+), 3 Star hotels (600m), walking distance or front-row 5 Star hotels. Use the comparison table on this page."),
  ("Is the visa included?", "Visa processing is listed in the Economy and 3 Star packages, and visa and insurance in the 4 Star package. The Saudi authorities issue the visa and make the final decision."),
@@ -3765,14 +3810,14 @@ def build_ramadan_umrah():
      '<li>Send passport photos and the details we ask for, so we can prepare your visa file</li><li>We confirm your hotels for your dates and tell you the hotel location before you pay</li></ul></div>'
      '<div class="block"><h2>Ramadan or the rest of the year</h2><ul class="checks"><li><b>Dates:</b> Ramadan follows moon sighting; other months follow the calendar you choose.</li>'
      '<li><b>Availability:</b> we check hotels and flights for your exact dates.</li><li><b>Price:</b> prices change with the season, airfare and hotel availability, so we quote on the day.</li>'
-     '<li><b>Packages:</b> the same four packages and customized plans are available all year.</li><li><b>Stay length:</b> 7 to 15 days in the packages, and 7, 10, 15 or 30 days for customized plans.</li></ul></div>'
+     '<li><b>Packages:</b> the same four packages and customized plans are available all year.</li><li><b>Stay length:</b> 14 or 21 days in the monthly packages, and 7, 10, 15 or 30 days for customized plans.</li></ul></div>'
      '<div class="block"><h2>Choose your package</h2>' + umrah_compare_table() + '</div>'
      '<div class="block"><h2>Hotels, transport and flights explained</h2><p>Each package lists the hotel category and distance and the transport type. Exact hotels and distances are confirmed for your dates before you pay. '
      'We arrange return flights from Islamabad quoted for your dates, and shared or private transport as listed in your package. The 4 Star package lists breakfast and ziarat. For a customized plan you can choose private GMC or luxury bus transport.</p></div>'
      + umrah_sources_block() +
      '<div class="block" id="faqs"><h2>Ramadan Umrah FAQs</h2>' + faq_html(RAMADAN_FAQS) + '</div></div>')
     ol = "".join(f'<a href="{umrah_url(o)}">{e(o["title"])} <span>→</span></a>' for o in DATA["umrah"])
-    aside = f'<aside class="aside">{ctacard("Ramadan Umrah")}<nav class="mini"><h3>Umrah packages</h3><a href="/umrah">All Umrah packages <span>→</span></a>{ol}</nav></aside>'
+    aside = f'<aside class="aside">{ctacard("Ramadan Umrah")}<nav class="mini"><h3>Umrah packages</h3><a href="/umrah">All Umrah packages <span>→</span></a><a href="/umrah/14-days-umrah-package">14 days Umrah <span>→</span></a><a href="/umrah/21-days-umrah-package">21 days Umrah <span>→</span></a>{ol}</nav></aside>'
     content = f'<div class="layout">{main}{aside}</div>{cta_band("Begin your sacred journey")}'
     ph = pagehead("Umrah 2026", "Ramadan Umrah packages<br>from Islamabad", "Send your preferred Ramadan dates and we check hotels and flights for them. Visa file, hotels, flights and transport arranged from Blue Area, Islamabad.", UMRAH_IMG,
                   alt="Ramadan Umrah – Makkah", actions=f'<a class="btn wa" href="{wa("Hi, I want Ramadan Umrah package details.")}" target="_blank" rel="noopener">💬 Ramadan Umrah on WhatsApp</a>')
@@ -3782,6 +3827,96 @@ def build_ramadan_umrah():
     page(url, "Ramadan Umrah Packages from Islamabad | AL ARBAB",
          "Ramadan Umrah packages from Islamabad: plan your dates, compare hotel distance and transport, and get your visa file prepared. Price on WhatsApp.",
          body, ld, "ramadan umrah packages from islamabad, ramadan umrah packages, umrah packages islamabad", image=AU(UMRAH_IMG, 1200), priority="0.8")
+
+UMRAH_STAYS = [   # owner, 16 Dec 2026: new packages every month, 14 and 21 days, affordable rates
+ {"d": 14, "url": "/umrah/14-days-umrah-package", "mk": 8, "md": 5,
+  "why": "Two weeks suits people with limited leave from work or school, first-time pilgrims and families who want both cities without a long stay.",
+  "fit": ["You have about two weeks of leave", "You want time in both Makkah and Madinah", "You want a lower hotel bill than a longer stay", "You are travelling with children who have school"],
+  "plan": [("Days 1 and 2: travel and Umrah", "Fly from Islamabad, reach your hotel in Makkah, rest, then perform Umrah."), ("Days 3 to 9: Makkah", "Prayers at Masjid al-Haram, with a day for ziarat if you want it."),
+           ("Days 9 to 13: Madinah", "Travel to Madinah for prayers at Masjid an-Nabawi and local ziarat."), ("Day 14: return", "Transfer to the airport and fly home.")],
+  "faqs": [("Is 14 days enough for Umrah?", "Yes. The Umrah itself is usually completed within a day. Fourteen days leave time for prayers in both Makkah and Madinah, and for rest after the flight."),
+           ("How many nights do I get in Makkah and in Madinah?", "You choose. One example is 8 nights in Makkah and 5 in Madinah. Tell us your preference and we quote for it.")]},
+ {"d": 21, "url": "/umrah/21-days-umrah-package", "mk": 12, "md": 8,
+  "why": "Three weeks suits parents and older pilgrims who need a slower pace, and anyone who wants a longer stay in Madinah.",
+  "fit": ["You are travelling with parents or older relatives", "You want rest days between ziarat and long walks", "You want eight days in Madinah to pray forty prayers there", "You can take three weeks away from work"],
+  "plan": [("Days 1 and 2: travel and Umrah", "Fly from Islamabad, reach your hotel in Makkah, rest, then perform Umrah."), ("Days 3 to 13: Makkah", "Prayers at Masjid al-Haram at an easy pace, with ziarat and rest days."),
+           ("Days 13 to 20: Madinah", "About eight days for prayers at Masjid an-Nabawi and local ziarat."), ("Day 21: return", "Transfer to the airport and fly home.")],
+  "faqs": [("Who should choose a 21 days Umrah package?", "It suits parents, older pilgrims and families who want rest days and a longer stay in Madinah."),
+           ("How many nights do I get in Makkah and in Madinah?", "You choose. One example is 12 nights in Makkah and 8 in Madinah. Tell us your preference and we quote for it.")]},
+]
+STAY_FAQS = [("Do you make new Umrah packages every month?", "Yes. We prepare new 14 days and 21 days packages every month. Choose your month in the form and we send that month's options on WhatsApp."),
+             ("What changes the price of a 14 or 21 days package?", "The month, the airline, how far the hotel is from the Haram and how many people share a room. Four people in a room cost less per person than two. We quote the full price for your dates before you pay anything."),
+             ("Which months are busiest?", "Ramadan and the school holidays. Ramadan is expected to begin around 8 February 2027, and the moon sighting decides the exact day. Send your dates early for these months.")]
+
+def umrah_form(days=14):
+    """Umrah request form (app.js, #umrahForm): month, 14 or 21 days, hotel, sharing. Opens WhatsApp with the details."""
+    r = "".join(f'<label class="tk-tab"><input type="radio" name="days" value="{v}"{" checked" if v == f"{days} days" else ""}><span>{ico("calendar", 17)}{v}</span></label>' for v in ("14 days", "21 days", "Another length"))
+    opt = lambda xs: "".join(f"<option>{x}</option>" for x in xs)
+    return f'''<section class="sec" id="umrah-form"><form class="tk" id="umrahForm" aria-label="Umrah package request">
+<div class="tk-main"><h2>Get this month's Umrah packages</h2>
+<fieldset class="tk-tabs"><legend class="sr">How long do you want to stay?</legend>{r}</fieldset>
+<div class="tk-grid">
+<div><label for="umMonth">Month of travel</label><select id="umMonth" name="month">{opt(["Not decided"])}</select></div>
+<div><label for="umFrom">Flying from</label><select id="umFrom" name="from">{opt(["Islamabad", "Lahore", "Karachi", "Peshawar", "Multan", "Sialkot", "Faisalabad", "Quetta"])}</select></div>
+<div><label for="umHotel">Hotel</label><select id="umHotel" name="hotel">{opt(["Economy", "3 Star", "4 Star", "5 Star", "Not sure, advise me"])}</select></div>
+<div><label for="umRoom">People in a room</label><select id="umRoom" name="room">{opt(["4 (quad)", "3 (triple)", "2 (double)", "5 or sharing", "Private family room"])}</select></div>
+<div><label for="umAd">Adults</label><select id="umAd" name="adults">{opt(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10 or more"])}</select></div>
+<div><label for="umCh">Children (under 12)</label><select id="umCh" name="children">{opt(["0", "1", "2", "3", "4", "5 or more"])}</select></div>
+<div class="tk-wide"><label for="umName">Your name</label><input id="umName" name="name" autocomplete="name"></div>
+<div class="tk-wide"><label for="umNote">Anything else? (optional)</label><textarea id="umNote" name="note" rows="2" placeholder="Exact dates, wheelchair help, nights in Madinah, preferred airline"></textarea></div>
+</div></div>
+<div class="tk-stub"><p class="tk-eb">Your Umrah</p><p class="tk-code"><b id="umD">{days} days</b>{ico("kaaba", 30)}</p>
+<dl><div><dt>Month</dt><dd id="umM">Not decided</dd></div><div><dt>Hotel and room</dt><dd id="umH">Economy, 4 (quad)</dd></div><div><dt>Travellers</dt><dd id="umP">1 adult</dd></div></dl>
+<button type="submit" class="btn tk-go">{ico("wa", 18)} Get price on WhatsApp</button><p class="tk-note">WhatsApp opens with your details filled in. You pay nothing now. We reply {HOURS}.</p></div>
+</form></section>'''
+
+def umrah_stay_cards(skip=None):
+    out = ""
+    for x in UMRAH_STAYS:
+        if x["d"] == skip: continue
+        t = x["mk"] + x["md"]
+        out += (f'<a class="us" href="{x["url"]}"><span class="us-n"><b>{x["d"]}</b> days</span><span class="us-t">{x["d"]} days Umrah package</span><span class="us-p">{x["why"]}</span>'
+                f'<span class="us-bar" aria-hidden="true"><i style="flex:{x["mk"]}"></i><i style="flex:{x["md"]}"></i></span><span class="us-k"><span>Makkah, {x["mk"]} nights</span><span>Madinah, {x["md"]} nights</span></span>'
+                f'<span class="us-s">Example split. You choose the nights.</span><span class="bp-go">See the {x["d"]} days plan <em>→</em></span></a>')
+    return f'<div class="uss">{out}</div>'
+
+def umrah_month_cards(days=None):
+    """Monthly departures from site-data.json "umrah_monthly" (docs/umrah-monthly-template.md). Past months drop out at build time."""
+    import datetime as _dt
+    now = _dt.date.today().strftime("%Y-%m")
+    rows = [r for r in DATA.get("umrah_monthly", []) if r["month"] >= now and (days is None or r["days"] == days)]
+    if not rows: return ""
+    out = ""
+    for r in sorted(rows, key=lambda r: (r["month"], r["days"])):
+        m = _dt.datetime.strptime(r["month"], "%Y-%m").strftime("%B %Y")
+        li = "".join(f"<li><span><b>{k}:</b> {e(r[f])}</span></li>" for k, f in (("Departure", "depart"), ("Return", "return"), ("Airline", "airline"), ("Makkah", "makkah"), ("Madinah", "madinah"), ("Room", "room"), ("Transport", "transport"), ("Included", "included")) if r.get(f))
+        out += (f'<article class="block"><h3>{m}: {r["days"]} days Umrah</h3><ul class="checks">{li}</ul><p style="margin-top:14px"><a class="btn wa" href="{wa(f"Hi, I want the {r["days"]} days Umrah package for {m}. Please send the price.")}" target="_blank" rel="noopener">Ask for the price</a></p></article>')
+    return sec("Umrah packages by month", "Seats and hotels are confirmed when you book.", f'<div class="grid g3">{out}</div>', "monthly")
+
+def build_umrah_stays():
+    for x in UMRAH_STAYS:
+        d, url = x["d"], x["url"]
+        o = [y for y in UMRAH_STAYS if y is not x][0]
+        faqs = x["faqs"] + STAY_FAQS + [UMRAH_FAQS2[1]]
+        fit = "".join(f"<li>{i}</li>" for i in x["fit"])
+        main = f'''<div class="stack">
+<div class="block answer" id="answer"><h2>{d} days Umrah package from Islamabad: quick answer</h2><p>{NAME} prepares new {d} days Umrah packages every month at affordable rates, from Blue Area, Islamabad. We arrange return flights, hotels in Makkah and Madinah and transport, and we prepare your Umrah visa file. {x["why"]} The Saudi authorities decide every visa.</p></div>
+<div class="block"><h2>Is {d} days right for you?</h2><ul class="checks">{fit}</ul><p style="margin-top:12px">Not sure? Compare it with the <a class="il" href="{o["url"]}">{o["d"]} days Umrah package</a>.</p></div>
+<div class="block"><h2>Example {d} days plan</h2><p>This is one way to use {d} days: {x["mk"]} nights in Makkah and {x["md"]} in Madinah. Flight times change the plan, and you can change the nights.</p><ol class="steps">{steps_html(x["plan"])}</ol></div>
+<div class="block"><h2>Choose your hotel level</h2><p>Every level can be planned for {d} days. Exact hotels and distances are confirmed for your dates before you pay.</p><ul class="checks"><li><span><b><a class="il" href="/umrah/economy-package">Economy</a>:</b> standard hotels (1km+) with shared transport</span></li><li><span><b><a class="il" href="/umrah/3-star-package">3 Star</a>:</b> 3 Star hotels (600m) with breakfast</span></li><li><span><b><a class="il" href="/umrah/4-star-package">4 Star</a>:</b> walking distance, private transport, breakfast and ziarat</span></li><li><span><b><a class="il" href="/umrah/5-star-luxury">5 Star</a>:</b> front-row hotels and VIP private transport</span></li></ul></div>
+<div class="block"><h2>How to keep the cost down</h2><ul class="checks"><li>Share a room with three or four people</li><li>Travel outside Ramadan and the school holidays</li><li>Keep your dates flexible by a few days so we can compare fares</li><li>Take a hotel a little further from the Haram with shared transport</li></ul></div>
+<div class="block"><h2>What to send us</h2><ul class="checks"><li>The month or dates you prefer</li><li>A clear photo of each passport</li><li>Passport-size photos</li><li>The number of adults and children, and how many share a room</li></ul><p style="margin-top:12px">We then send the options and the full price on WhatsApp. If you plan to travel in Ramadan, read <a class="il" href="/umrah/ramadan-umrah">Ramadan Umrah</a>. For flights only, see <a class="il" href="/air-ticketing/islamabad-to-jeddah">Islamabad to Jeddah</a>.</p></div>
+{umrah_sources_block("Check the official rules")}
+<div class="block"><h2>{d} days Umrah FAQs</h2>{faq_html(faqs)}</div></div>'''
+        ol = f'<a href="{o["url"]}">{o["d"]} days Umrah package <span>→</span></a>' + "".join(f'<a href="{umrah_url(u)}">{e(u["title"])} <span>→</span></a>' for u in DATA["umrah"]) + '<a href="/umrah/ramadan-umrah">Ramadan Umrah <span>→</span></a>'
+        content = f'{umrah_form(d)}{umrah_month_cards(d)}<div class="layout">{main}<aside class="aside">{ctacard(f"{d} days Umrah")}<nav class="mini"><h3>Other Umrah packages</h3><a href="/umrah">All Umrah packages <span>→</span></a>{ol}</nav></aside></div>{cta_band("Begin your sacred journey")}'
+        ph = pagehead("Umrah packages", f"{d} days Umrah package<br>from Islamabad", "New packages every month at affordable rates: flights, Makkah and Madinah hotels, transport and Umrah visa file.", UMRAH_IMG, alt=f"{d} days Umrah package – Makkah",
+                      actions=f'<a class="btn wa" href="{wa(f"Hi, please send your {d} days Umrah packages.")}" target="_blank" rel="noopener">💬 Ask for this month\'s price</a><a class="btn light" href="#umrah-form">Fill in the Umrah form</a>')
+        body = shell("/umrah", [("Home", "/"), ("Umrah Packages", "/umrah"), (f"{d} Days Umrah", None)], ph, content)
+        ld = [crumbs_ld([("Home", "/"), ("Umrah Packages", "/umrah"), (f"{d} Days Umrah", url)]), service_ld(f"{d} days Umrah package from Islamabad", "Flights, Makkah and Madinah hotels, transport and Umrah visa file preparation.", url, {"serviceType": "Umrah package"}), faq_ld(faqs)]
+        page(url, f"{d} Days Umrah Package from Islamabad 2027 | AL ARBAB",
+             f"{d} days Umrah packages from Islamabad, new every month: flights, Makkah and Madinah hotels, transport and visa file. Pick your month and get the price on WhatsApp.",
+             body, ld, f"{d} days umrah package, {d} days umrah package from islamabad, umrah packages january 2027, umrah packages islamabad", image=AU(UMRAH_IMG, 1200), priority="0.9")
 
 def build_umrah():
     pk = ""
@@ -3798,7 +3933,7 @@ def build_umrah():
                    'transport and Umrah visa file preparation. Visa and health rules are set by the Saudi authorities, see the '
                    '<a class="link" href="https://haj.gov.sa/ur/Umrah" target="_blank" rel="noopener nofollow">official Saudi Umrah website</a>, and they decide every visa.</p>'
                    f'<p>Send your dates and group size on <a class="link" href="{wa("Hi, I want Umrah package details.")}" target="_blank" rel="noopener">WhatsApp</a> for today’s price.</p></div></section>\n')
-    content = quick_umrah + f'''<section class="sec reveal"><div class="umrah"><div class="t"><span class="eyebrow">Spiritual journey</span><h2 class="qh">"Perform Umrah and Hajj, as they remove poverty and sins…"</h2><p>— Prophet Muhammad (PBUH). From budget-friendly economy stays to premium 5-star luxury experiences — we arrange your hotels, flights and Umrah visa file.</p></div><div class="pic">{picture(UMRAH_IMG, "Umrah packages from Pakistan 2026 – Makkah", 1000, 667, "(max-width:1000px) 100vw, 560px")}</div></div></section>
+    content = umrah_form() + quick_umrah + sec("14 days and 21 days Umrah packages", "We prepare new packages every month at affordable rates. Pick a length, then your month.", umrah_stay_cards(), "stays") + umrah_month_cards() + f'''<section class="sec reveal"><div class="umrah"><div class="t"><span class="eyebrow">Spiritual journey</span><h2 class="qh">"Perform Umrah and Hajj, as they remove poverty and sins…"</h2><p>— Prophet Muhammad (PBUH). From budget-friendly economy stays to premium 5-star luxury experiences — we arrange your hotels, flights and Umrah visa file.</p></div><div class="pic">{picture(UMRAH_IMG, "Umrah packages from Pakistan 2026 – Makkah", 1000, 667, "(max-width:1000px) 100vw, 560px")}</div></div></section>
 {sec("Choose the package that fits your journey", "Pre-designed packages and fully customizable options to suit your preferences.", f'<div class="plns">{pk}</div>', "packages")}
 {sec("What we arrange for your Umrah", f"{NAME} is a DTS-licensed travel agency in Blue Area, Islamabad. We arrange Umrah packages, hotels and flights, and we prepare your Umrah visa file.", f'<div class="grid g4">{ph_}</div>')}
 <section class="sec reveal"><div class="band"><div><h2>Customized Umrah planning</h2><p>Build your own itinerary: choose your hotels in Makkah &amp; Madinah, private GMC or luxury bus transport, flexible stays of 7, 10, 15 or 30 days, as a group or private family package.</p></div><div><a class="btn wa" href="{wa("Hi, I would like a custom Umrah quote.")}" target="_blank" rel="noopener">Request custom quote</a></div></div></section>
@@ -3810,8 +3945,8 @@ def build_umrah():
 {umrah_hub_extra()}
 {sec("Frequently asked questions", "", faq_html(FAQ_UMRAH + UMRAH_FAQS2))}
 {cta_band("Begin your sacred journey")}'''
-    acts = f'<a class="btn wa" href="{wa("Hi, I want Umrah package details.")}" target="_blank" rel="noopener">💬 Umrah enquiry</a>'
-    ph = pagehead("Spiritual journey", "Umrah packages designed<br>for peace of mind", "Economy to 5-star Umrah packages 2026 from Islamabad: hotels, flights and Umrah visa file preparation. Support: Mon–Sat, 9am–8pm.", UMRAH_IMG, alt="Kaaba, Makkah – Umrah 2026", actions=acts)
+    acts = f'<a class="btn wa" href="{wa("Hi, I want Umrah package details.")}" target="_blank" rel="noopener">💬 Umrah enquiry</a><a class="btn light" href="#umrah-form">Fill in the Umrah form</a>'
+    ph = pagehead("Spiritual journey", "Umrah packages<br>from Islamabad", "New 14 days and 21 days packages every month at affordable rates, Economy to 5 Star: hotels, flights and Umrah visa file preparation.", UMRAH_IMG, alt="Kaaba, Makkah – Umrah 2026", actions=acts)
     body = shell("/umrah", [("Home", "/"), ("Umrah Packages", None)], ph, content)
     ld = [crumbs_ld([("Home", "/"), ("Umrah Packages", "/umrah")]), faq_ld(FAQ_UMRAH + UMRAH_FAQS2),
           {"@context": "https://schema.org", "@type": "ItemList", "name": "Umrah packages 2026", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Service", "name": f"Umrah {u['title']}", "provider": {"@id": BASE + "/#org"},
@@ -3822,14 +3957,15 @@ def build_umrah():
 
 def build_hotel():
     t = "".join(feat(*x) for x in [("🏨", "Luxury Stays", "5-star resorts, suites and exclusive properties."), ("🛏", "Mid-range Comfort", "Trusted brands and great locations."), ("💡", "Budget Friendly", "Verified value stays for smart travelers."), ("🌐", "Hotels worldwide", "Hotels across Europe, the Americas, the Middle East and Asia, booked to match your visa file.")])
-    content = f'''{sec("Hotels for every budget", "", f'<div class="grid g4">{t}</div><p style="margin-top:20px"><a class="btn wa" href="{wa("Hi, I need a hotel booking.")}" target="_blank" rel="noopener">Book a hotel</a></p>')}
+    content = f'''{ticket_form("hotel")}
+{sec("Hotels for every budget", "", f'<div class="grid g4">{t}</div><p style="margin-top:20px"><a class="btn wa" href="{wa("Hi, I need a hotel booking.")}" target="_blank" rel="noopener">Book a hotel</a></p>')}
 <section class="sec reveal"><div class="prose"><h2>Expert hotel booking agent in Islamabad</h2><p>Securing the right accommodation is critical, especially when applying for visas. As a hotel booking agent in Islamabad, {NAME} offers verifiable hotel reservations for visa applications. Embassies, particularly for Schengen and the US, require confirmed hotel bookings; we ensure your documentation is flawless to prevent visa rejections.</p>
 <h3>What embassies check in a hotel booking</h3><ul class="checks"><li>Your name exactly as in the passport</li><li>Every night of the stay covered, city by city</li><li>Dates that match the flight reservation and cover letter</li><li>Hotel address and contact details the embassy can verify</li></ul>
 <p>Need flights too? See our <a class="link" href="/flight-hotel-reservation-for-visa">flight &amp; hotel reservation for visa</a> service.</p>
 <p>Beyond visa compliance, we offer exceptional deals for holidaymakers and corporate travelers. Whether you need a luxury 5-star resort in Dubai, a boutique hotel in Paris, or a budget-friendly stay in London, our international partnerships help us offer strong rates.</p></div></section>
 {hotel_extra()}
 {cta_band()}'''
-    ph = pagehead("Hotels", "Stay where you love,<br>save where it matters", "From 5-star icons to boutique gems and value stays — we book it all, including verifiable reservations for visa files.", UNS["sg"], alt="Hotel booking – Singapore", actions=WA_HERO)
+    ph = pagehead("Hotels", "Stay where you love,<br>save where it matters", "Hotel booking from our Blue Area office in Islamabad: good rates for holidays and work trips, and verifiable bookings for visa files.", UNS["sg"], alt="Hotel booking – Singapore", actions=f'<a class="btn wa" href="{wa("Hi, I need a hotel booking.")}" target="_blank" rel="noopener">💬 Ask for a hotel rate</a><a class="btn light" href="#ticket-form">Fill in the hotel form</a>')
     body = shell("/hotel-booking", [("Home", "/"), ("Hotel Booking", None)], ph, content)
     ld = [faq_ld(HOTEL_FAQS), crumbs_ld([("Home", "/"), ("Hotel Booking", "/hotel-booking")]), service_ld("Hotel booking", "Hotel reservations worldwide, including verifiable bookings for visa applications.", "/hotel-booking", {"serviceType": "Hotel booking"})]
     page("/hotel-booking", "Hotel Booking Agent Islamabad | Visa Hotel Reservations",
@@ -4293,24 +4429,32 @@ def build_appointments():
          "vfs appointment islamabad, bls appointment islamabad, gerrys appointment, us visa appointment pakistan", priority="0.7")
 
 def build_reservation():
-    faqs = [("Do embassies accept reservations instead of paid tickets?", "Many embassies, including most Schengen states, ask for a flight reservation and hotel booking rather than a paid ticket. The US embassy recommends not buying tickets before your visa is approved. We confirm what your embassy expects."),
+    faqs = [("What is a dummy ticket?", "A dummy ticket is a flight booking made in your name for a visa application, before you pay for the flight. It shows your route and dates. It is a reservation, so you cannot board a plane with it."),
+            ("Do embassies accept reservations instead of paid tickets?", "Many embassies, including most Schengen states, ask for a flight reservation and hotel booking rather than a paid ticket. The US embassy recommends not buying tickets before your visa is approved. We confirm what your embassy expects."),
             ("Are your reservations verifiable?", "Yes. We provide reservations that the embassy can verify, covering every night of your stay and your return flight."),
-            ("How fast can I get them?", "Usually the same day once we have your passport details and travel dates.")]
+            ("Is a dummy ticket legal?", "A real reservation is a normal part of a visa file. An edited or invented booking is not: an embassy can treat it as a false document and refuse the visa. We only provide real bookings."),
+            ("How long does a dummy ticket stay valid?", "Airlines hold an unpaid booking for a limited time, and each airline sets its own limit. Tell us your appointment date and we time the booking around it."),
+            ("How fast can I get them?", "Usually the same day once we have your passport details and travel dates."),
+            ("How much does a dummy ticket cost?", "It depends on the route, the number of travellers and whether you also need a hotel booking. Send the form and we tell you the price on WhatsApp before you pay anything."),
+            ("Can you book the real ticket after my visa is approved?", "Yes. We issue the e-ticket on the airline you choose and book the hotel you want to stay in.")]
     main = f'''<div class="stack">
+<div class="block answer" id="answer"><h2>Dummy ticket for a visa: quick answer</h2><p>A dummy ticket is a real flight booking in your passport name that you put in a visa file before you buy the flight. {NAME} provides dummy tickets and hotel bookings for visa applications from Blue Area, Islamabad, usually the same day. The embassy can verify them, and the dates match the rest of your file.</p></div>
 <div class="block"><h2>Reservations that match your visa file</h2><p>Embassies, particularly Schengen and US, check that your flights and hotels match your itinerary and cover the full stay. We issue verifiable flight reservations and hotel bookings that line up with your cover letter, travel insurance and dates, so the file tells one consistent story.</p></div>
 <div class="block"><h2>What you get</h2><ul class="checks"><li>Return flight reservation in your passport name</li><li>Hotel bookings for every night of the stay, city by city</li><li>Day-by-day itinerary to match the cover letter</li><li>Schengen-compliant travel insurance on request</li></ul></div>
-<div class="block"><h2>How it works</h2><ol class="steps">{steps_html([("Send details", "Passport copy, travel dates and cities on WhatsApp."), ("We draft the plan", "Flights, hotels and itinerary that fit your visa type."), ("Receive documents", "Verifiable reservations, usually the same day."), ("File check", "We check everything matches before you submit.")])}</ol></div>
-<div class="block"><h2>FAQs</h2>{faq_html(faqs)}</div></div>'''
-    content = f'<div class="layout">{main}<aside class="aside">{ctacard("flight and hotel reservation")}</aside></div>{cta_band()}'
-    ph = pagehead("Visa documents", "Flight &amp; hotel reservation<br>for visa", "Verifiable flight reservations and hotel bookings for Schengen, UK, US and other visa files, matched to your itinerary.", UNS["sg"], alt="Hotel and flight reservation for visa",
-                  actions=f'<a class="btn wa" href="{wa("Hi, I need a flight and hotel reservation for my visa.")}" target="_blank" rel="noopener">💬 Get reservations</a>')
-    body = shell("/flight-hotel-reservation-for-visa", [("Home", "/"), ("Flight & Hotel Reservation", None)], ph, content)
-    page("/flight-hotel-reservation-for-visa", "Flight & Hotel Reservation for Visa | AL ARBAB",
-         "Verifiable flight reservations and hotel bookings for Schengen, UK, US and other visa applications, matched to your itinerary. Same-day service in Islamabad.",
-         body, [crumbs_ld([("Home", "/"), ("Flight & Hotel Reservation", "/flight-hotel-reservation-for-visa")]), service_ld("Flight & hotel reservation for visa", "Verifiable reservations for visa applications.", "/flight-hotel-reservation-for-visa"), faq_ld(faqs)],
-         "flight reservation for visa, hotel booking for visa, dummy ticket for visa pakistan, schengen hotel reservation", priority="0.7")
+<div class="block"><h2>How it works</h2><ol class="steps">{steps_html(DUMMY_STEPS)}</ol></div>
+<div class="block"><h2>Dummy ticket, paid ticket or fake ticket?</h2><ul class="checks"><li><span><b>Dummy ticket:</b> a real booking, not yet paid. Good for the visa file. You cannot fly on it.</span></li><li><span><b>Paid e-ticket:</b> issued after payment. You fly on it. If the visa is refused, the airline\'s fare rules decide your refund.</span></li><li><span><b>Fake ticket:</b> an edited PDF or an invented booking number. It can get your visa refused. We do not make these.</span></li></ul></div>
+<div class="block"><h2>Check these before you submit</h2><ul class="checks"><li>Your name is spelled exactly as in the passport</li><li>The flight dates match the form, the hotel, the insurance and the leave letter</li><li>The hotel covers every night, in every city</li><li>The booking is still active on the day of your appointment</li><li>You have read your embassy\'s own checklist; some ask for a paid ticket after approval</li></ul>
+<p style="margin-top:12px">Our guides help with the rest of the file: <a class="il" href="/guides/visa-cover-letter-pakistan">visa cover letter</a>, <a class="il" href="/guides/noc-letter-for-visa-pakistan">NOC letter</a> and <a class="il" href="/guides/bank-statement-for-visa-from-pakistan">bank statement</a>. Ready to fly already? Go to <a class="il" href="/air-ticketing">air ticketing</a> or <a class="il" href="/hotel-booking">hotel booking</a>.</p></div>
+<div class="block"><h2>Dummy ticket FAQs</h2>{faq_html(faqs)}</div></div>'''
+    content = f'{ticket_form("visa")}<div class="layout">{main}<aside class="aside">{ctacard("flight and hotel reservation")}</aside></div>{cta_band()}'
+    ph = pagehead("Visa documents", "Dummy ticket &amp; hotel<br>booking for visa", "Verifiable flight reservations and hotel bookings for Schengen, UK, US and other visa files, matched to your itinerary.", UNS["sg"], alt="Hotel and flight reservation for visa",
+                  actions=f'<a class="btn wa" href="{wa("Hi, I need a dummy ticket and hotel booking for my visa.")}" target="_blank" rel="noopener">💬 Get a dummy ticket</a><a class="btn light" href="#ticket-form">Fill in the form</a>')
+    body = shell("/flight-hotel-reservation-for-visa", [("Home", "/"), ("Dummy Ticket & Hotel for Visa", None)], ph, content)
+    page("/flight-hotel-reservation-for-visa", "Dummy Ticket for Visa in Pakistan: Flight & Hotel Booking",
+         "Dummy ticket for visa from Islamabad: verifiable flight reservation and hotel booking in your passport name, matched to your file. Usually the same day.",
+         body, [crumbs_ld([("Home", "/"), ("Dummy Ticket & Hotel for Visa", "/flight-hotel-reservation-for-visa")]), service_ld("Dummy ticket and hotel booking for visa", "Verifiable flight and hotel reservations for visa applications.", "/flight-hotel-reservation-for-visa", {"serviceType": "Flight and hotel reservation for visa"}), faq_ld(faqs)],
+         "dummy ticket for visa pakistan, dummy ticket islamabad, flight reservation for visa, hotel booking for visa, schengen hotel reservation", priority="0.8")
 
-# ---- air ticketing focus: route pages and hub get their own content from the airline data on the site (name, region, hub) and the site's own ticketing facts. No fares, no flight times.
 def airline_rows(airlines_str):
     out = []
     for tok in [t.strip().upper() for t in airlines_str.split(",")]:
@@ -4384,8 +4528,8 @@ def air_before_buy():
             'Airlines we book with a hub in the region include Thai Airways (Bangkok), Batik Air Malaysia (Kuala Lumpur), Uzbekistan Airways (Tashkent), Air China (Beijing) and China Southern (Guangzhou). '
             'Direct flights and connections change with the season, so we check what is running on your dates.</p>'
             '<p style="margin-top:12px">Want the hotel and visa arranged too? See our <a class="il" href="/packages">holiday packages from Islamabad</a>.</p></div></section>'
-            '<section class="sec reveal"><div class="block" id="reservation"><h2>Do you need a paid ticket or a reservation?</h2><p>If the visa is still pending, many embassies ask for a reservation in the file rather than a paid ticket. A reservation shows your planned route and dates. A paid ticket ties up your money, and the airline\'s fare rules decide how much comes back if the visa is refused. '
-            'Tell us which embassy you are applying to and we tell you which one it asks for. More on <a class="il" href="/flight-hotel-reservation-for-visa">flight and hotel reservations for a visa</a>.</p></div></section>')
+            '<section class="sec reveal"><div class="block" id="reservation"><h2>Do you need a paid ticket or a dummy ticket?</h2><p>If the visa is still pending, many embassies ask for a reservation in the file rather than a paid ticket. People call this a dummy ticket: a real booking in your name that shows your route and dates, without paying for the flight. A paid ticket ties up your money, and the airline\'s fare rules decide how much comes back if the visa is refused. '
+            'Tell us which embassy you are applying to and we tell you which one it asks for. More on <a class="il" href="/flight-hotel-reservation-for-visa">dummy tickets and hotel bookings for a visa</a>.</p></div></section>')
 
 def air_hub_extra():
     cats = {}
@@ -4422,7 +4566,7 @@ def build_routes():
 {route_extra(city, code, airlines, vlink)}
 <div class="block"><h2>FAQs</h2>{faq_html(faqs)}</div></div>'''
         others = "".join(f'<a href="{route_url(c)}">Islamabad → {c} <span>→</span></a>' for c, *_ in ROUTES if c != city)
-        content = f'<div class="layout">{main}<aside class="aside">{ctacard("Islamabad to " + city + " ticket")}<nav class="mini"><h3>Other routes</h3>{others}</nav></aside></div>{cta_band("Ready to fly?")}'
+        content = ticket_form("fare", f"{city} ({code.split('→')[1].strip()})") + f'<div class="layout">{main}<aside class="aside">{ctacard("Islamabad to " + city + " ticket")}<nav class="mini"><h3>Other routes</h3>{others}</nav></aside></div>{cta_band("Ready to fly?")}'
         ph = pagehead(f"Air tickets · {e(code)}", f"Islamabad to {e(city)}<br>flights", f"Compare {e(al)} and more. Air tickets with e-tickets and support Mon–Sat, 9am–8pm, from Blue Area, Islamabad.", ROUTE_IMG.get(city), alt=f"{city} – flights from Islamabad",
                       actions=f'<a class="btn wa" href="{wa(f"Hi, I need a fare for Islamabad to {city}.")}" target="_blank" rel="noopener">💬 Get a fare</a><a class="btn light" href="tel:{PHONE_I}">📞 {PHONE}</a>')
         body = shell("/air-ticketing", [("Home", "/"), ("Air Ticketing", "/air-ticketing"), (f"Islamabad to {city}", None)], ph, content)
@@ -4446,7 +4590,7 @@ def build_umrah_packages():
 <p style="margin-top:12px"><a class="btn wa" href="{wa(f"Hi, I want to book the {u['title']} Umrah package. Please send today's price.")}" target="_blank" rel="noopener">💬 Book this package</a></p></div>
 {umrah_pkg_extra(u)}
 <div class="block"><h2>FAQs</h2>{faq_html(faqs)}</div></div>'''
-        ol = "".join(f'<a href="{umrah_url(o)}">{e(o["title"])} <span>→</span></a>' for o in others) + '<a href="/umrah/ramadan-umrah">Ramadan Umrah <span>→</span></a>'
+        ol = "".join(f'<a href="{umrah_url(o)}">{e(o["title"])} <span>→</span></a>' for o in others) + '<a href="/umrah/14-days-umrah-package">14 days Umrah <span>→</span></a><a href="/umrah/21-days-umrah-package">21 days Umrah <span>→</span></a><a href="/umrah/ramadan-umrah">Ramadan Umrah <span>→</span></a>'
         content = f'<div class="layout">{main}<aside class="aside">{ctacard(u["title"] + " Umrah")}<nav class="mini"><h3>Other Umrah packages</h3><a href="/umrah">All Umrah packages <span>→</span></a>{ol}</nav></aside></div>{cta_band("Begin your sacred journey")}'
         ph = pagehead("Umrah 2026", f"Umrah {e(u['title'])}", e(", ".join(u["features"][:3])) + ". Visa, flights and hotels arranged from Islamabad.", UMRAH_IMG, alt=f"Umrah {u['title']} – Makkah",
                       actions=f'<a class="btn wa" href="{wa(f"Hi, I want the {u['title']} Umrah package.")}" target="_blank" rel="noopener">💬 Book on WhatsApp</a>')
@@ -5255,7 +5399,7 @@ ExpiresByType font/woff2 "access plus 1 year"
 if __name__ == "__main__":
     build_home(); build_visa_updates(); build_countries_hub(); build_packages(); build_visa_services(); build_air(); build_umrah()
     build_hotel(); build_insurance(); build_airlines(); build_about(); build_contact(); build_policies(); build_misc()
-    build_eligibility(); build_cities(); build_appointments(); build_reservation(); build_routes(); build_umrah_packages(); build_ramadan_umrah(); build_guides()
+    build_eligibility(); build_cities(); build_appointments(); build_reservation(); build_routes(); build_umrah_packages(); build_umrah_stays(); build_ramadan_umrah(); build_guides()
     for r in DATA["regions"]:
         build_region(r)
     for c in COUNTRIES.values():

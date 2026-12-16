@@ -5488,7 +5488,7 @@
    "price": "From PKR 185,000",
    "rating": "3.5",
    "features": [
-    "15 Days Duration",
+    "14 or 21 Days",
     "Standard Hotels (1km+)",
     "Shared Transport",
     "Visa Processing",
@@ -5503,7 +5503,7 @@
    "price": "From PKR 225,000",
    "rating": "4.2",
    "features": [
-    "15 Days Duration",
+    "14 or 21 Days",
     "3 Star Hotels (600m)",
     "Luxury Transport",
     "Visa Processing",
@@ -6267,5 +6267,6 @@
    "image": "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=800&auto=format&fit=crop",
    "link": "/pakistan-visa"
   }
- ]
+ ],
+ "umrah_monthly": []
 }

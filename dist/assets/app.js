@@ -117,6 +117,44 @@ openWA('Hi AL ARBAB TRAVEL AND TOURS, I want to plan a trip.\nDestination: '+(f.
 var cf=$('#contactForm');
 if(cf)cf.addEventListener('submit',function(e){e.preventDefault();var f=new FormData(cf);
 openWA('New inquiry from website\nName: '+f.get('name')+'\nEmail: '+f.get('email')+'\nWhatsApp: '+f.get('phone')+'\nDestination: '+f.get('dest')+'\nDetails: '+(f.get('msg')||'-'),f.get('dest'));toast('Opening WhatsApp with your inquiry…')});
+function lead(form,service){if(typeof window.gtag==='function')window.gtag('event','generate_lead',{form_name:form,service:service||'',page_path:location.pathname})}
+if(cf)cf.addEventListener('submit',function(){lead('contact','')});
+/* ticket / dummy ticket / hotel form */
+var tk=$('#ticketForm');
+if(tk){var el=tk.elements,NAMES={fare:'Air ticket',visa:'Dummy ticket for visa',hotel:'Hotel booking'};
+var kindOf=function(){return (tk.querySelector('input[name=kind]:checked')||{}).value||'fare'};
+var code=function(v){var m=/\(([A-Z]{3})\)/.exec(v||'');return m?m[1]:(v||'').trim()||'\u00b7\u00b7\u00b7'};
+var day=function(v){if(!v)return'';var p=v.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1]+' '+p[0]};
+var today=new Date();today=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+el.d1.min=el.d2.min=el.appt.min=today;
+var sync=function(){var k=kindOf(),hotel=k==='hotel';
+$$('[data-k]',tk).forEach(function(d){var on=d.getAttribute('data-k').split(' ').indexOf(k)>-1;d.hidden=!on;$$('input,select',d).forEach(function(i){i.disabled=!on})});
+$$('[data-l]',tk).forEach(function(l){l.textContent=l.getAttribute('data-l').split('|')[hotel?1:0]});
+var one=!hotel&&el.trip.value==='One way',rd=$('[data-ret]',tk);rd.hidden=one;el.d2.disabled=one;
+el.d2.min=el.d1.value||today;
+$('#tkA').textContent=hotel?'Stay':code(el.from.value);$('#tkB').textContent=code(hotel?el.city.value:el.to.value);
+$('#tkS').textContent=NAMES[k];
+$('#tkDt').textContent=el.d1.value?day(el.d1.value)+(!one&&el.d2.value?' to '+day(el.d2.value):''):'Choose dates';
+var c=el.children.value;$('#tkPx').textContent=el.adults.value+(el.adults.value==='1'?' adult':' adults')+(c==='0'?'':', '+c+(c==='1'?' child':' children'))};
+tk.addEventListener('input',sync);tk.addEventListener('change',sync);sync();
+tk.addEventListener('submit',function(e){e.preventDefault();var k=kindOf(),m=[NAMES[k]+' request from the website'],add=function(n,v){if(v)m.push(n+': '+v)};
+if(k==='visa'){add('Visa for',el.country.value);add('Needed',el.need.value);add('Appointment',day(el.appt.value))}
+if(k==='hotel'){add('City / hotel',el.city.value);add('Check-in',day(el.d1.value));add('Check-out',day(el.d2.value));add('Rooms',el.rooms.value);add('Hotel type',el.star.value);add('For',el.use.value)}
+else{add('From',el.from.value);add('To',el.to.value);add('Trip',el.trip.value);add('Departure',day(el.d1.value));if(!el.d2.disabled)add('Return',day(el.d2.value));if(k==='fare')add('Cabin',el.cabin.value)}
+add('Adults',el.adults.value);if(el.children.value!=='0')add('Children',el.children.value);add('Name',el.name.value);add('Notes',el.note.value.trim());
+lead('ticket',k);openWA(m.join('\n'),k==='visa'?el.country.value:'');toast('Opening WhatsApp with your request…')});}
+/* Umrah form: next 8 months, 14 / 21 days */
+var um=$('#umrahForm');
+if(um){var u=um.elements,MN=['January','February','March','April','May','June','July','August','September','October','November','December'],nw=new Date();
+for(var mi=0;mi<8;mi++){var md=new Date(nw.getFullYear(),nw.getMonth()+mi,1);u.month.add(new Option(MN[md.getMonth()]+' '+md.getFullYear()))}
+var udays=function(){return (um.querySelector('input[name=days]:checked')||{}).value||''};
+var usync=function(){var c=u.children.value;$('#umD').textContent=udays()==='Another length'?'Your dates':udays();$('#umM').textContent=u.month.value;$('#umH').textContent=u.hotel.value+', '+u.room.value;
+$('#umP').textContent=u.adults.value+(u.adults.value==='1'?' adult':' adults')+(c==='0'?'':', '+c+(c==='1'?' child':' children'))};
+um.addEventListener('input',usync);um.addEventListener('change',usync);usync();
+um.addEventListener('submit',function(e){e.preventDefault();
+var m=['Umrah package request from the website','Stay: '+udays(),'Month: '+u.month.value,'From: '+u.from.value,'Hotel: '+u.hotel.value,'People in a room: '+u.room.value,'Adults: '+u.adults.value];
+if(u.children.value!=='0')m.push('Children: '+u.children.value);if(u.name.value)m.push('Name: '+u.name.value);if(u.note.value.trim())m.push('Notes: '+u.note.value.trim());
+lead('umrah',udays());openWA(m.join('\n'),'');toast('Opening WhatsApp with your request…')});}
 var nf=$('#nlForm');
 if(nf)nf.addEventListener('submit',function(e){e.preventDefault();var m=$('input',nf).value;window.location.href='mailto:'+((window.SITE&&SITE.email)||'alarbabtravels@gmail.com')+'?subject='+encodeURIComponent('Newsletter subscription')+'&body='+encodeURIComponent('Please subscribe: '+m);toast('Thanks! Confirm the email to finish subscribing.')});
 /* country finder */
