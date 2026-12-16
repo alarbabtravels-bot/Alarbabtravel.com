@@ -162,7 +162,7 @@ CHECKED_NOV = {"thailand", "italy", "singapore", "indonesia", "uzbekistan", "bah
 UPDATED_NOV, TODAY_NOV = "November 2026", "2026-11-11"
 LASTMOD_NOV_PREFIX = ("/countries/united-kingdom", "/countries/canada", "/countries/australia")
 LASTMOD_NOV_URLS = {"/visa-updates", "/", "/guides/schengen-travel-insurance-from-pakistan", "/travel-insurance", "/visa-appointments", "/guides/schengen-visa-requirements-from-pakistan"}
-CHECKED_DEC = {"austria", "switzerland", "thailand", "sri-lanka", "philippines",
+CHECKED_DEC = {"austria", "switzerland", "thailand", "sri-lanka", "philippines", "australia", "ireland",
                "hungary", "croatia", "bulgaria", "romania", "kazakhstan", "kyrgyzstan", "morocco", "south-africa", "new-zealand"}   # v49 GEO round: official facts read 5 Dec 2026 (patch_v48)
 UPDATED_DEC, TODAY_DEC = "December 2026", "2026-12-05"
 def upd_of(c):
@@ -501,7 +501,7 @@ OFFICIAL["hong-kong"] = [("Hong Kong Immigration Department: visit visa / entry 
 OFFICIAL["egypt"] = [("Egypt e-Visa Portal: who requires a visa", "https://visa2egypt.gov.eg/eVisa/FAQ")]
 OFFICIAL["kenya"] = OFFICIAL.get("kenya", []) + [("Kenya eTA: general information", "https://www.etakenya.go.ke/general-information")]
 OFFICIAL["maldives"] = [("Maldives Immigration: tourist visa", "https://immigration.gov.mv/visa/tourist-visa/")]
-OFFICIAL["ireland"] = [("Irish Immigration Service (official)", "https://www.irishimmigration.ie/")]
+OFFICIAL["ireland"] = [("Embassy of Ireland, Pakistan: visas", "https://www.ireland.ie/en/pakistan/islamabad/services/visas/"), ("Irish Immigration Service (official)", "https://www.irishimmigration.ie/")]
 OFFICIAL["qatar"] = [("Visit Qatar: visas and visa check", "https://www.visitqatar.com/intl-en/practical-info/visas"), ("Hayya platform (official)", "https://www.hayya.qa/")]
 OFFICIAL["oman"].append(("Oman Ministry of Foreign Affairs: entry visas", "https://www.fm.gov.om/en/visitors/entry-visas/"))
 OFFICIAL.setdefault("greece", []).append(("Embassy of Greece in Islamabad: Visa appointments announcement (12 Jun 2026)", "https://www.mfa.gr/missionsabroad/en/pakistan-en/news/announcement--visa-appointments.html"))
@@ -568,6 +568,10 @@ COUNTRY_PAA = {
 # priority Asian destinations: bespoke title/description, a "how we prepare your file" block, extra FAQs and sources (official facts only, no fees, no approval promises)
 COUNTRY_SEO = {
  # weak pages round, official sources read 16 Dec 2026
+ "australia": ("Australia Visit Visa from Pakistan 2026: Documents List",
+     "Australia visitor visa (subclass 600) from Pakistan: ImmiAccount online application, three-month bank statement and documents. File help in Islamabad."),
+ "ireland": ("Ireland Visit Visa from Pakistan 2026: Documents & Help",
+     "Ireland visit visa from Pakistan: documents checklist, what to carry on arrival and how we prepare your file in Blue Area, Islamabad. Free file check."),
  "hungary": ("Hungary Visa from Pakistan 2026: Appointment & Documents",
      "Hungary Schengen visa from Pakistan: book through Gerry's / VFS, apply at least 20 days before travel, documents checklist. File help in Blue Area, Islamabad."),
  "croatia": ("Croatia Visa from Pakistan 2026: Where to Apply, Documents",
@@ -713,7 +717,7 @@ PROC_OVERRIDE = {"hungary": "Up to 15 calendar days, in some cases up to 45 (emb
                  "philippines": "7 to 12 working days for single entry, 15 to 21 for multiple entry (eVisaPH)."}
 ONLINE_ROUTE = {"sri-lanka": "Online ETA", "kenya": "Online ETA"}
 ROUTE_OVERRIDE = {"kazakhstan": "Embassy (e-visa only for business)", "morocco": "Embassy, or eVisa if you qualify", "south-africa": "Visa centre (VFS Global)",
-                  "new-zealand": "Online application", "romania": "Online form, then embassy in person", "nepal": "Embassy / visa centre", "jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
+                  "new-zealand": "Online application", "australia": "Online application (ImmiAccount)", "romania": "Online form, then embassy in person", "nepal": "Embassy / visa centre", "jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
                   "turkey": "E-visa or embassy", "azerbaijan": "E-visa or embassy",
                   "qatar": "Visa on arrival / e-visa",
                   "south-korea": "Embassy in person",   # Embassy of Korea in Pakistan: applicants must submit their own application in person

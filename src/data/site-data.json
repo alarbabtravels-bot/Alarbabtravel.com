@@ -4246,7 +4246,25 @@
      "NADRA Family Registration Certificate (FRC)",
      "Polio Vaccination Certificate"
     ],
-    "image": "https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?auto=format&fit=crop&q=80&w=800"
+    "image": "https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?auto=format&fit=crop&q=80&w=800",
+    "facts": [
+     [
+      "A visa shows you are authorised to land at an Irish port or airport, but there may be other conditions to meet before you are permitted to enter.",
+      "Embassy of Ireland, Pakistan: visas",
+      "https://www.ireland.ie/en/pakistan/islamabad/services/visas/"
+     ],
+     [
+      "On arrival, carry copies of the documents you submitted with your visa application, in case immigration officers inspect them.",
+      "Embassy of Ireland, Pakistan: visas",
+      "https://www.ireland.ie/en/pakistan/islamabad/services/visas/"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "What should I carry when I land in Ireland?",
+      "The Embassy of Ireland in Pakistan says to have copies of the documents you submitted with your visa application, in case immigration officers inspect them."
+     ]
+    ]
    }
   ],
   "south-america": [
@@ -4492,7 +4510,54 @@
      "Melbourne",
      "Great Barrier Reef"
     ],
-    "image": "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&q=80&w=800"
+    "image": "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&q=80&w=800",
+    "lead": "You apply for an Australian visitor visa (subclass 600, Tourist stream) online through ImmiAccount. Home Affairs may decide on the documents you upload, without asking for more, so the first upload has to be complete.",
+    "facts": [
+     [
+      "You apply online in ImmiAccount, attach the documents and can submit family applications together.",
+      "Visitor visa 600: Tourist stream, apply outside Australia (Home Affairs)",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas"
+     ],
+     [
+      "Home Affairs may decide the application without requesting further information from you.",
+      "Visitor visa 600: Tourist stream, apply outside Australia (Home Affairs)",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas"
+     ],
+     [
+      "Proof of money can include itemised personal bank statements for three months, pay slips, audited accounts, tax records and term deposits.",
+      "Visitor visa 600: Tourist stream, apply outside Australia (Home Affairs)",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas"
+     ],
+     [
+      "Proof that you will return can include a letter from your employer, proof of study, immediate family in Pakistan and property or other major assets.",
+      "Visitor visa 600: Tourist stream, apply outside Australia (Home Affairs)",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas"
+     ],
+     [
+      "Documents that are not in English need a translation with the translator's full name, address, phone number, qualifications and experience.",
+      "Visitor visa 600: Tourist stream, apply outside Australia (Home Affairs)",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas"
+     ],
+     [
+      "Children under 18 need a birth certificate showing both parents, and a consent form or declaration from anyone with the right to decide where they live who is not travelling with them.",
+      "Visitor visa 600: Tourist stream, apply outside Australia (Home Affairs)",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "How many months of bank statement does Australia ask for?",
+      "Home Affairs gives itemised personal bank statements for a three-month period as an example. A longer statement can help to explain your income."
+     ],
+     [
+      "Do I need to get my documents certified for an Australia visa?",
+      "Home Affairs says you do not need certified documents unless it asks for them. Scan everything in colour, and save each document with several pages as one file."
+     ],
+     [
+      "What shows Australia that I will return to Pakistan?",
+      "Home Affairs lists a letter from your employer, proof that you study here, immediate family at home, and a house or other major assets."
+     ]
+    ]
    },
    {
     "slug": "new-zealand",
