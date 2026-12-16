@@ -4064,10 +4064,12 @@ def umrah_month_cards(days=None, ramadan=None):
         keys |= {h[0] for h in r["hotels"]}
         dl = "".join(f'<li data-dep="{a}"><b>{nice(a)}</b><span>to</span><b>{nice(b)}</b></li>' for a, b in ds)
         short = {h[0]: h[1] for h in UMRAH_HOTELS}
-        nl = "".join(f'<li><span>{short[k]}</span><span>{("About " if ab else "") + f"{mk} nights Makkah, {md} Madinah" if mk else "Ask us for the nights"}</span></li>' for k, mk, md, ab in r["hotels"])
-        msg = f"Hi, I want the {r['label']} Umrah package from {r['from']} on {r['airline']}. Please send the dates with seats and the price."
+        nl = "".join(f'<li><span>{short[k]}</span><span>{("About " if ab else "") + f"{mk} nights Makkah, {md} Madinah" if mk else "You choose the nights" if r.get("custom") else "Ask us for the nights"}</span></li>' for k, mk, md, ab in r["hotels"])
+        msg = f"Hi, I want the {r['label']} Umrah package from {r['from']} on {r['airline']}. Please send the dates with seats and the price." + (" I also want to choose the hotel and the nights." if r.get("custom") else "")
         out += (f'<article class="ud"><div class="bp-top"><b>{r["code"]}</b><i>{ico("plane", 20)}</i><b>JED</b></div><div class="ud-b"><p class="ud-k">{"Ramadan Umrah" if r["ramadan"] else r["from"] + " to Jeddah"}</p>'
                 f'<h3>{r["label"]} with {r["airline"]}</h3><p class="ud-s">From {r["from"]}, {"via " + r["via"] if r["via"] else "direct flight"}</p><p class="ud-h">Departure and return, {"2026-27" if ds[0][0][:4] == "2026" else "2027"}</p><ul class="ud-d{" two" if len(ds) > 3 else ""}">{dl}</ul><p class="ud-h">Hotel choice and nights</p><ul class="ud-n">{nl}</ul>'
+                + (f'<p class="ud-s"><b>{r["seats"]}.</b></p>' if r.get("seats") else "")
+                + ('<p class="ud-s">We can customise this package: hotel, nights in Makkah and Madinah, and room type.</p>' if r.get("custom") else "")
                 + (f'<p class="ud-s">Baggage: {r["baggage"]}.</p>' if r["baggage"] else "") +
                 f'<a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">{ico("wa", 18)} Ask for seats and price</a></div></article>')
     if not out: return ""
