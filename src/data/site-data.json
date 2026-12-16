@@ -1195,7 +1195,54 @@
      "Lake Balaton",
      "Eger Castle"
     ],
-    "image": "https://images.unsplash.com/photo-1551867633-194f125bddfa?auto=format&fit=crop&q=80&w=800"
+    "image": "https://images.unsplash.com/photo-1551867633-194f125bddfa?auto=format&fit=crop&q=80&w=800",
+    "lead": "You apply for a Hungary Schengen visa with the Hungarian Embassy in Islamabad, and appointments are booked through Gerry's Visa / VFS. Apply at least 20 calendar days before travel.",
+    "facts": [
+     [
+      "The Hungarian Embassy in Islamabad handles short-stay Schengen applications from Pakistani nationals and legal residents of Pakistan.",
+      "Embassy of Hungary in Islamabad: C-type visa",
+      "https://islamabad.mfa.gov.hu/en/general-information-c"
+     ],
+     [
+      "Appointments are booked through Gerry's Visa / VFS. There are no fast-track or expedited appointments.",
+      "Embassy of Hungary in Islamabad: appointment booking",
+      "https://islamabad.mfa.gov.hu/en/appointment-booking"
+     ],
+     [
+      "Applications can be submitted from six months up to at least 20 calendar days before travel. The embassy and Gerry's do not have to accept a file handed in less than 15 days before travel.",
+      "Embassy of Hungary in Islamabad: appointment booking",
+      "https://islamabad.mfa.gov.hu/en/appointment-booking"
+     ],
+     [
+      "The decision should not take more than 15 calendar days. In individual cases it can take up to 45.",
+      "Embassy of Hungary in Islamabad: C-type visa",
+      "https://islamabad.mfa.gov.hu/en/general-information-c"
+     ],
+     [
+      "The passport needs two blank pages, must have been issued within the last 10 years and must be valid for at least three months after you leave the Schengen area.",
+      "Embassy of Hungary in Islamabad: C-type visa",
+      "https://islamabad.mfa.gov.hu/en/general-information-c"
+     ],
+     [
+      "If you visit more than one Schengen country, apply to the embassy of your main destination.",
+      "Embassy of Hungary in Islamabad: C-type visa",
+      "https://islamabad.mfa.gov.hu/en/general-information-c"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Where do I apply for a Hungary visa in Pakistan?",
+      "The Hungarian Embassy in Islamabad decides the application. The embassy says appointments are booked through Gerry's Visa / VFS."
+     ],
+     [
+      "How early should I apply for a Hungary visa?",
+      "Up to six months and at least 20 calendar days before travel, according to the embassy. There is no fast-track appointment."
+     ],
+     [
+      "Can I apply to Hungary if I will also visit Austria?",
+      "Yes, if Hungary is your main destination by length or purpose of stay. If the days are equal, apply to the country you enter first."
+     ]
+    ]
    },
    {
     "slug": "iceland",
@@ -1553,7 +1600,45 @@
      "Split (Diocletian's Palace)",
      "Hvar Island"
     ],
-    "image": "https://i.natgeofe.com/n/a53f21b1-5025-47fc-bd1b-3b2da933f763/croatia.jpg"
+    "image": "https://i.natgeofe.com/n/a53f21b1-5025-47fc-bd1b-3b2da933f763/croatia.jpg",
+    "lead": "Croatia issues its own Schengen visa. The Croatian foreign ministry's list of VFS visa centres does not include Pakistan, so confirm where you can submit before you book anything.",
+    "facts": [
+     [
+      "If Croatia is your main destination, you apply at the competent Croatian embassy or consulate, or at a VFS Global visa centre.",
+      "Croatian Ministry of Foreign Affairs: applying for a Schengen visa",
+      "https://mvep.gov.hr/services-for-citizens/consular-information-22802/visas-22807/issuance-procedure/applying-for-a-schengen-visa-for-croatia/262010"
+     ],
+     [
+      "The ministry's list of VFS centres for Croatia does not include Pakistan (checked in December 2026).",
+      "Croatian Ministry of Foreign Affairs: applying for a Schengen visa",
+      "https://mvep.gov.hr/services-for-citizens/consular-information-22802/visas-22807/issuance-procedure/applying-for-a-schengen-visa-for-croatia/262010"
+     ],
+     [
+      "If a country has no Croatian embassy, consulate or visa centre, the application may be submitted at the nearest Croatian embassy or consulate in another country.",
+      "Croatian Ministry of Foreign Affairs: applying for a Schengen visa",
+      "https://mvep.gov.hr/services-for-citizens/consular-information-22802/visas-22807/issuance-procedure/applying-for-a-schengen-visa-for-croatia/262010"
+     ],
+     [
+      "Applications are submitted in person, with fingerprints, no more than six months and as a rule at least 15 calendar days before the trip.",
+      "Croatian Ministry of Foreign Affairs: applying for a Schengen visa",
+      "https://mvep.gov.hr/services-for-citizens/consular-information-22802/visas-22807/issuance-procedure/applying-for-a-schengen-visa-for-croatia/262010"
+     ],
+     [
+      "The application form can be filled in online at crovisa.mvep.hr, then printed and submitted with your documents.",
+      "Croatian Ministry of Foreign Affairs: applying for a Schengen visa",
+      "https://mvep.gov.hr/services-for-citizens/consular-information-22802/visas-22807/issuance-procedure/applying-for-a-schengen-visa-for-croatia/262010"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Is there a Croatia visa centre in Pakistan?",
+      "The Croatian foreign ministry's list of VFS centres does not include Pakistan. The ministry says that where there is no Croatian embassy or visa centre, you may apply at the nearest Croatian embassy in another country. Confirm the place with the ministry before you travel for it."
+     ],
+     [
+      "Can I visit Croatia on another country's Schengen visa?",
+      "Croatia is a full Schengen member since 1 January 2023. The visa must come from the country that is your main destination, so do not apply elsewhere if Croatia is the main stop."
+     ]
+    ]
    },
    {
     "slug": "bulgaria",
@@ -1583,7 +1668,35 @@
      "Rila Monastery",
      "Sunny Beach"
     ],
-    "image": "https://assets.vogue.com/photos/66cf9fcf8e300baeca058f80/4:3/w_2560%2Cc_limit/1303587513"
+    "image": "https://assets.vogue.com/photos/66cf9fcf8e300baeca058f80/4:3/w_2560%2Cc_limit/1303587513",
+    "lead": "Pakistani passport holders need a visa for Bulgaria. The consular section of the Bulgarian Embassy in Islamabad sees visitors by appointment, Monday to Thursday.",
+    "facts": [
+     [
+      "Holders of ordinary Pakistani passports need a visa for Bulgaria.",
+      "Bulgarian Ministry of Foreign Affairs: Pakistan",
+      "https://mfa.bg/en/embassyinfo/pakistan"
+     ],
+     [
+      "The embassy is at Plot 6/11, Ramna 5, Diplomatic Enclave, Islamabad.",
+      "Bulgarian Ministry of Foreign Affairs: Pakistan",
+      "https://mfa.bg/en/embassyinfo/pakistan"
+     ],
+     [
+      "The consular service sees visitors Monday to Thursday, 09:00 to 13:30, by appointment at consular.islamabad@mfa.bg.",
+      "Bulgarian Ministry of Foreign Affairs: Pakistan",
+      "https://mfa.bg/en/embassyinfo/pakistan"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "How do I get an appointment at the Bulgarian Embassy in Islamabad?",
+      "The Bulgarian foreign ministry lists consular.islamabad@mfa.bg for appointments. Visitors are seen Monday to Thursday, 09:00 to 13:30."
+     ],
+     [
+      "Is there an e-Visa for Bulgaria from Pakistan?",
+      "We have not found an official Bulgarian e-Visa for Pakistani travellers. Plan for an application through the embassy, and confirm the current steps with its consular section."
+     ]
+    ]
    },
    {
     "slug": "romania",
@@ -1612,7 +1725,49 @@
      "Sighişoara",
      "Sibiu"
     ],
-    "image": "https://pohcdn.com/sites/default/files/styles/paragraph__live_banner__lb_image__1880bp/public/live_banner/Romania.jpg-2.jpg"
+    "image": "https://pohcdn.com/sites/default/files/styles/paragraph__live_banner__lb_image__1880bp/public/live_banner/Romania.jpg-2.jpg",
+    "lead": "A Romania visa application starts online on the official E-Viza portal. You must then appear in person at the Romanian mission with the originals.",
+    "facts": [
+     [
+      "You fill in the application and upload the documents on the E-Viza portal, then go in person to the Romanian embassy or consulate you chose.",
+      "Romania E-Viza portal",
+      "https://evisa.mae.ro/"
+     ],
+     [
+      "It is recommended to apply at least two weeks and not more than three months before the planned travel date.",
+      "Romania E-Viza portal",
+      "https://evisa.mae.ro/"
+     ],
+     [
+      "The processing period starts on the day you appear at the embassy, not on the day you fill in the form.",
+      "Romania E-Viza portal",
+      "https://evisa.mae.ro/"
+     ],
+     [
+      "Documents should be translated into Romanian or English by an authorised translator. Originals and copies are both needed on the day you submit.",
+      "Romania E-Viza portal",
+      "https://evisa.mae.ro/"
+     ],
+     [
+      "Every traveller needs a separate application, including children on a parent's passport.",
+      "Romania E-Viza portal",
+      "https://evisa.mae.ro/"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Is the Romania E-Viza a real e-visa?",
+      "No. The portal is for filling in the form and uploading documents. You still have to appear in person at the Romanian embassy or consulate."
+     ],
+     [
+      "When should I apply for a Romania visa?",
+      "The portal recommends at least two weeks and not more than three months before travel. Start earlier with your documents, because translations take time."
+     ],
+     [
+      "Can my family use one Romania visa application?",
+      "No. The portal accepts individual applications only, so each person needs a separate one."
+     ]
+    ]
    }
   ],
   "south-asia": [
@@ -2636,7 +2791,7 @@
     "name": "Kazakhstan",
     "code": "kz",
     "title": "Kazakhstan Visa Services in Islamabad",
-    "description": "Expert assistance for Kazakhstan visit and business visas from Pakistan.",
+    "description": "Kazakhstan visa help from Islamabad. Pakistanis can get a single-entry business e-visa; other trips go through the embassy.",
     "keywords": "Kazakhstan visa Pakistan, Almaty visa agent Islamabad",
     "intro": "Kazakhstan offers stunning mountain scenery and modern architecture. We assist with the visa invitation and application process for Almaty and Astana.",
     "docs": [
@@ -2652,7 +2807,44 @@
      "Charyn Canyon",
      "Big Almaty Lake"
     ],
-    "image": "https://pohcdn.com/sites/default/files/styles/paragraph__live_banner__lb_image__1880bp/public/live_banner/Kazakhstan-3.jpg"
+    "image": "https://pohcdn.com/sites/default/files/styles/paragraph__live_banner__lb_image__1880bp/public/live_banner/Kazakhstan-3.jpg",
+    "lead": "Kazakhstan's e-visa for Pakistani citizens is limited to the single-entry business visa (B3), and it needs an approved invitation. For tourism, check the visa route with the Embassy of Kazakhstan in Islamabad.",
+    "facts": [
+     [
+      "For citizens of Pakistan a special condition applies: the electronic visa is issued as a single-entry business visa, category B3.",
+      "Government of Kazakhstan: how to get an e-visa",
+      "https://www.gov.kz/situations/763/1627?lang=en"
+     ],
+     [
+      "An e-visa is issued on the basis of an approved invitation from the inviting party in Kazakhstan.",
+      "Government of Kazakhstan: how to get an e-visa",
+      "https://www.gov.kz/situations/763/1627?lang=en"
+     ],
+     [
+      "The steps are: check eligibility, get the invitation, submit the online application, pay the consular fee and receive the e-visa.",
+      "Government of Kazakhstan: how to get an e-visa",
+      "https://www.gov.kz/situations/763/1627?lang=en"
+     ],
+     [
+      "The Embassy of Kazakhstan is at House 31, Street 18, F-6/2, Islamabad. Consular section: +92 51 226 2920, extension 107.",
+      "Embassy of Kazakhstan in Pakistan",
+      "https://www.gov.kz/memleket/entities/mfa-islamabad?lang=en"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Can Pakistanis get a Kazakhstan tourist e-visa?",
+      "The Government of Kazakhstan's e-visa page names only the single-entry business visa (B3) for citizens of Pakistan. For a tourist trip, ask the embassy in Islamabad about the visa and the invitation."
+     ],
+     [
+      "Do I need an invitation for a Kazakhstan visa?",
+      "For the e-visa, yes. It is issued on the basis of an approved invitation from the inviting party in Kazakhstan."
+     ],
+     [
+      "Where is the Embassy of Kazakhstan in Islamabad?",
+      "House 31, Street 18, F-6/2, Islamabad. The consular section is on +92 51 226 2920, extension 107."
+     ]
+    ]
    },
    {
     "slug": "kyrgyzstan",
@@ -2675,7 +2867,54 @@
      "Ala Archa National Park",
      "Osh"
     ],
-    "image": "https://globalcio.com/upload/iblock/0b8/ti2m5uxafsm5lwb70gtlxca97eq9ofkd/1920_1080.png"
+    "image": "https://globalcio.com/upload/iblock/0b8/ti2m5uxafsm5lwb70gtlxca97eq9ofkd/1920_1080.png",
+    "lead": "Pakistani passport holders need a visa for Kyrgyzstan. The official portal is evisa.e-gov.kg, and the tourist visa is valid for up to 30 days.",
+    "facts": [
+     [
+      "Ordinary Pakistani passports are not visa-free for Kyrgyzstan.",
+      "Kyrgyz Republic e-Visa portal: information",
+      "https://www.evisa.e-gov.kg/get_information.php?lng=en"
+     ],
+     [
+      "The tourist visa (type TS) is issued for short stays of up to 30 calendar days.",
+      "Kyrgyz Republic e-Visa portal: information",
+      "https://www.evisa.e-gov.kg/get_information.php?lng=en"
+     ],
+     [
+      "The portal gives a review period of 5 working days, counted from when all information and documents are complete.",
+      "Kyrgyz Republic e-Visa portal: information",
+      "https://www.evisa.e-gov.kg/get_information.php?lng=en"
+     ],
+     [
+      "The passport must be valid for at least 6 months after the requested visa period and have at least 2 free pages.",
+      "Kyrgyz Republic e-Visa portal: information",
+      "https://www.evisa.e-gov.kg/get_information.php?lng=en"
+     ],
+     [
+      "There is a simplified tourist visa procedure for Pakistanis who hold a resident card of the UAE, Kuwait, Qatar, Brunei, Oman, Bahrain or Saudi Arabia.",
+      "Kyrgyz Republic e-Visa portal: information",
+      "https://www.evisa.e-gov.kg/get_information.php?lng=en"
+     ],
+     [
+      "The e-Visa fee is not refunded if the application is rejected or the visa is not used.",
+      "Kyrgyz Republic e-Visa portal: information",
+      "https://www.evisa.e-gov.kg/get_information.php?lng=en"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "How long is a Kyrgyzstan tourist visa valid?",
+      "The official portal says the tourist visa (type TS) is for up to 30 calendar days."
+     ],
+     [
+      "Does every traveller need a separate Kyrgyzstan e-Visa?",
+      "Yes. Each traveller needs a separate e-Visa, including infants and children."
+     ],
+     [
+      "Is the Kyrgyzstan visa easier with a Gulf residence card?",
+      "The portal lists a simplified procedure for Pakistanis with a resident card of the UAE, Kuwait, Qatar, Brunei, Oman, Bahrain or Saudi Arabia."
+     ]
+    ]
    },
    {
     "slug": "tajikistan",
@@ -2839,7 +3078,54 @@
      "Fes",
      "Chefchaouen (Blue City)"
     ],
-    "image": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&q=80&w=800"
+    "image": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&q=80&w=800",
+    "lead": "Pakistanis need a visa for Morocco. The online eVisa is open to you only if you hold a qualifying foreign visa or residence permit; otherwise you apply at the Moroccan embassy.",
+    "facts": [
+     [
+      "Pakistan is not on Morocco's list of visa-exempt countries.",
+      "Kingdom of Morocco: visa-exempt countries",
+      "https://www.consulat.ma/en/list-countries-whose-citizens-are-exempted-entry-visa-morocco"
+     ],
+     [
+      "Pakistan is not on the eVisa list by nationality (category A).",
+      "Morocco eVisa: general conditions",
+      "https://www.acces-maroc.ma/assets/docs/Conditions%20utilisation%20eVisa%20-%20An.pdf"
+     ],
+     [
+      "You can use the eVisa if you hold a multiple-entry, non-electronic visa valid for at least 90 days from the Schengen area, USA, UK, Ireland, Canada, Australia, Japan, Norway or New Zealand (category C).",
+      "Morocco eVisa: general conditions",
+      "https://www.acces-maroc.ma/assets/docs/Conditions%20utilisation%20eVisa%20-%20An.pdf"
+     ],
+     [
+      "You can also use it if you live in the EU, USA, UK, Canada, Australia, Japan, Norway, New Zealand, the UAE or Switzerland and your residence permit is valid for at least 180 days (category B).",
+      "Morocco eVisa: general conditions",
+      "https://www.acces-maroc.ma/assets/docs/Conditions%20utilisation%20eVisa%20-%20An.pdf"
+     ],
+     [
+      "The eVisa is single entry, for a stay of up to 30 days. The standard service takes 72 hours on working days.",
+      "Morocco eVisa: general conditions",
+      "https://www.acces-maroc.ma/assets/docs/Conditions%20utilisation%20eVisa%20-%20An.pdf"
+     ],
+     [
+      "The passport must be an ordinary passport valid for at least 90 days from the application date.",
+      "Morocco eVisa: general conditions",
+      "https://www.acces-maroc.ma/assets/docs/Conditions%20utilisation%20eVisa%20-%20An.pdf"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Can Pakistanis get a Morocco eVisa?",
+      "Only in some cases. You need a qualifying multiple-entry visa, such as Schengen, UK or US, valid for at least 90 days, or a residence permit from a listed country valid for at least 180 days."
+     ],
+     [
+      "I live in Pakistan and have no other visa. How do I apply for Morocco?",
+      "You do not meet the published eVisa conditions, so the application goes to the Moroccan embassy. We prepare the file with you."
+     ],
+     [
+      "How long can I stay in Morocco on an eVisa?",
+      "Up to 30 days, single entry. The eVisa can be used within 180 days from the date of issue."
+     ]
+    ]
    },
    {
     "slug": "tunisia",
@@ -2901,14 +3187,19 @@
     "keywords": "South Africa visa consultant Islamabad, South Africa visit visa Pakistan",
     "intro": "Experience the wildlife and city life of South Africa. We provide meticulous file preparation for your sticker visa application at the South African High Commission.",
     "docs": [
-     "Original Passport with 6 months validity",
-     "Two Photos (White background, 35x45mm)",
-     "Bank Statement (Last 6 months, signed and stamped)",
-     "NTN Certificate & Tax Returns (Last 2 years)",
-     "Employment Letter / Job ID OR Chamber Certificate",
-     "NADRA Family Registration Certificate (FRC)",
-     "Polio Vaccination Certificate (Updated)",
-     "Visa Fee: $35 - $50 USD (approx)"
+     "Completed and signed visa application form (DHA-84)",
+     "Original passport valid for at least six months with two unused visa pages",
+     "Recent photographs (35x45mm, light background)",
+     "Bank statement of the last three months, original, signed and stamped by the bank",
+     "Return or onward ticket or booking",
+     "Documents showing the purpose and length of the visit, or an invitation from the host",
+     "Proof of accommodation in South Africa",
+     "Proof of employment or business registration",
+     "Copy of CNIC and passport bio page",
+     "Previous passports with your travel history (where applicable)",
+     "Certified marriage certificate (where applicable)",
+     "NADRA Family Registration Certificate (FRC), useful for family trips",
+     "Yellow fever vaccination certificate (where applicable)"
     ],
     "popularPlaces": [
      "Cape Town (Table Mountain)",
@@ -2916,7 +3207,54 @@
      "Kruger National Park",
      "Garden Route"
     ],
-    "image": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&q=80&w=800"
+    "image": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&q=80&w=800",
+    "lead": "Visitor's visa applications for South Africa are submitted through VFS Global for the High Commission in Islamabad. VFS gives 10 calendar days as the normal processing time.",
+    "facts": [
+     [
+      "The High Commission's visitor's visa checklist asks for a passport with at least six months validity and two unused visa pages.",
+      "South African High Commission Islamabad: visitor's visa checklist",
+      "https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/pdf/CheckList_VisitorsVisa_Ver01.pdf"
+     ],
+     [
+      "It asks for a three-month bank statement, original, signed and stamped by the bank.",
+      "South African High Commission Islamabad: visitor's visa checklist",
+      "https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/pdf/CheckList_VisitorsVisa_Ver01.pdf"
+     ],
+     [
+      "If someone in South Africa invites you, the host gives a letter, proof of accommodation and a certified copy of their ID or passport with visa.",
+      "South African High Commission Islamabad: visitor's visa checklist",
+      "https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/pdf/CheckList_VisitorsVisa_Ver01.pdf"
+     ],
+     [
+      "Children need a birth certificate, and consent of the parents where a child travels with one parent or alone.",
+      "South African High Commission Islamabad: visitor's visa checklist",
+      "https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/pdf/CheckList_VisitorsVisa_Ver01.pdf"
+     ],
+     [
+      "The normal processing time is 10 calendar days.",
+      "South Africa visa information for Pakistan (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/"
+     ],
+     [
+      "Documents in another language must be translated into English by a sworn translator.",
+      "South Africa visa information for Pakistan (VFS Global)",
+      "https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "How many months of bank statement are needed for a South Africa visa?",
+      "The High Commission's checklist asks for three months, original, signed and stamped by the bank."
+     ],
+     [
+      "How long does a South Africa visitor's visa take from Pakistan?",
+      "VFS Global gives 10 calendar days as the normal processing time. Leave extra time, because the mission can ask for more documents."
+     ],
+     [
+      "Is yellow fever vaccination needed for South Africa?",
+      "The checklist asks for the certificate where applicable. Check the rule for your route if you pass through a country with yellow fever."
+     ]
+    ]
    },
    {
     "slug": "mauritius",
@@ -4171,14 +4509,63 @@
      "FBR NTN and 3 Years FBR Tax Assessment Records",
      "Employment Letter / Job ID OR Chamber of Commerce Certificate",
      "NADRA Family Registration Certificate (FRC)",
-     "Confirmed Hotel Bookings & Detailed Round-trip Itinerary"
+     "Confirmed Hotel Bookings & Detailed Round-trip Itinerary",
+     "Proof that you can leave New Zealand at the end of the stay (ticket or funds)",
+     "English translations of documents that are not in English"
     ],
     "popularPlaces": [
      "Auckland",
      "Queenstown",
      "Milford Sound"
     ],
-    "image": "https://afar.brightspotcdn.com/dims4/default/b2f5cec/2147483647/strip/true/crop/3000x1592+0+342/resize/1440x764!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F07%2F6a%2F49c8995449aab970530b5dc69fb4%2Ftravelguides-auckland-miloszmaslanka-shutterstock.jpg"
+    "image": "https://afar.brightspotcdn.com/dims4/default/b2f5cec/2147483647/strip/true/crop/3000x1592+0+342/resize/1440x764!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F07%2F6a%2F49c8995449aab970530b5dc69fb4%2Ftravelguides-auckland-miloszmaslanka-shutterstock.jpg",
+    "lead": "You apply for a New Zealand Visitor Visa online. Immigration New Zealand says 80% of applications are completed within 2.5 weeks, and it is busiest from September to March.",
+    "facts": [
+     [
+      "The Visitor Visa is applied for online, and you upload scans of your passport and documents.",
+      "Immigration New Zealand: Visitor Visa",
+      "https://www.immigration.govt.nz/visas/visitor-visa/"
+     ],
+     [
+      "Immigration New Zealand says 80% of Visitor Visa applications are completed within 2.5 weeks (checked in December 2026).",
+      "Immigration New Zealand: Visitor Visa",
+      "https://www.immigration.govt.nz/visas/visitor-visa/"
+     ],
+     [
+      "The busiest period is September to March, so apply early for a summer trip.",
+      "Immigration New Zealand: Visitor Visa",
+      "https://www.immigration.govt.nz/visas/visitor-visa/"
+     ],
+     [
+      "The passport must be valid for at least three months after the date you plan to leave New Zealand.",
+      "Immigration New Zealand: Visitor Visa",
+      "https://www.immigration.govt.nz/visas/visitor-visa/"
+     ],
+     [
+      "You show enough money for the stay, in an account in your own name, or have an acceptable sponsor.",
+      "Immigration New Zealand: Visitor Visa",
+      "https://www.immigration.govt.nz/visas/visitor-visa/"
+     ],
+     [
+      "Immigration New Zealand recommends not booking non-refundable travel until the visa is approved.",
+      "Immigration New Zealand: Visitor Visa",
+      "https://www.immigration.govt.nz/visas/visitor-visa/"
+     ]
+    ],
+    "faq_extra": [
+     [
+      "Can I apply for a New Zealand visitor visa online from Pakistan?",
+      "Yes. The Visitor Visa is an online application. Immigration New Zealand may later ask for a medical examination, chest X-ray or police certificate."
+     ],
+     [
+      "Should I buy my ticket before the New Zealand visa?",
+      "Immigration New Zealand recommends not booking non-refundable travel before the visa is approved. A reservation is enough to show your plan at the start."
+     ],
+     [
+      "Can I include my family in one New Zealand application?",
+      "You can include your partner and dependent children aged 19 or younger, with proof of the relationship such as marriage and birth certificates."
+     ]
+    ]
    },
    {
     "slug": "fiji",

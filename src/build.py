@@ -162,7 +162,8 @@ CHECKED_NOV = {"thailand", "italy", "singapore", "indonesia", "uzbekistan", "bah
 UPDATED_NOV, TODAY_NOV = "November 2026", "2026-11-11"
 LASTMOD_NOV_PREFIX = ("/countries/united-kingdom", "/countries/canada", "/countries/australia")
 LASTMOD_NOV_URLS = {"/visa-updates", "/", "/guides/schengen-travel-insurance-from-pakistan", "/travel-insurance", "/visa-appointments", "/guides/schengen-visa-requirements-from-pakistan"}
-CHECKED_DEC = {"austria", "switzerland", "thailand", "sri-lanka", "philippines"}   # v49 GEO round: official facts read 5 Dec 2026 (patch_v48)
+CHECKED_DEC = {"austria", "switzerland", "thailand", "sri-lanka", "philippines",
+               "hungary", "croatia", "bulgaria", "romania", "kazakhstan", "kyrgyzstan", "morocco", "south-africa", "new-zealand"}   # v49 GEO round: official facts read 5 Dec 2026 (patch_v48)
 UPDATED_DEC, TODAY_DEC = "December 2026", "2026-12-05"
 def upd_of(c):
     return UPDATED_DEC if c["slug"] in CHECKED_DEC else UPDATED_NOV if c["slug"] in CHECKED_NOV else UPDATED
@@ -566,6 +567,25 @@ COUNTRY_PAA = {
 
 # priority Asian destinations: bespoke title/description, a "how we prepare your file" block, extra FAQs and sources (official facts only, no fees, no approval promises)
 COUNTRY_SEO = {
+ # weak pages round, official sources read 16 Dec 2026
+ "hungary": ("Hungary Visa from Pakistan 2026: Appointment & Documents",
+     "Hungary Schengen visa from Pakistan: book through Gerry's / VFS, apply at least 20 days before travel, documents checklist. File help in Blue Area, Islamabad."),
+ "croatia": ("Croatia Visa from Pakistan 2026: Where to Apply, Documents",
+     "Croatia Schengen visa for Pakistanis: where you can submit, how early to apply and the documents checklist. File help in Blue Area, Islamabad."),
+ "bulgaria": ("Bulgaria Visa from Pakistan 2026: Embassy & Documents",
+     "Bulgaria visa from Pakistan: embassy appointment in Islamabad, consular days and documents checklist. Free file check in Blue Area. WhatsApp {PHONE_D}"),
+ "romania": ("Romania Visa from Pakistan 2026: E-Viza Form & Documents",
+     "Romania visa from Pakistan: fill in the E-Viza form online, then appear at the embassy in person. Documents checklist and file help in Islamabad."),
+ "kazakhstan": ("Kazakhstan Visa from Pakistan 2026: E-Visa Rules, Embassy",
+     "Kazakhstan visa for Pakistanis: e-visa only for business (B3) with an invitation, embassy contact in Islamabad and documents. File help in Blue Area."),
+ "kyrgyzstan": ("Kyrgyzstan Visa from Pakistan 2026: e-Visa & Documents",
+     "Kyrgyzstan visa for Pakistanis: official e-Visa portal, tourist visa up to 30 days, 5 working day review and documents. File help in Islamabad."),
+ "morocco": ("Morocco Visa from Pakistan 2026: Who Can Use the eVisa",
+     "Morocco visa for Pakistanis: who qualifies for the eVisa with a Schengen, UK or US visa, who applies at the embassy, and the documents. Help in Islamabad."),
+ "south-africa": ("South Africa Visa from Pakistan 2026: Official Checklist",
+     "South Africa visitor visa from Pakistan: High Commission checklist, three-month bank statement and 10-day normal processing. File help in Islamabad."),
+ "new-zealand": ("New Zealand Visit Visa from Pakistan 2026: Apply Online",
+     "New Zealand visitor visa from Pakistan: apply online, processing time, passport rule and documents checklist. File help in Blue Area, Islamabad."),
  # prompt 08 (GSC 2-30 Nov 2026, positions 5-15)
  "portugal": ("Portugal Visa from Pakistan 2026: How to Apply, Documents",
               "Portugal visa for Pakistani passport: apply in person at least 15 days before travel, police certificate, English FRC and documents. Help in Islamabad."),
@@ -679,9 +699,21 @@ def proc_phrase(vv):
         return "processing time varies by embassy and season"
     return "processing typically takes " + p.lower().replace("typically ", "")
 
-PROC_OVERRIDE = {"philippines": "7 to 12 working days for single entry, 15 to 21 for multiple entry (eVisaPH)."}
+OFFICIAL["hungary"] = [('Embassy of Hungary in Islamabad: C-type visa', 'https://islamabad.mfa.gov.hu/en/general-information-c'), ('Embassy of Hungary in Islamabad: appointment booking', 'https://islamabad.mfa.gov.hu/en/appointment-booking')]
+OFFICIAL["croatia"] = [('Croatian Ministry of Foreign Affairs: applying for a Schengen visa', 'https://mvep.gov.hr/services-for-citizens/consular-information-22802/visas-22807/issuance-procedure/applying-for-a-schengen-visa-for-croatia/262010')]
+OFFICIAL["bulgaria"] = [('Bulgarian Ministry of Foreign Affairs: Pakistan', 'https://mfa.bg/en/embassyinfo/pakistan')]
+OFFICIAL["romania"] = [('Romania E-Viza portal', 'https://evisa.mae.ro/')]
+OFFICIAL["kazakhstan"] = [('Government of Kazakhstan: how to get an e-visa', 'https://www.gov.kz/situations/763/1627?lang=en'), ('Embassy of Kazakhstan in Pakistan', 'https://www.gov.kz/memleket/entities/mfa-islamabad?lang=en')]
+OFFICIAL["kyrgyzstan"] = [('Kyrgyz Republic e-Visa portal: information', 'https://www.evisa.e-gov.kg/get_information.php?lng=en')]
+OFFICIAL["morocco"] = [('Morocco eVisa: general conditions', 'https://www.acces-maroc.ma/assets/docs/Conditions%20utilisation%20eVisa%20-%20An.pdf'), ('Kingdom of Morocco: visa-exempt countries', 'https://www.consulat.ma/en/list-countries-whose-citizens-are-exempted-entry-visa-morocco')]
+OFFICIAL["south-africa"] = [('South Africa visa information for Pakistan (VFS Global)', 'https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/'), ("South African High Commission Islamabad: visitor's visa checklist", 'https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/pdf/CheckList_VisitorsVisa_Ver01.pdf')]
+OFFICIAL["new-zealand"] = [('Immigration New Zealand: Visitor Visa', 'https://www.immigration.govt.nz/visas/visitor-visa/')]
+PROC_OVERRIDE = {"hungary": "Up to 15 calendar days, in some cases up to 45 (embassy).", "south-africa": "10 calendar days normally (VFS Global).",
+                 "new-zealand": "80% within 2.5 weeks (Immigration New Zealand).", "kyrgyzstan": "5 working days once the application is complete (official portal).",
+                 "philippines": "7 to 12 working days for single entry, 15 to 21 for multiple entry (eVisaPH)."}
 ONLINE_ROUTE = {"sri-lanka": "Online ETA", "kenya": "Online ETA"}
-ROUTE_OVERRIDE = {"nepal": "Embassy / visa centre", "jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
+ROUTE_OVERRIDE = {"kazakhstan": "Embassy (e-visa only for business)", "morocco": "Embassy, or eVisa if you qualify", "south-africa": "Visa centre (VFS Global)",
+                  "new-zealand": "Online application", "romania": "Online form, then embassy in person", "nepal": "Embassy / visa centre", "jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
                   "turkey": "E-visa or embassy", "azerbaijan": "E-visa or embassy",
                   "qatar": "Visa on arrival / e-visa",
                   "south-korea": "Embassy in person",   # Embassy of Korea in Pakistan: applicants must submit their own application in person
