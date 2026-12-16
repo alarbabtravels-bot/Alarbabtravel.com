@@ -162,7 +162,7 @@ CHECKED_NOV = {"thailand", "italy", "singapore", "indonesia", "uzbekistan", "bah
 UPDATED_NOV, TODAY_NOV = "November 2026", "2026-11-11"
 LASTMOD_NOV_PREFIX = ("/countries/united-kingdom", "/countries/canada", "/countries/australia")
 LASTMOD_NOV_URLS = {"/visa-updates", "/", "/guides/schengen-travel-insurance-from-pakistan", "/travel-insurance", "/visa-appointments", "/guides/schengen-visa-requirements-from-pakistan"}
-CHECKED_DEC = {"austria", "switzerland", "thailand", "sri-lanka"}   # v49 GEO round: official facts read 5 Dec 2026 (patch_v48)
+CHECKED_DEC = {"austria", "switzerland", "thailand", "sri-lanka", "philippines"}   # v49 GEO round: official facts read 5 Dec 2026 (patch_v48)
 UPDATED_DEC, TODAY_DEC = "December 2026", "2026-12-05"
 def upd_of(c):
     return UPDATED_DEC if c["slug"] in CHECKED_DEC else UPDATED_NOV if c["slug"] in CHECKED_NOV else UPDATED
@@ -481,7 +481,8 @@ OFFICIAL = {
  "saudi-arabia": [("Saudi visa platform", "https://visa.visitsaudi.com/"), ("Nusuk Umrah (official platform)", "https://umrah.nusuk.sa/"),
                    ("Saudi Ministry of Health: health regulations for Umrah travellers", "https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf")],
  "kenya": [("Kenya eTA (official)", "https://www.etakenya.go.ke/")],
- "philippines": [("Philippine DFA: visa general information", "https://consular.dfa.gov.ph/visa-general-info/"), ("Philippine DFA: visa FAQs", "https://consular.dfa.gov.ph/visa-faqs/"),
+ "philippines": [("Embassy of the Philippines in Islamabad: e-Visa advisory (30 November 2026)", "https://islamabadpe.org/implementation-of-philippine-e-visa-system-in-pakistan/"), ("eVisaPH: official FAQs", "https://evisa.gov.ph/frequently-ask-questions"),
+                 ("eTravel: arrival registration (official)", "https://etravel.gov.ph/"), ("Philippine DFA: visa general information", "https://consular.dfa.gov.ph/visa-general-info/"), ("Philippine DFA: visa FAQs", "https://consular.dfa.gov.ph/visa-faqs/"),
                  ("eVisaPH: check if you need a visa", "https://evisa.gov.ph/"), ("eVisaPH: Philippine visa policy", "https://evisa.gov.ph/page/policy")],
  "tajikistan": [("Tajikistan e-Visa portal (Ministry of Foreign Affairs)", "https://www.evisa.tj/"), ("Tajikistan e-Visa: Get informed", "https://www.evisa.tj/#/getinformed"),
                 ("Tajikistan e-Visa: FAQ", "https://www.evisa.tj/#/help")],
@@ -591,8 +592,8 @@ COUNTRY_SEO = {
                "Sri Lanka tourist visa for Pakistanis: from 25 May 2026 the 30-day ETA tourist visa is free of charge. ETA steps, documents and file help in Islamabad."),
  "cambodia": ("Cambodia e-Visa from Pakistan: Visa T Documents 2026",
               "Cambodia tourist e-Visa (Visa T) from Pakistan: single entry, valid 3 months from issue, 1-month stay. Documents, photo and card rules, file help in Islamabad."),
- "philippines": ("Philippines Visa from Pakistan: Embassy Application 2026",
-                 "Philippines visa from Pakistan: temporary visitor visa applied in person at the Philippine Embassy in Islamabad. 7-document checklist and file help in Blue Area."),
+ "philippines": ("Philippines e-Visa from Pakistan 2026: Apply Online, Documents",
+                 "Philippines e-Visa for Pakistanis: open since 1 December 2026 on evisa.gov.ph, 7 to 12 working days for single entry. Documents and file help in Islamabad."),
  "azerbaijan": ("Azerbaijan e-Visa from Pakistan: ASAN Visa & Documents",
                 "Azerbaijan e-Visa: single entry up to 30 days through ASAN Visa, or a tourist visa at the embassy in Islamabad. Documents checklist and file help in Blue Area."),
  "bahrain": ("Bahrain e-Visa from Pakistan: Official Portal & Documents",
@@ -678,8 +679,9 @@ def proc_phrase(vv):
         return "processing time varies by embassy and season"
     return "processing typically takes " + p.lower().replace("typically ", "")
 
+PROC_OVERRIDE = {"philippines": "7 to 12 working days for single entry, 15 to 21 for multiple entry (eVisaPH)."}
 ONLINE_ROUTE = {"sri-lanka": "Online ETA", "kenya": "Online ETA"}
-ROUTE_OVERRIDE = {"nepal": "Embassy / visa centre", "jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "philippines": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
+ROUTE_OVERRIDE = {"nepal": "Embassy / visa centre", "jordan": "Embassy / visa centre", "portugal": "Embassy / visa centre", "uzbekistan": "Embassy / visa centre", "japan": "Embassy / visa centre",
                   "turkey": "E-visa or embassy", "azerbaijan": "E-visa or embassy",
                   "qatar": "Visa on arrival / e-visa",
                   "south-korea": "Embassy in person",   # Embassy of Korea in Pakistan: applicants must submit their own application in person
@@ -1463,6 +1465,9 @@ def steps_html(items):
 # ================================================================== PAGES
 # Official visa updates (newest first). Every item restates an official notice already cited on the linked country page.
 VISA_UPDATES = [
+ ("2026-12-01", "Philippines", "/countries/south-asia/philippines", "Philippines e-Visa fully open in Pakistan from 1 December 2026",
+  "The Embassy of the Philippines in Islamabad says residents of Pakistan can apply online on evisa.gov.ph for temporary visits. The e-Visa comes by email, with no sticker in the passport.",
+  "Embassy of the Philippines in Islamabad", "https://islamabadpe.org/implementation-of-philippine-e-visa-system-in-pakistan/"),
  ("2026-11-10", "France", "/countries/schengen/france", "France visa appointments move to TLScontact from 16 November 2026",
   "The Embassy of France in Pakistan says appointments are booked only online through TLScontact, which replaces AEG. Passports are returned at the TLScontact centre in Islamabad.",
   "Embassy of France in Pakistan", "https://pk.diplomatie.gouv.fr/fr/aller-en-france/prendre-rendez-vous-pour-deposer-une-demande-de-visa-avec-tlscontact"),
@@ -1516,17 +1521,17 @@ def build_visa_updates():
     content = (f'<section class="sec reveal"><div class="prose"><h2>Latest official visa updates for Pakistani travellers</h2>'
                f'<p>Changes announced by embassies and immigration departments, newest first. Each update links to the official notice and to our country guide. '
                f'Rules change, so check the official site before you apply. Final decision rests with the embassy.</p>{updates_list()}'
-               f'<p class="note">Last checked: {UPDATED_NOV}.</p></div></section>'
+               f'<p class="note">Philippines notice checked in {UPDATED_DEC}; the others in {UPDATED_NOV}.</p></div></section>'
                f'<section class="sec reveal"><div class="block"><h2>How to check an embassy update yourself</h2><ul class="checks"><li>Open the notice on the embassy or immigration site, not a screenshot</li><li>Look at the date: old notices stay online for years</li><li>If two pages of the same embassy differ, follow the newer dated notice and confirm with the visa centre</li><li>Check that the rule covers your visa type and your city</li><li>Do not pay anyone because of a rumour about a closing or opening date</li></ul>'
                f'<p>Helpful pages: {_il("/guides/visa-appointment-booking-pakistan", "visa appointment booking")}, {_il("/countries/schengen", "Schengen country notes")}, {_il("/guides/visa-free-countries-for-pakistani-passport", "visa-free and on-arrival countries")} and {_il("/sources", "all official sources")}.</p></div></section>'
                f'<section class="sec reveal"><div class="block"><h2>Visa update FAQs</h2>{faq_html(VU_FAQS)}</div></section>{cta_band("Not sure what changed for your visa?", "Send us your destination on WhatsApp and we check the latest official rules for your case.")}')
-    ph = pagehead(f"Visa updates · {UPDATED_NOV}", "Visa updates for Pakistan", "Official embassy and immigration notices that change how Pakistanis apply, with links to the source.", UNS["it"], alt="Visa updates for Pakistani travellers")
+    ph = pagehead(f"Visa updates · {UPDATED_DEC}", "Visa updates for Pakistan", "Official embassy and immigration notices that change how Pakistanis apply, with links to the source.", UNS["it"], alt="Visa updates for Pakistani travellers")
     body = shell("/visa-updates", [("Home", "/"), ("Visa updates", None)], ph, content)
     ld = [faq_ld(VU_FAQS), crumbs_ld([("Home", "/"), ("Visa updates", "/visa-updates")]),
           {"@context": "https://schema.org", "@type": "ItemList", "name": "Official visa updates for Pakistani travellers",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + u, "name": t} for i, (dt, cn, u, t, x, sn, su) in enumerate(VISA_UPDATES)]}]
-    page("/visa-updates", "Visa Updates for Pakistanis (November 2026) | AL ARBAB",
-         "Latest official visa changes for Pakistani travellers: France TLScontact, Norway reopening, Czech appointments, free Sri Lanka ETA and more, with sources.",
+    page("/visa-updates", "Visa Updates for Pakistanis (December 2026) | AL ARBAB",
+         "Latest official visa changes for Pakistani travellers: Philippines e-Visa, France TLScontact, Norway reopening, free Sri Lanka ETA and more, with sources.",
          body, ld, "visa updates pakistan, embassy news pakistan, france visa tlscontact pakistan, norway visa pakistan 2026", priority="0.7")
 
 def build_home():
@@ -3537,7 +3542,7 @@ def build_country(c):
     else:
         places_block = f'<div class="block"><h2>Top places to visit in {e(c["name"])}</h2><div class="chipsrow">{places}</div></div>' if places else ""
     st = [(s["title"], s["desc"]) for s in r["stepByStep"]] if len(r["stepByStep"]) >= 3 else PROCESS
-    proc = vv["processingTime"] if vv else "Embassy dependent"
+    proc = PROC_OVERRIDE.get(c["slug"]) or (vv["processingTime"] if vv else "Embassy dependent")
     faqs = [(f"What documents do I need for {an(c['name'])} visa from Pakistan?", "The main documents are: " + "; ".join(c["docs_clean"][:6]) + ". The full checklist is on this page."),
             (f"How much does {an(c['name'])} visa cost from Pakistan?", c.get("cost_note") or "Embassy charges change often, so we don't publish them. Message us on WhatsApp and we confirm the current all-in cost for your case before you pay anything."),
             (f"How long does {c['name']} visa processing take?", f"{proc} Processing can take longer in peak season."),
@@ -5290,6 +5295,7 @@ def guides2_new():
          "<b>" + _il("/countries/southern-africa/kenya", "Kenya") + ":</b> Pakistanis apply for an eTA online. The site recommends applying at least 2 weeks before travel. " + _src("Kenya eTA", "https://www.etakenya.go.ke/general-information")])),
        ("E-visa: fully or mostly online", _ul(["<b>" + _il("/countries/south-asia/thailand", "Thailand") + ":</b> online on the official e-Visa site, only while outside Thailand. " + _src("Thai e-Visa", "https://www.thaievisa.go.th/"),
          "<b>" + _il("/countries/south-asia/malaysia", "Malaysia") + ":</b> a visa is required; eVISA goes through the official portal. " + _src("Immigration Department of Malaysia", "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/"),
+         "<b>" + _il("/countries/south-asia/philippines", "Philippines") + ":</b> e-Visa fully open to residents of Pakistan since 1 December 2026, for short tourist visits. " + _src("Embassy of the Philippines in Islamabad", "https://islamabadpe.org/implementation-of-philippine-e-visa-system-in-pakistan/"),
          "<b>" + _il("/countries/south-asia/vietnam", "Vietnam") + ":</b> e-Visa for up to 90 days. " + _src("Vietnam e-Visa", "https://evisa.gov.vn/"),
          "<b>" + _il("/countries/south-asia/cambodia", "Cambodia") + ":</b> tourist e-Visa, single entry, 1 month. " + _src("Cambodia e-Visa", "https://www.evisa.gov.kh/"),
          "<b>" + _il("/countries/south-asia/indonesia", "Indonesia") + ":</b> C1 tourist visa (60 days) on the official site. Visa on arrival is not offered to a Pakistani passport there. " + _src("Indonesia e-Visa", "https://evisa.imigrasi.go.id/web/visa-selection"),
