@@ -158,7 +158,7 @@ def umrah_popup():
     rows = [["December Umrah", "20 to 21 days, Fly Jinnah, SalamAir, PIA", "Assalam o Alaikum, December Umrah package details chahiye", t(lambda r: r["dates"][0][0][:7] == "2026-12" and r["days"] == 21)],
             ["Shabaan Umrah", "Jan to Feb, 21 days, Fly Jinnah", "Assalam o Alaikum, Shabaan Umrah package details chahiye", t(lambda r: "Shabaan" in (r.get("kick") or ""))],
             ["Ramadan Umrah", "February, 21 days, Saudia", "Assalam o Alaikum, Ramadan Umrah package details chahiye", [[ram[0]["dates"][-1][0], DATA["umrah_ramadan_from"]]] if ram else []]]
-    return json.dumps({"up": up, "logo": f"/assets/brand/umrah-popup-logo.webp?v={_v('brand/umrah-popup-logo.webp')}", "rows": rows}, ensure_ascii=False)
+    return json.dumps({"up": up, "rows": rows}, ensure_ascii=False)
 UMRAH_POPUP = umrah_popup()
 import hashlib as _hl
 APPJS = f"/assets/app.js?v={_v('app.js')}{_hl.md5(UMRAH_POPUP.encode()).hexdigest()[:4]}"
