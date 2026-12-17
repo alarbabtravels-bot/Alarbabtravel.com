@@ -781,7 +781,7 @@ FAQ_VISA = [
  ("Who makes the final visa decision?", "The final decision to grant or refuse any visa rests solely with the respective embassy, high commission or consulate. We prepare and represent your file to give it the strongest possible chance."),
 ]
 FAQ_UMRAH = [
- ("How much does an Umrah package from Pakistan cost in 2026?", "Prices change with the season, airfare and hotel availability, so we quote on the day. Choose Economy, 3 Star, 4 Star or 5 Star and send your dates on WhatsApp for today's price."),
+ ("How much does an Umrah package from Pakistan cost in 2026?", "The current rates for our next departures are listed on our Umrah packages page, by date, hotel and room type. Rates change with the season, airfare and hotel availability, so send your dates on WhatsApp and we confirm the price before you pay."),
  ("Who arranges my Umrah package?", "AL ARBAB TRAVEL AND TOURS is a DTS-licensed travel agency in Blue Area, Islamabad. We arrange Umrah packages, hotels and flights, and we prepare your Umrah visa file. The Saudi authorities issue the visa and make the final decision."),
  ("Can I customize my Umrah itinerary?", "Yes. Choose your hotels in Makkah and Madinah, pick private GMC or luxury bus transport, and stay 7, 10, 15 or 30 days — as a group or private family package."),
 ]
@@ -4057,8 +4057,37 @@ UMRAH_HOTELS = [   # owner's package sheet, 15-16 Dec 2026 (key, short name, Mak
  ("600", "600 m", "Saif Al Majid or Mukarem Al Hijra", "600 m, Hijra Road")]
 UMRAH_MADINAH = "Fundaq Al Aliya (new name Fundaq Dakhil), 700 m, Bab-e-Salam side"
 
+def umrah_roadmap():
+    """Price by departure date, Fly Jinnah from Islamabad. Crossed price = the owner's open market rate (17 Dec 2026: PKR 10,000 above the sheet rate)."""
+    import datetime as _dt
+    f, today, up = _dt.date.fromisoformat, _dt.date.today().isoformat(), DATA["umrah_market_extra"]
+    nice = lambda a, b: f"{f(a).day} {f(a):%B}" if a == b else f"{f(a).day} to {f(b).day} {f(b):%B}"
+    out = ""
+    for r in DATA["umrah_monthly"]:
+        if r["airline"] != "Fly Jinnah" or r["from"] != "Islamabad" or not (r.get("rates") or r.get("offer")): continue
+        a, b = r["dates"][0][0], r["dates"][-1][0]
+        if b <= today: continue
+        p = r["offer"]["shuttle"] if r.get("offer") else r["rates"]["shuttle"][0]
+        out += f'<li data-dep="{b}"{" class=on" if r.get("offer") else ""}><b>{nice(a, b)}{", bumper offer" if r.get("offer") else ""}</b><s><span class="sr">Open market rate </span>PKR {p + up:,}</s><strong>PKR {p:,}</strong><span>You save PKR {up:,}</span></li>'
+    return f'<h3 class="ur-h">Umrah price roadmap: go earlier, pay less</h3><p class="ud-s">Lowest rate per person, Fly Jinnah direct from Islamabad, budget hotel with shuttle. All room rates are in the packages below.</p><ol class="ur">{out}</ol><p class="ud-s ur-n">The crossed price is our open market rate. The website rate is PKR {up:,} less per person.</p>' if out else ""
+
+def umrah_rates(r, short):
+    """Rates per person (owner asked for them on 17 Dec 2026), each with the open market rate crossed out."""
+    out, up = "", DATA["umrah_market_extra"]
+    cut = lambda v: f'<s><span class="sr">Open market rate </span>{v + up:,}</s>'
+    for k, mk, md, ab in r["hotels"]:
+        n = (("About " if ab else "") + f"{mk} nights Makkah, {md} Madinah") if mk else "Ask us for the nights"
+        if r.get("offer"):
+            c = f'<div class="ux-o">{cut(r["offer"][k])}<b>{r["offer"][k]:,}</b></div>'
+        else:
+            c = '<dl>' + "".join(f"<div><dt>{t}</dt><dd>{cut(v)}{v:,}</dd></div>" for t, v in zip(("Sharing", "Quad", "Triple", "Double"), r["rates"][k])) + "</dl>"
+        out += f'<li><b>{short[k]}</b><span>{n}</span>{c}</li>'
+    kids = f'<p class="ud-s">Infant PKR {r["infant"]:,}. Child without bed PKR {r["child"]:,}.</p>' if r.get("infant") else ""
+    room = '<p class="ud-s">Ask us which room type this offer covers.</p>' if r.get("offer") else ""
+    return f'<p class="ud-h">Price per person in PKR</p><p class="ux-s">Save PKR {up:,} on our open market rate</p><ul class="ux">{out}</ul>{kids}{room}<p class="ud-s">Rates of {r["rated"]}.</p>'
+
 def umrah_month_cards(days=None, ramadan=None):
-    """Departures from site-data.json "umrah_monthly" (docs/umrah-monthly-template.md). No prices: the sheet has agent rates.
+    """Departures from site-data.json "umrah_monthly" (docs/umrah-monthly-template.md), with rates where the row has them.
     Passed dates drop out at build time and again in the browser (app.js, data-dep)."""
     import datetime as _dt
     today = _dt.date.today().isoformat()
@@ -4074,16 +4103,18 @@ def umrah_month_cards(days=None, ramadan=None):
         short = {h[0]: h[1] for h in UMRAH_HOTELS}
         nl = "".join(f'<li><span>{short[k]}</span><span>{("About " if ab else "") + f"{mk} nights Makkah, {md} Madinah" if mk else "You choose the nights" if r.get("custom") else "Ask us for the nights"}</span></li>' for k, mk, md, ab in r["hotels"])
         msg = f"Hi, I want the {r['label']} Umrah package from {r['from']} on {r['airline']}. Please send the dates with seats and the price." + (" I also want to choose the hotel and the nights." if r.get("custom") else "")
-        out += (f'<article class="ud"><div class="bp-top"><b>{r["code"]}</b><i>{ico("plane", 20)}</i><b>JED</b></div><div class="ud-b"><p class="ud-k">{"Ramadan Umrah" if r["ramadan"] else r["from"] + " to Jeddah"}</p>'
-                f'<h3>{r["label"]} with {r["airline"]}</h3><p class="ud-s">From {r["from"]}, {"via " + r["via"] if r["via"] else "direct flight"}</p><p class="ud-h">Departure and return, {"2026-27" if ds[0][0][:4] == "2026" else "2027"}</p><ul class="ud-d{" two" if len(ds) > 3 else ""}">{dl}</ul><p class="ud-h">Hotel choice and nights</p><ul class="ud-n">{nl}</ul>'
+        out += (f'<article class="ud"><div class="bp-top"><b>{r["code"]}</b><i>{ico("plane", 20)}</i><b>JED</b></div><div class="ud-b"><p class="ud-k">{r.get("kick") or ("Ramadan Umrah" if r["ramadan"] else r["from"] + " to Jeddah")}</p>'
+                f'<h3>{r["label"]} with {r["airline"]}</h3><p class="ud-s">From {r["from"]}, {"via " + r["via"] if r["via"] else "direct flight"}</p><p class="ud-h">Departure and return, {"2026-27" if ds[0][0][:4] != ds[-1][1][:4] else ds[0][0][:4]}</p><ul class="ud-d{" two" if len(ds) > 3 else ""}">{dl}</ul>'
+                + (umrah_rates(r, short) if r.get("rates") or r.get("offer") else f'<p class="ud-h">Hotel choice and nights</p><ul class="ud-n">{nl}</ul>')
+                + (f'<p class="ud-s">{r["times"]}.</p>' if r.get("times") else "")
                 + (f'<p class="ud-s"><b>{r["seats"]}.</b></p>' if r.get("seats") else "")
                 + ('<p class="ud-s">We can customise this package: hotel, nights in Makkah and Madinah, and room type.</p>' if r.get("custom") else "")
                 + (f'<p class="ud-s">Baggage: {r["baggage"]}.</p>' if r["baggage"] else "") +
-                f'<a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">{ico("wa", 18)} Ask for seats and price</a></div></article>')
+                f'<a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">{ico("wa", 18)} {"Check seats and book" if r.get("rates") or r.get("offer") else "Ask for seats and price"}</a></div></article>')
     if not out: return ""
     hl = "".join(f'<li><span><b>{n}:</b> {h}{"" if k == "shuttle" else ", " + p.split(", ")[1]}{" (" + p + ")" if k == "shuttle" else ""}</span></li>' for k, n, h, p in UMRAH_HOTELS if k in keys)
     t = "Ramadan Umrah departures 2027" if ramadan else "Umrah departures and dates"
-    return (f'<section class="sec" id="departures" data-deps><h2>{t}</h2><p class="lead">Updated {DATA["umrah_monthly_updated"]}. Seats and rates change daily, so ask us which dates are still open.</p><div class="uds">{out}</div>'
+    return (f'<section class="sec" id="departures" data-deps><h2>{t}</h2><p class="lead">Updated {DATA["umrah_monthly_updated"]}. Seats and rates change daily, so we confirm both on WhatsApp before you pay.</p>{umrah_roadmap() if days != 14 and not ramadan else ""}<div class="uds">{out}</div>'
             f'<div class="block" style="margin-top:18px"><h3>Hotels in these packages</h3><ul class="checks">{hl}<li><span><b>Madinah:</b> {UMRAH_MADINAH}</span></li></ul>'
             '<h3 style="margin-top:18px">Before you book</h3><ul class="checks"><li>Room choices are sharing, quad, triple and double. The price depends on your choice.</li><li>Once a package is finalized, it cannot be changed or refunded.</li>'
             '<li>Government employees need an NOC.</li><li>New Saudi or Pakistani rules or taxes apply to every pilgrim.</li></ul></div></section>')
