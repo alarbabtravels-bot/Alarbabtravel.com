@@ -149,7 +149,19 @@ LOGO_LIGHT = f"/assets/brand/logo1-plane-light.png?v={_v('brand/logo1-plane-ligh
 LOGO_DARK = f"/assets/brand/logo1-plane-dark.png?v={_v('brand/logo1-plane-dark.png')}"   # clean dark letters, for light headers   # white letters, for the dark footer   # the licensed AL ARBAB mark, used unchanged
 ICON32 = f"/assets/icon-32.png?v={_v('icon-32.png')}"
 ICON192 = f"/assets/icon-192.png?v={_v('icon-192.png')}"
-APPJS = f"/assets/app.js?v={_v('app.js')}"
+def umrah_popup():
+    """Umrah offer popup (app.js). Each row: title, text, WhatsApp message, [[last departure, lowest sharing rate], ...]; the browser drops passed dates and shows the lowest rate left."""
+    up = DATA["umrah_market_extra"]
+    R = [r for r in DATA["umrah_monthly"] if r.get("rates")]
+    t = lambda f: sorted([r["dates"][-1][0], min(v[0] for v in r["rates"].values())] for r in R if f(r))
+    ram = [r for r in DATA["umrah_monthly"] if r["ramadan"]]
+    rows = [["December Umrah", "20 to 21 days, Fly Jinnah, SalamAir, PIA", "Assalam o Alaikum, December Umrah package details chahiye", t(lambda r: r["dates"][0][0][:7] == "2026-12" and r["days"] == 21)],
+            ["Shabaan Umrah", "Jan to Feb, 21 days, Fly Jinnah", "Assalam o Alaikum, Shabaan Umrah package details chahiye", t(lambda r: "Shabaan" in (r.get("kick") or ""))],
+            ["Ramadan Umrah", "February, 21 days, Saudia", "Assalam o Alaikum, Ramadan Umrah package details chahiye", [[ram[0]["dates"][-1][0], DATA["umrah_ramadan_from"]]] if ram else []]]
+    return json.dumps({"up": up, "logo": f"/assets/brand/umrah-popup-logo.webp?v={_v('brand/umrah-popup-logo.webp')}", "rows": rows}, ensure_ascii=False)
+UMRAH_POPUP = umrah_popup()
+import hashlib as _hl
+APPJS = f"/assets/app.js?v={_v('app.js')}{_hl.md5(UMRAH_POPUP.encode()).hexdigest()[:4]}"
 INDEXNOW_KEY = "d9f758d93beae9d0fdecb1699ae900ff"   # public key for tools/indexnow.py (Bing, Yandex and others; Google does not use IndexNow)
 TODAY = "2026-10-17"
 UPDATED = "October 2026"
@@ -5547,6 +5559,8 @@ def write_all():
     if os.path.isdir(os.path.join(ROOT, "assets", "brand")):
         shutil.copytree(os.path.join(ROOT, "assets", "brand"), os.path.join(OUT, "assets", "brand"))   # the licensed logo mark
     js = open(os.path.join(ROOT, "assets", "app.js"), encoding="utf-8").read()
+    assert js.count("'@UMRAH_POPUP@'") == 1
+    js = js.replace("'@UMRAH_POPUP@'", UMRAH_POPUP)
     open(os.path.join(OUT, "assets", "app.js"), "w", encoding="utf-8").write(re.sub(r"\n\s*", "\n", js))
     for url, (html, _, _) in PAGES.items():
         if _ and GA_TAG:   # noindex pages (previews, copies of the home page) must not send analytics

@@ -230,3 +230,23 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 (function(){var dl=document.getElementById('destlist');if(!dl||!window.FIND)return;var done=false;
   function fill(){if(done)return;done=true;var h='';window.FIND.forEach(function(x){h+='<option value="'+x[0].replace(/"/g,'&quot;')+'">'});dl.innerHTML=h}
   var inp=document.getElementById('to');if(inp){inp.addEventListener('focus',fill);inp.addEventListener('input',fill)}})();
+
+/* /umrah#departures: sections above change height as they render, so line the heading up again (stops if the visitor scrolls) */
+(function(){var el=document.getElementById('departures'),q=0,stop=0;if(location.hash!=='#departures'||!el)return;['wheel','touchstart','keydown'].forEach(function(e){window.addEventListener(e,function(){stop=1},{passive:true,once:true})});var di=setInterval(function(){if(stop||++q>8)return clearInterval(di);el.scrollIntoView({behavior:'instant',block:'start'})},200)})();
+
+/* Umrah offer popup (owner's design, 17 Dec 2026). Opens once per visit, then stays as a side tab. Data from build.py umrah_popup(). */
+(function(){var O='@UMRAH_POPUP@',n=new Date(),t=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10),fmt=function(x){return x.toLocaleString('en-US')},rows='';
+  O.rows.forEach(function(r){var p=r[3].filter(function(x){return x[0]>t}).map(function(x){return x[1]});if(!p.length)return;p=Math.min.apply(null,p);
+    rows+='<a class="it" target="_blank" rel="noopener" href="https://wa.me/923152323811?text='+encodeURIComponent(r[2])+'"><span><b>'+r[0]+'</b><small>'+r[1]+'</small></span><span class="pr"><s><span class="sr">Open market rate </span>PKR '+fmt(p+O.up)+'</s><strong><span class="sr">Our rate, from </span>'+fmt(p)+'</strong></span></a>'});
+  if(!rows)return;
+  var w=document.createElement('aside'),b=document.createElement('button'),seen=null;try{seen=sessionStorage.getItem('aaUmrah')}catch(e){}
+  w.id='aa-umrah';w.setAttribute('aria-label','Umrah package offers');
+  w.innerHTML='<div class="hd"><img src="'+O.logo+'" alt="AL ARBAB TRAVEL AND TOURS" width="71" height="56"><p class="tt"><em>Umrah 2026-27</em>Umrah Packages <i>Now Open</i></p><button class="x" type="button" aria-label="Close Umrah offers">&#10005;</button></div><p class="sub">Visa, return flights, hotels, transport. Rates start from:</p><div class="list">'+rows+'</div><div class="cta"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/923152323811?text='+encodeURIComponent('Assalam o Alaikum, Umrah package details chahiye')+'">WhatsApp Now</a><a class="vw" href="/umrah#departures">View All Packages</a></div><p class="ft">Starting rates per person, sharing room. May change daily.</p>';
+  b.id='aa-tab';b.type='button';b.textContent='Umrah offers';b.setAttribute('aria-controls','aa-umrah');
+  document.body.appendChild(w);document.body.appendChild(b);
+  function set(o,f){w.classList.toggle('show',o);b.hidden=o;b.setAttribute('aria-expanded',o);document.body.classList.toggle('aa-open',o);if(f)(o?w.querySelector('.x'):b).focus({preventScroll:true});if(o)try{sessionStorage.setItem('aaUmrah','1')}catch(e){}}
+  set(false);
+  b.addEventListener('click',function(){set(true,1)});w.querySelector('.x').addEventListener('click',function(){set(false,1)});w.querySelector('.vw').addEventListener('click',function(){set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('show'))set(false,1)});
+  if(!seen)setTimeout(function(){if(!w.classList.contains('show')&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))set(true)},4000);
+})();
