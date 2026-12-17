@@ -1023,11 +1023,13 @@ footer.fB a:focus-visible,footer.fB summary:focus-visible,footer.fB input:focus-
 /* phones/tablets: no live blur at all (smooth scrolling); fills made more solid so text stays readable */
 @media(max-width:1000px){
   *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .gh .rise{background:rgba(238,235,252,.92)!important}
+  .gh h1.rise{background:rgba(238,235,252,.92)!important}
+  .gh .eyebrow.rise,.gh .sub.rise{background:rgba(14,28,26,.66)!important}
+  .gh .sub.rise{padding:14px 18px;border-radius:24px}
   .gh .weather,.gh .vvw,.vvw{background:rgba(14,28,26,.78)!important}
   .gh .search{background:rgba(248,251,250,.97)!important}
   .gh button,.gh .dpause,.gh .eyebrow{background-color:rgba(14,28,26,.6)}
-  header.nav,header.nav .burger{background-color:rgba(255,255,255,.94)}
+  header.nav .burger{background-color:rgba(255,255,255,.94)}
 }
 /* ticket form (boarding pass) and route passes */
 .tk{display:grid;grid-template-columns:minmax(0,1fr) 290px;border-radius:26px;background:rgba(255,255,255,.86);box-shadow:0 30px 60px -34px rgba(15,23,42,.5);scroll-margin-top:90px}
