@@ -33,7 +33,8 @@ var DEST=window.DEST;
 if(DEST&&$('#photoA')){
   var idx=0,timer,photos=[$('#photoA'),$('#photoB')],pi=0;
   var wxReady=false;/* live weather is fetched only after the page has loaded, so the hero paints without a third-party request */
-  window.addEventListener('load',function(){setTimeout(function(){wxReady=true;weather(DEST[idx])},1500)});
+  function wxStart(){setTimeout(function(){wxReady=true;weather(DEST[idx])},1500)}
+  if(document.readyState==='complete')wxStart();else window.addEventListener('load',wxStart);/* this file is often added after the load event */
   var 
       mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tabs=$('#dtabs');
