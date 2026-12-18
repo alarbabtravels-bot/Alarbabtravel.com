@@ -150,14 +150,13 @@ LOGO_DARK = f"/assets/brand/logo1-plane-dark.png?v={_v('brand/logo1-plane-dark.p
 ICON32 = f"/assets/icon-32.png?v={_v('icon-32.png')}"
 ICON192 = f"/assets/icon-192.png?v={_v('icon-192.png')}"
 def umrah_popup():
-    """Umrah offer popup (app.js). Each row: title, text, WhatsApp message, [[last departure, lowest sharing rate], ...]; the browser drops passed dates and shows the lowest rate left."""
+    """Umrah offer popup (app.js), one slide per month. Each row: title, text, WhatsApp message, [[last departure, lowest sharing rate], ...], month label; the browser drops passed dates and shows the lowest rate left."""
     up = DATA["umrah_market_extra"]
     R = [r for r in DATA["umrah_monthly"] if r.get("rates")]
     t = lambda f: sorted([r["dates"][-1][0], min(v[0] for v in r["rates"].values())] for r in R if f(r))
-    ram = [r for r in DATA["umrah_monthly"] if r["ramadan"]]
-    rows = [["December Umrah", "20 to 21 days, Fly Jinnah, SalamAir, PIA", "Assalam o Alaikum, December Umrah package details chahiye", t(lambda r: r["dates"][0][0][:7] == "2026-12" and r["days"] == 21)],
-            ["Shabaan Umrah", "Jan to Feb, 21 days, Fly Jinnah", "Assalam o Alaikum, Shabaan Umrah package details chahiye", t(lambda r: "Shabaan" in (r.get("kick") or ""))],
-            ["Ramadan Umrah", "February, 21 days, Saudia", "Assalam o Alaikum, Ramadan Umrah package details chahiye", [[ram[0]["dates"][-1][0], DATA["umrah_ramadan_from"]]] if ram else []]]
+    rows = [["December Umrah", "21 days, Fly Jinnah, SalamAir, PIA", "Assalam o Alaikum, December Umrah package details chahiye", t(lambda r: r["dates"][0][0][:7] == "2026-12" and r["days"] == 21), "December 2026"],
+            ["Shabaan Umrah", "21 days, Fly Jinnah from Islamabad", "Assalam o Alaikum, Shabaan Umrah package details chahiye", t(lambda r: "Shabaan" in (r.get("kick") or "")), "January 2027"],
+            ["Ramadan Umrah", "21 or 28 days, Fly Jinnah and Saudia", "Assalam o Alaikum, Ramadan Umrah package details chahiye", t(lambda r: r["ramadan"]), "February to March 2027"]]
     return json.dumps({"up": up, "rows": rows}, ensure_ascii=False)
 UMRAH_POPUP = umrah_popup()
 import hashlib as _hl
@@ -3972,10 +3971,12 @@ def umrah_pkg_extra(u):
      '<p>We prepare your Umrah visa file. The Saudi authorities issue the visa and make the final decision. Prices change with dates, airfare and hotel availability, so we quote on the day.</p></div>'
      + umrah_sources_block("Check the official rules"))
 
+_RAM = [r for r in DATA["umrah_monthly"] if r["ramadan"] and r.get("rates")]
+_RAM_FROM = min(v[0] for r in _RAM for v in r["rates"].values())
 RAMADAN_FAQS = [
  ("When is Ramadan Umrah?", "Ramadan is expected to begin around 8 February 2027. It follows the moon sighting, so the exact start can move by a day. Confirm your dates before you book, and send them to us so we can check hotel and flight availability."),
- ("Which Ramadan Umrah departures do you have for 2027?", "Our current 21 days Ramadan packages fly with Saudia from Peshawar to Jeddah, direct: 3 to 24 February, 24 February to 15 March, and 26 February to 19 March 2027. Seats change daily, so ask us on WhatsApp. For a departure from Islamabad, send us your dates."),
- ("How much does a Ramadan Umrah package cost?", "Prices change with the season, airfare and hotel availability, so we quote on the day for your dates. Choose Economy, 3 Star, 4 Star or 5 Star and send your dates on WhatsApp for today's price."),
+ ("Which Ramadan Umrah departures do you have for 2027?", "Fly Jinnah, direct from Islamabad to Jeddah: 21 days packages leaving on most days from 1 to 28 February 2027, and one 28 days package from 8 February to 8 March. Saudia, direct from Peshawar to Jeddah: 21 days, 3 to 24 February, 24 February to 15 March, and 26 February to 19 March. Every date is listed on this page. Seats change daily, so ask us on WhatsApp."),
+ ("How much does a Ramadan Umrah package cost?", f"Rates start from PKR {_RAM_FROM:,} per person in a sharing room, with Fly Jinnah from Islamabad and a Makkah hotel 700 m from the Haram (rates of {_RAM[0]['rated']}). Quad, triple and double rooms cost more, and the rate depends on the departure date. Every rate is listed on this page. Seats and rates change daily, so we confirm both on WhatsApp before you pay."),
  ("Which package should I choose for Ramadan?", "Choose by hotel distance, transport and stay length. The packages list standard hotels (1km+), 3 Star hotels (600m), walking distance or front-row 5 Star hotels. Use the comparison table on this page."),
  ("Is the visa included?", "Visa processing is listed in the Economy and 3 Star packages, and visa and insurance in the 4 Star package. The Saudi authorities issue the visa and make the final decision."),
  ("Can my family travel together?", "Yes. Plans can be made as a group or as a private family package."),
@@ -4076,7 +4077,7 @@ def umrah_roadmap():
     nice = lambda a, b: f"{f(a).day} {f(a):%B}" if a == b else f"{f(a).day} to {f(b).day} {f(b):%B}"
     out = ""
     for r in DATA["umrah_monthly"]:
-        if r["airline"] != "Fly Jinnah" or r["from"] != "Islamabad" or not (r.get("rates") or r.get("offer")): continue
+        if r["airline"] != "Fly Jinnah" or r["from"] != "Islamabad" or r["ramadan"] or not (r.get("rates") or r.get("offer")): continue
         a, b = r["dates"][0][0], r["dates"][-1][0]
         if b <= today: continue
         p = r["offer"]["shuttle"] if r.get("offer") else r["rates"]["shuttle"][0]

@@ -216,17 +216,36 @@ function fill(){if(done)return;done=true;var h='';window.FIND.forEach(function(x
 var inp=document.getElementById('to');if(inp){inp.addEventListener('focus',fill);inp.addEventListener('input',fill)}})();
 /* /umrah#departures: sections above change height as they render, so line the heading up again (stops if the visitor scrolls) */
 (function(){var el=document.getElementById('departures'),q=0,stop=0;if(location.hash!=='#departures'||!el)return;['wheel','touchstart','keydown'].forEach(function(e){window.addEventListener(e,function(){stop=1},{passive:true,once:true})});var di=setInterval(function(){if(stop||++q>8)return clearInterval(di);el.scrollIntoView({behavior:'instant',block:'start'})},200)})();
-/* Umrah offer popup (owner's design, 17 Dec 2026). Opens once per visit, then stays as a side tab. Data from build.py umrah_popup(). */
-(function(){var O={"up": 10000, "rows": [["December Umrah", "20 to 21 days, Fly Jinnah, SalamAir, PIA", "Assalam o Alaikum, December Umrah package details chahiye", [["2026-12-24", 259000], ["2026-12-28", 244000], ["2026-12-30", 243000], ["2026-12-30", 256000], ["2026-12-31", 268000]]], ["Shabaan Umrah", "Jan to Feb, 21 days, Fly Jinnah", "Assalam o Alaikum, Shabaan Umrah package details chahiye", [["2027-01-11", 274000], ["2027-01-21", 279000], ["2027-01-30", 284000]]], ["Ramadan Umrah", "February, 21 days, Saudia", "Assalam o Alaikum, Ramadan Umrah package details chahiye", [["2027-02-03", 307000]]]]},n=new Date(),t=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10),fmt=function(x){return x.toLocaleString('en-US')},rows='';
-O.rows.forEach(function(r){var p=r[3].filter(function(x){return x[0]>t}).map(function(x){return x[1]});if(!p.length)return;p=Math.min.apply(null,p);
-rows+='<a class="it" target="_blank" rel="noopener" href="https://wa.me/923152323811?text='+encodeURIComponent(r[2])+'"><b>'+r[0].replace(' Umrah','')+'<span class="sr"> Umrah, '+r[1]+'</span></b><span class="pr"><s><span class="sr">Open market rate </span>'+fmt(p+O.up)+'</s><strong><span class="sr">Our rate, from </span>PKR '+fmt(p)+'</strong></span></a>'});
-if(!rows)return;
+/* Umrah offer popup (owner's design, 17-18 Dec 2026): one slide per month (December, Shabaan, Ramadan) that moves on by itself, like the hero.
+Opens once per visit, then stays as a side tab. Data from build.py umrah_popup(). Each slide moves on when its progress bar fills (CSS),
+so hover, keyboard focus, the Pause button and a closed popup all stop it the same way. No auto-rotation with reduced motion. */
+(function(){var O={"up": 10000, "rows": [["December Umrah", "21 days, Fly Jinnah, SalamAir, PIA", "Assalam o Alaikum, December Umrah package details chahiye", [["2026-12-24", 259000], ["2026-12-28", 244000], ["2026-12-30", 243000], ["2026-12-30", 256000], ["2026-12-31", 268000]], "December 2026"], ["Shabaan Umrah", "21 days, Fly Jinnah from Islamabad", "Assalam o Alaikum, Shabaan Umrah package details chahiye", [["2027-01-11", 274000], ["2027-01-21", 279000], ["2027-01-30", 284000]], "January 2027"], ["Ramadan Umrah", "21 or 28 days, Fly Jinnah and Saudia", "Assalam o Alaikum, Ramadan Umrah package details chahiye", [["2027-02-03", 306000], ["2027-02-04", 294000], ["2027-02-08", 304000], ["2027-02-08", 362000], ["2027-02-15", 333000], ["2027-02-21", 335000], ["2027-02-26", 326000], ["2027-02-28", 309000]], "February to March 2027"]]},n=new Date(),t=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10),fmt=function(x){return x.toLocaleString('en-US')},S=[];
+O.rows.forEach(function(r){var p=r[3].filter(function(x){return x[0]>t}).map(function(x){return x[1]});if(p.length)S.push([r[0],r[1],r[2],Math.min.apply(null,p),r[4]])});
+if(!S.length)return;
+var N=S.length,cur=0,paused=false,PL='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.5v15l11-7.5z"/></svg>',PA='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg>',
+PLANE='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>',
+sl='',dots='';
+S.forEach(function(r,i){
+sl+='<div class="sl" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+N+'"'+(i?' hidden':'')+'><p class="ey">'+r[4]+'</p><p class="tt">'+r[0]+'</p><p class="sb">'+r[1]+'</p>'
++'<div class="rt" aria-hidden="true"><b>PAK</b><span><i>'+PLANE+'</i></span><b>JED</b></div>'
++'<p class="pr"><s><span class="sr">Open market rate </span>'+fmt(r[3]+O.up)+'</s><strong><span class="sr">Our rate, from </span>PKR '+fmt(r[3])+'</strong></p><p class="pp">From, per person, sharing room</p>'
++'<a class="bk" target="_blank" rel="noopener" href="https://wa.me/923152323811?text='+encodeURIComponent(r[2])+'">Book '+r[0]+'<span class="sr"> on WhatsApp</span></a></div>';
+dots+='<button type="button" aria-label="Show '+r[0]+'"'+(i?'':' aria-current="true" class="on"')+'><i></i></button>'});
 var w=document.createElement('aside'),b=document.createElement('button'),seen=null;try{seen=sessionStorage.getItem('aaUmrah')}catch(e){}
-w.id='aa-umrah';w.setAttribute('aria-label','Umrah package offers');
-w.innerHTML='<div class="hd"><p>Umrah packages</p><button class="x" type="button" aria-label="Skip Umrah offers">Skip <span aria-hidden="true">&#10005;</span></button></div><div class="list">'+rows+'</div><a class="vw" href="/umrah#departures">View all packages</a><p class="ft">From, per person, sharing room</p>';
+w.id='aa-umrah';w.setAttribute('aria-label','Umrah package offers');w.setAttribute('aria-roledescription','carousel');
+w.innerHTML='<div class="hd"><p>Umrah packages</p><button class="x" type="button" aria-label="Skip Umrah offers">Skip <span aria-hidden="true">&#10005;</span></button></div>'
++(N>1?'<div class="dots">'+dots+'</div>':'')+'<div class="sls">'+sl+'</div>'
++'<div class="fb"><a class="vw" href="/umrah#departures">View all packages</a>'+(N>1?'<button class="pa" type="button" aria-label="Pause the offers">'+PA+'</button>':'')+'</div>';
 b.id='aa-tab';b.type='button';b.textContent='Umrah offers';b.setAttribute('aria-controls','aa-umrah');
 document.body.appendChild(w);document.body.appendChild(b);
-function set(o,f){w.classList.toggle('show',o);b.hidden=o;b.setAttribute('aria-expanded',o);document.body.classList.toggle('aa-open',o);if(f)(o?w.querySelector('.x'):b).focus({preventScroll:true});if(o)try{sessionStorage.setItem('aaUmrah','1')}catch(e){}}
+var D=w.querySelectorAll('.dots button'),L=w.querySelectorAll('.sl'),pa=w.querySelector('.pa');
+function go(i){cur=i;for(var k=0;k<N;k++){L[k].hidden=k!==i;if(D[k]){D[k].classList.remove('on');D[k].removeAttribute('aria-current')}}
+void w.offsetWidth;L[i].classList.remove('in');void L[i].offsetWidth;L[i].classList.add('in');if(D[i]){D[i].classList.add('on');D[i].setAttribute('aria-current','true')}}
+for(var k=0;k<D.length;k++)(function(k){D[k].addEventListener('click',function(){go(k)});D[k].querySelector('i').addEventListener('animationend',function(){if(cur===k)go((k+1)%N)})})(k);
+if(pa)pa.addEventListener('click',function(){paused=!paused;w.classList.toggle('paused',paused);pa.innerHTML=paused?PL:PA;pa.setAttribute('aria-label',paused?'Play the offers':'Pause the offers')});
+w.addEventListener('mouseenter',function(){w.classList.add('hold')});w.addEventListener('mouseleave',function(){w.classList.remove('hold')});
+w.addEventListener('focusin',function(){w.classList.add('hold')});w.addEventListener('focusout',function(e){if(!w.contains(e.relatedTarget))w.classList.remove('hold')});
+function set(o,f){w.classList.toggle('show',o);b.hidden=o;b.setAttribute('aria-expanded',o);document.body.classList.toggle('aa-open',o);if(o)go(cur);if(f)(o?w.querySelector('.x'):b).focus({preventScroll:true});if(o)try{sessionStorage.setItem('aaUmrah','1')}catch(e){}}
 set(false);
 b.addEventListener('click',function(){set(true,1)});w.querySelector('.x').addEventListener('click',function(){set(false,1)});w.querySelector('.vw').addEventListener('click',function(){set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('show'))set(false,1)});
